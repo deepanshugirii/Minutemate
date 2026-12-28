@@ -73,3 +73,31 @@ class LLMCall(Base):
     retries: Mapped[int]
     fallback_used: Mapped[bool]
     cache_hit: Mapped[bool] = mapped_column(default=False)
+
+
+class HostSettings(Base):
+    __tablename__ = "host_settings"
+    host: Mapped[str] = mapped_column(primary_key=True)
+    manual_minutes: Mapped[float | None]
+
+
+class Entry(Base):
+    __tablename__ = "team_entries"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    host: Mapped[str]
+    kind: Mapped[str]
+    name: Mapped[str]
+    description: Mapped[str]
+    aliases: Mapped[str]
+
+
+class Feedback(Base):
+    __tablename__ = "feedback"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    host: Mapped[str]
+    created: Mapped[datetime]
+    comment: Mapped[str]
+    change: Mapped[str]
+    before: Mapped[str]
+    after: Mapped[str]
+    evidence: Mapped[str]

@@ -29,10 +29,11 @@ def ingest(
         raise PermissionError("Confirm consent first")
     stats = Stats()
     filename = safe_filename(meeting.source_filename)
+    run_id = uuid4().hex
     points = run(
         version,
         meeting.meeting_id,
-        uuid4().hex,
+        run_id,
         transcript,
         meeting.opted_in_speakers,
         meeting_date=meeting.meeting_date,
@@ -42,6 +43,7 @@ def ingest(
     )
     details = meeting.model_dump(mode="json", exclude={"host_id", "all_reviewed_at"})
     details["source_filename"] = filename
+    details["run_id"] = run_id
     db.add(
         MeetingRow(
             id=meeting.meeting_id,

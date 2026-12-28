@@ -169,3 +169,6 @@ private-results/
 *credentials*.json
 *service-account*.json
 .DS_Store
+
+# Downloaded and integrity-checked by make setup
+app/web/static/vendor/
