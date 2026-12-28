@@ -1,0 +1,2 @@
+#!/bin/sh
+exec .venv/bin/python scripts/check_repo_hygiene.py --staged

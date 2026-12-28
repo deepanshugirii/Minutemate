@@ -155,3 +155,17 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# MinuteMate local environment and private inputs
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.sqlite*
+*.db
+data/real/
+private-results/
+*credentials*.json
+*service-account*.json
+.DS_Store
