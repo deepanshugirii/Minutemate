@@ -1,0 +1,37 @@
+from dataclasses import dataclass
+from typing import Protocol
+
+from pydantic import Field
+
+from app.schemas import Kind, Record
+
+
+class Draft(Record):
+    source: int = Field(ge=0, strict=True)
+    type: Kind
+    rewrite: str = Field(min_length=1)
+    owner: str | None
+    due_date_raw: str | None
+    confidence: float = Field(ge=0, le=1)
+
+
+class Extraction(Record):
+    points: list[Draft]
+
+
+@dataclass
+class Reply:
+    text: str
+    tokens: int | None = None
+
+
+class LLMClient(Protocol):
+    def complete(self, system: str, data: str) -> Reply: ...
+
+
+@dataclass
+class Stats:
+    fallback: bool = False
+    invalid: bool = False
+    tokens: int | None = 0
+    calls: int = 0

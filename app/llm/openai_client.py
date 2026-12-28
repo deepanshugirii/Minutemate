@@ -1,0 +1,37 @@
+import os
+
+import httpx
+
+from app.llm.base import Extraction, Reply
+
+
+class OpenAIClient:
+    def complete(self, system: str, data: str) -> Reply:
+        payload = {
+            "model": os.environ["LLM_MODEL_FAST"],
+            "temperature": 0,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": data},
+            ],
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "minutes",
+                    "strict": True,
+                    "schema": Extraction.model_json_schema(),
+                },
+            },
+        }
+        response = httpx.post(
+            "https://api.openai.com/v1/chat/completions",
+            json=payload,
+            headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]},
+            timeout=30,
+        )
+        response.raise_for_status()
+        body = response.json()
+        return Reply(
+            body["choices"][0]["message"]["content"],
+            body.get("usage", {}).get("total_tokens"),
+        )
