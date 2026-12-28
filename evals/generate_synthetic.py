@@ -163,9 +163,45 @@ def scenarios(i: int) -> Iterator[Case]:
     )
 
 
+def harder_dev() -> Iterator[Case]:
+    """Hand-labelled dev conversations. The meeting day anchors relative dates."""
+    from evals.dev_dialogues import DIALOGUES
+
+    for key, lines in DIALOGUES.items():
+        speakers = []
+        transcript = []
+        labels = []
+        for name, quote, kind, owner, due in lines:
+            transcript.append(f"{name}: {quote}")
+            if name != "Observer" and name not in speakers:
+                speakers.append(name)
+            if kind:
+                labels.append(
+                    Expected(
+                        speaker=name,
+                        type=kind,
+                        owner=owner,
+                        due_date=date.fromisoformat(due) if due else None,
+                        quote_span=quote,
+                    )
+                )
+        yield Case(
+            id=f"dev-{key}",
+            category=key,
+            synthetic=True,
+            meeting_date=date(2029, 12, 31),
+            opted_in=speakers,
+            transcript="\n".join(transcript),
+            expected_points=labels,
+        )
+
+
 def render(split: str) -> str:
     indices = range(5) if split == "test" else range(5, 7)
-    return "".join(c.model_dump_json() + "\n" for i in indices for c in scenarios(i))
+    text = "".join(c.model_dump_json() + "\n" for i in indices for c in scenarios(i))
+    if split == "dev":
+        text += "".join(c.model_dump_json() + "\n" for c in harder_dev())
+    return text
 
 
 if __name__ == "__main__":
