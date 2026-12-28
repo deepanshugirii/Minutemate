@@ -59,8 +59,16 @@ def render(paths: list[Path]) -> str:
             split = result["config"]["split"]
             if split in ("test", "challenge"):
                 latest[f"{result['version']} / {split}"] = result
+    latest = dict(
+        sorted(
+            latest.items(),
+            key=lambda pair: (pair[1]["config"]["split"] != "challenge", pair[0]),
+        )
+    )
     lines = [
         "# MinuteMate evaluation",
+        "",
+        "**Primary baseline — v0_rules on challenge.** Compare versions on this split first. The templated test set shares patterns with dev and is for regression checks. Mock runs are excluded.",
         "",
         "Synthetic meetings only. See README for scoring conventions. Missing denominators and unavailable costs appear as n/a.",
         "",

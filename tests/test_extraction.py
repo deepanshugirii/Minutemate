@@ -132,3 +132,12 @@ def test_provider_contract(provider: str, monkeypatch: pytest.MonkeyPatch) -> No
     stats = Stats()
     assert run("v1_prompt", "m", "r", "Ali: Hi", ["Ali"], stats=stats) == []
     assert stats.calls == 1 and not stats.fallback
+
+
+def test_empty_fallback_is_counted() -> None:
+    from evals.run_eval import evaluate, load_cases, summary
+
+    case = next(c for c in load_cases("dev", False) if c.category == "chitchat")
+    row = evaluate(case, "v2_optimised", "fixture", MockClient(["bad", "bad"]))
+    assert not row.points and summary([row])["fallback_rate"] == 1
+    assert summary([row])["json_validity_rate"] == 0

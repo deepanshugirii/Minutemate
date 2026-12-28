@@ -7,6 +7,7 @@ from dataclasses import field as dataclass_field
 from math import ceil
 
 from app.consent.filter import opted_in
+from app.llm.base import Stats
 from app.parsing.clean import clean_text
 from app.parsing.readers import read
 from app.schemas import Point
@@ -19,6 +20,7 @@ class Outcome:
     points: list[Point]
     latency_ms: float
     valid: bool = True
+    stats: Stats = dataclass_field(default_factory=Stats)
     required_flags: dict[str, list[str]] = dataclass_field(default_factory=dict)
 
 

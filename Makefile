@@ -1,7 +1,7 @@
 PYTHON ?= $(shell for p in python3 python3.14 python3.13 python3.12 python3.11; do $$p -c 'import sys; assert sys.version_info >= (3,11)' 2>/dev/null && echo $$p && break; done)
 PY = .venv/bin/python
 VERSION ?= v0_rules
-SPLIT ?= test
+SPLIT ?= challenge
 .PHONY: setup test lint eval report check
 setup:
 	@test -n "$(PYTHON)" || (echo "Install Python 3.11+" && exit 1)

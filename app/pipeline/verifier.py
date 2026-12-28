@@ -24,14 +24,32 @@ def verify(point: Point, roster: set[str]) -> None:
         ]
     )
     terms = re.findall(r"\d{4}-\d\d-\d\d|\w+(?:[.,]\d+)?", point.rewrite)
-    calendar_words = {"today", "tomorrow", "yesterday", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"}
+    calendar_words = {
+        "today",
+        "tomorrow",
+        "yesterday",
+        "january",
+        "february",
+        "march",
+        "april",
+        "may",
+        "june",
+        "july",
+        "august",
+        "september",
+        "october",
+        "november",
+        "december",
+    }
     for term in terms:
         if (
             term[0].isupper()
             or any(c.isdigit() for c in term)
             or term.lower() in calendar_words
             or EXPRESSION.fullmatch(term)
-        ) and not re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", evidence, re.IGNORECASE):
+        ) and not re.search(
+            r"(?<!\w)" + re.escape(term) + r"(?!\w)", evidence, re.IGNORECASE
+        ):
             point.flags.append("rewrite_adds_fact")
             point.rewrite = clean_text(point.original_quote)
             break
@@ -65,12 +83,14 @@ def deadline(point: Point, draft: Draft, day: date | None, optimized: bool) -> N
     if not matches:
         return
     raw = matches[0]
+    if raw.lower() == "kal":
+        point.flags.append("ambiguous_date")
+        point.due_date_raw = raw
+        return
     if raw != draft.due_date_raw:
         return
     point.due_date_raw = raw
-    if raw.lower() == "kal":
-        point.flags.append("ambiguous_date")
-    elif raw[0].isdigit():
+    if raw[0].isdigit():
         try:
             point.due_date = date.fromisoformat(raw)
             point.due_date_source = "explicit"

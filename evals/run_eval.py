@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
@@ -10,7 +11,8 @@ from time import perf_counter_ns
 
 from pydantic import TypeAdapter, ValidationError
 
-from app.pipeline.runner import VERSIONS, run
+from app.llm.base import LLMClient, Stats
+from app.pipeline.runner import PROVIDERS, VERSIONS, run
 from app.schemas import Point
 from evals.generate_synthetic import Case
 from evals.metrics import Outcome, score
@@ -38,26 +40,45 @@ def load_cases(split: str, include_real: bool) -> list[Case]:
     return cases
 
 
-def evaluate(case: Case, version: str, stamp: str) -> Outcome:
+def evaluate(
+    case: Case, version: str, stamp: str, client: LLMClient | None = None
+) -> Outcome:
+    stats = Stats()
     start = perf_counter_ns()
-    points = run(version, case.id, stamp, case.transcript, case.opted_in)
+    points = run(
+        version,
+        case.id,
+        stamp,
+        case.transcript,
+        case.opted_in,
+        meeting_date=case.meeting_date,
+        stats=stats,
+        client=client,
+    )
     latency = (perf_counter_ns() - start) / 1e6
     # Validate the serialized output, not just the in-memory objects.
     try:
         validated = POINTS.validate_json(POINTS.dump_json(points))
     except ValidationError:
-        return Outcome(case, [], latency, valid=False)
-    return Outcome(case, validated, latency)
+        return Outcome(case, [], latency, valid=False, stats=stats)
+    return Outcome(
+        case,
+        validated,
+        latency,
+        valid=not stats.invalid and not stats.fallback,
+        stats=stats,
+    )
 
 
 def summary(rows: list[Outcome]) -> dict:
     result = score(rows)
-    # The only implementation here is deterministic, with no provider calls.
+    tokens = [r.stats.tokens for r in rows if r.stats.tokens is not None]
     result.update(
         json_validity_rate=sum(r.valid for r in rows) / len(rows),
-        fallback_rate=sum(any(p.version != "v0_rules" for p in r.points) for r in rows)
-        / len(rows),
-        tokens_per_meeting=0,
+        fallback_rate=sum(r.stats.fallback for r in rows) / len(rows),
+        tokens_per_meeting=sum(tokens) / len(rows)
+        if len(tokens) == len(rows)
+        else None,
         cost_per_meeting=None,
         cache_hit_rate=None,
     )
@@ -67,13 +88,33 @@ def summary(rows: list[Outcome]) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", choices=VERSIONS, default="v0_rules")
-    parser.add_argument("--split", choices=["dev", "test", "challenge"], default="test")
-    parser.add_argument("--provider", choices=["none", "mock"], default="none")
+    parser.add_argument(
+        "--split", choices=["dev", "test", "challenge"], default="challenge"
+    )
+    parser.add_argument("--provider", choices=["none", *PROVIDERS])
     parser.add_argument("--include-real", action="store_true")
     args = parser.parse_args()
+    if args.provider is None:
+        args.provider = (
+            "none" if args.version == "v0_rules" else os.getenv("LLM_PROVIDER", "mock")
+        )
+    if args.version == "v0_rules" and args.provider not in ("none", "mock"):
+        parser.error("Rules do not use a model")
+    if args.version != "v0_rules" and args.provider not in PROVIDERS:
+        parser.error("Select mock, anthropic or openai")
+    models = []
+    if args.provider in ("openai", "anthropic"):
+        if args.include_real:
+            parser.error("Private evaluations are local only")
+        if not os.getenv("LLM_MODEL_FAST") or not os.getenv(
+            args.provider.upper() + "_API_KEY"
+        ):
+            parser.error("Missing LLM_MODEL_FAST or provider key")
+        models = [os.environ["LLM_MODEL_FAST"]]
+    client = PROVIDERS[args.provider]() if args.provider != "none" else None
     stamp = datetime.now(UTC).strftime("%Y-%m-%dT%H-%M-%S-%fZ")
     rows = [
-        evaluate(c, args.version, stamp)
+        evaluate(c, args.version, stamp, client)
         for c in load_cases(args.split, args.include_real)
     ]
     flag_path = Path("evals/cases/flags.json")
@@ -93,7 +134,7 @@ def main() -> None:
         "timestamp": stamp,
         "version": args.version,
         "config": vars(args),
-        "models": [],
+        "models": models,
         "dataset_sha256": hashlib.sha256(
             Path(f"evals/cases/{args.split}.jsonl").read_bytes()
         ).hexdigest(),
@@ -104,11 +145,20 @@ def main() -> None:
         "synthetic": not args.include_real,
         "reportable": args.provider != "mock"
         and args.split in ("test", "challenge")
-        and not args.include_real,
+        and not args.include_real
+        and (not models or any(r.stats.calls and not r.stats.fallback for r in rows)),
         "metrics": metrics,
         "categories": categories,
         "meetings": [
-            {"id": r.case.id, "latency_ms": r.latency_ms, "tokens": 0, "cost": None}
+            {
+                "id": r.case.id,
+                "latency_ms": r.latency_ms,
+                "tokens": r.stats.tokens,
+                "cost": None,
+                "calls": r.stats.calls,
+                "fallback": r.stats.fallback,
+                "valid": r.valid,
+            }
             for r in rows
         ],
     }
