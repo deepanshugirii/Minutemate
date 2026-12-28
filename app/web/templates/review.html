@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Review notes{% endblock %}
+{% block body %}
+<a class="back" href="/">{{icon('back')}}Meetings</a>
+<header><div><h1>{{m.details.title}}</h1><p>{{m.details.meeting_date}} · {{mode(m)}} · {{m.details.source_filename}}</p></div>
+<span class="badge {{'amber' if pending else 'mint'}}">{{pending}} of {{points|length}} to review</span></header>
+<section class="hint">{{'Fallback to rules' if m.fallback else 'Rules mode' if m.version=='v0_rules' else 'Normal extraction'}} · {{m.details.provider|default('Provider unknown')}} · Included speakers: {{m.details.opted_in_speakers|join(', ')}}</section>
+<div class="row heading"><h2>Review points</h2>
+<form method="post">{{token()}}<button name="decision" value="bulk" {{'disabled' if not bulk}}>Approve high confidence ({{bulk}})</button></form></div>
+{% for p in points %}{% set e=p.evidence %}{% set low='low_confidence' in e.flags %}
+<article class="panel stack">
+<div class="row"><div class="actions"><span class="badge purple">{{e.type|title}}</span><strong>{{e.speaker}}</strong><span class="badge {{'amber' if low else 'mint'}}">{{pct(e.confidence)}} confidence</span></div>
+<b>{{'Queued' if p.id in waiting else p.status.replace('_',' ')|capitalize}}</b></div>
+<div class="pair"><div><small>Original quote</small><blockquote>{{e.original_quote}}</blockquote></div>
+<div><small>Rewrite</small><blockquote>{{p.rewrite}}</blockquote></div></div>
+<div class="actions">{% if e.type=='action' %}<b>Owner · {{e.owner or 'Unassigned'}}</b><b>Due · {{e.due_date or e.due_date_raw or 'Unspecified'}}</b>{% endif %}
+{% for f in e.flags %}<span class="badge amber">{{f.replace('_',' ')}}</span>{% endfor %}
+{% for f in e.missing %}<span class="badge amber">Missing {{f.replace('_',' ')}}</span>{% endfor %}</div>
+<details><summary>Evidence and tool trace</summary>
+<p>Owner source · {{e.owner_source or 'n/a'}} · Date source · {{e.due_date_source or 'n/a'}} {{e.due_date_raw or ''}}</p>
+<p>{{e.version}} · Run {{e.run_id}} · No tool calls recorded.</p>
+{% if e.rewrite!=p.rewrite %}<p>Before edit · {{e.rewrite}}</p>{% endif %}
+{% if p.approved_by %}<p>Approved by {{p.approved_by}} · {{p.approved_at}} UTC</p>{% endif %}
+{% for entry in context[p.id] %}<p>Reference · {{entry.name}} — {{entry.description}}</p>{% endfor %}</details>
+{% if p.status=='needs_review' %}
+<form method="post" class="decision stack">{{token()}}<input type="hidden" name="point_id" value="{{p.id}}">
+{% if low %}<label class="choice"><input type="checkbox" name="confirm" value="yes" required>I checked this low-confidence point against the original.</label>{% endif %}
+<div class="actions"><button class="primary" name="decision" value="approve">{{icon('check')}}Approve</button><button type="button" class="edit">Edit</button><button class="danger" name="decision" value="reject" formnovalidate>Reject</button></div>
+<div hidden class="stack"><label>Edit rewrite<textarea name="edit" rows="3" maxlength="5000" disabled>{{p.rewrite}}</textarea></label><button class="primary" name="decision" value="edit">Save and approve</button></div>
+</form>{% endif %}
+</article>
+{% else %}<div class="panel empty">No points found for these speakers.</div>{% endfor %}
+<form action="/meetings/{{m.id}}/write" method="post" class="panel row">{{token()}}
+{% for p in ready %}<input type="hidden" name="point_id" value="{{p.id}}">{% endfor %}
+<div><strong>{{ready|length}} ready · {{waiting|length}} queued</strong><p>{{'Delivery runs in the Sheets worker.' if connected else 'Sheets disconnected. Writes stay in the local queue.'}}</p></div>
+<button class="primary" {{'disabled' if not ready}}>Write approved points to Sheet</button></form>
+{% endblock %}

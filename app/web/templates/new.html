@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}New meeting{% endblock %}
+{% block body %}
+<a href="/" class="back">{{icon('back',16)}}Meetings</a>
+<header><div><h1>New meeting</h1><p>Only confirmed speakers will be included in your notes.</p></div></header>
+<form method="post" enctype="multipart/form-data" id="new" class="columns">{{token()}}
+<div class="panel stack">
+<h2>Meeting details</h2>
+<label>Meeting title<input required name="title" maxlength="120" placeholder="Weekly project sync" value="{{'Launch planning' if sample else ''}}"></label>
+<div class="pair">
+<label>Meeting date<input type="date" name="date" value="{{today}}" required></label>
+<label>Extraction version<select name="version">{% for version in versions %}<option value="{{version}}" {{'selected' if version=='v2_optimised'}}>{{version.replace('_',' ')|title}}</option>{% endfor %}</select></label>
+</div>
+<div><div class="row"><label for="transcript">Transcript</label><a href="?sample=true">Load sample</a></div>
+<textarea name="transcript" id="transcript" rows="10" placeholder="Ira: I will share the notes by Friday.&#10;Ali: Who will review them?">{{sample}}</textarea></div>
+<label class="upload">{{icon('upload')}}Or upload a file<input name="file" type="file" accept=".txt,.srt,.vtt,.csv"></label>
+<p class="fine">UTF-8 · TXT, SRT, VTT or CSV (speaker,text) · Up to 2 MB</p>
+</div>
+<div class="panel stack consent"><h2>{{icon('people',23)}} Speaker consent</h2>
+<p>Select only speakers who agreed to appear in the notes.</p>
+<div id="speakers" aria-live="polite" class="stack"></div>
+<button type="button" id="detect">{{icon('search',16)}}Detect speakers</button>
+<label class="choice"><input required type="checkbox" name="consent" value="yes">I confirm these participants agreed to be recorded in these notes.</label>
+<div class="hint" id="provider" data-provider="{{provider}}"></div>
+<button class="primary" id="extract" disabled>Extract points {{icon('arrow')}}</button>
+</div>
+</form>
+{% endblock %}

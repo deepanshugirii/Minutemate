@@ -1,5 +1,6 @@
-"""Service boundary for the future authenticated host interface."""
+"""Service boundary for the authenticated host interface."""
 
+import os
 from datetime import UTC, datetime
 from uuid import uuid4
 
@@ -44,6 +45,9 @@ def ingest(
     details = meeting.model_dump(mode="json", exclude={"host_id", "all_reviewed_at"})
     details["source_filename"] = filename
     details["run_id"] = run_id
+    details["provider"] = (
+        "rules" if version == "v0_rules" else os.getenv("LLM_PROVIDER", "mock")
+    )
     db.add(
         MeetingRow(
             id=meeting.meeting_id,
