@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.db import database
 from app.llm.anthropic_client import AnthropicClient
 from app.llm.base import LLMClient, Reply, Stats
+from app.llm.gemini_client import GeminiClient
 from app.llm.mock_client import MockClient
 from app.llm.openai_client import OpenAIClient
 from app.models import LLMCall
@@ -27,6 +28,8 @@ def price(call: LLMCall) -> float | None:
         return None
     try:
         rates = json.loads(PRICING.read_text())[call.provider][call.model]
+        if call.provider == "gemini":
+            rates = rates[os.getenv("GEMINI_TIER", "unknown")]
         for rate in (rates["input"], rates["output"]):
             if type(rate) not in (int, float) or rate < 0 or not math.isfinite(rate):
                 return None
@@ -47,6 +50,7 @@ class CallLog:
         self.client = client
         self.provider = {
             OpenAIClient: "openai",
+            GeminiClient: "gemini",
             AnthropicClient: "anthropic",
             MockClient: "mock",
         }.get(type(client), "custom")
@@ -59,9 +63,11 @@ class CallLog:
     def request(self, system: str, data: str, stage: str) -> Reply:
         model = (
             os.getenv("LLM_MODEL_FAST")
-            if self.provider in ("openai", "anthropic")
+            if self.provider in ("openai", "anthropic", "gemini")
             else None
         )
+        if isinstance(self.client, GeminiClient):
+            self.client.pace()
         row = LLMCall(
             timestamp=datetime.now(UTC).replace(tzinfo=None),
             run_id=self.run_id,
@@ -80,7 +86,8 @@ class CallLog:
         try:
             reply = self.client.complete(system, data)
         except Exception as exc:
-            row.error_type = type(exc).__name__
+            code = getattr(getattr(exc, "response", None), "status_code", None)
+            row.error_type = "HTTP429" if code == 429 else type(exc).__name__
             raise
         finally:
             row.latency_ms = (perf_counter_ns() - start) / 1e6

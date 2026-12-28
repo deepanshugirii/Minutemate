@@ -143,9 +143,9 @@ def main() -> None:
     if args.version == "v0_rules" and args.provider not in ("none", "mock"):
         parser.error("Rules do not use a model")
     if args.version != "v0_rules" and args.provider not in PROVIDERS:
-        parser.error("Select mock, anthropic or openai")
+        parser.error("Select mock, gemini, anthropic or openai")
     models = []
-    if args.provider in ("openai", "anthropic"):
+    if args.provider in ("openai", "anthropic", "gemini"):
         if args.include_real:
             parser.error("Private evaluations are local only")
         if not os.getenv("LLM_MODEL_FAST") or not os.getenv(
@@ -153,6 +153,14 @@ def main() -> None:
         ):
             parser.error("Missing LLM_MODEL_FAST or provider key")
         models = [os.environ["LLM_MODEL_FAST"]]
+    if args.provider == "gemini":
+        args.gemini_tier = os.getenv("GEMINI_TIER", "unknown")
+        if args.gemini_tier not in ("free", "paid", "unknown"):
+            parser.error("GEMINI_TIER must be free, paid or unknown")
+        limit = os.getenv("GEMINI_RPM", "0")
+        if not limit.isdecimal():
+            parser.error("GEMINI_RPM must be a non-negative integer")
+        args.gemini_rpm = int(limit)
     client = PROVIDERS[args.provider]() if args.provider != "none" else None
     stamp = datetime.now(UTC).strftime("%Y-%m-%dT%H-%M-%S-%fZ")
     rows = [

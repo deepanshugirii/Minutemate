@@ -27,6 +27,28 @@ def transient(exc: Exception) -> bool:
     )
 
 
+def retry_delay(exc: Exception, attempt: int) -> float:
+    delay = 0.2 * 2**attempt + random.uniform(0, 0.1)
+    response = getattr(exc, "response", None)
+    if getattr(response, "status_code", None) != 429:
+        return delay
+    # Respect server-provided seconds, including Google's RetryInfo duration.
+    hint = response.headers.get("Retry-After")
+    if not hint:
+        try:
+            details = response.json()["error"]["details"]
+            hint = next(
+                (item["retryDelay"] for item in details if "retryDelay" in item), None
+            )
+        except (ValueError, KeyError, TypeError):
+            hint = None
+    try:
+        seconds = float(str(hint).removesuffix("s"))
+    except ValueError:
+        return delay
+    return max(delay, seconds)
+
+
 def retry_with_backoff(operation: Callable[[], T], retries: int = 3) -> T:
     # Only repeat transport failures. Validation has its own retry budget.
     attempt = 0
@@ -36,5 +58,8 @@ def retry_with_backoff(operation: Callable[[], T], retries: int = 3) -> T:
         except Exception as exc:
             if attempt >= retries or not transient(exc):
                 raise
-            time.sleep(0.2 * 2**attempt + random.uniform(0, 0.1))
+            delay = retry_delay(exc, attempt)
+            if delay > 120:
+                raise
+            time.sleep(delay)
             attempt += 1

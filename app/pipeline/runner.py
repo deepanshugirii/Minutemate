@@ -6,6 +6,7 @@ import httpx
 from app.consent.filter import opted_in
 from app.llm.anthropic_client import AnthropicClient
 from app.llm.base import LLMClient, Stats
+from app.llm.gemini_client import GeminiClient
 from app.llm.mock_client import MockClient
 from app.llm.openai_client import OpenAIClient
 from app.observability.llm_log import CallLog
@@ -15,7 +16,12 @@ from app.pipeline.verifier import verify
 from app.schemas import Point
 
 VERSIONS = ("v0_rules", "v1_prompt", "v2_optimised")
-PROVIDERS = {"mock": MockClient, "anthropic": AnthropicClient, "openai": OpenAIClient}
+PROVIDERS = {
+    "mock": MockClient,
+    "anthropic": AnthropicClient,
+    "openai": OpenAIClient,
+    "gemini": GeminiClient,
+}
 
 
 def run(

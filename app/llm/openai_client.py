@@ -6,6 +6,9 @@ from app.llm.base import Extraction, Reply
 
 
 class OpenAIClient:
+    endpoint = "https://api.openai.com/v1/chat/completions"
+    key_variable = "OPENAI_API_KEY"
+
     def complete(self, system: str, data: str) -> Reply:
         payload = {
             "model": os.environ["LLM_MODEL_FAST"],
@@ -24,9 +27,9 @@ class OpenAIClient:
             },
         }
         response = httpx.post(
-            "https://api.openai.com/v1/chat/completions",
+            self.endpoint,
             json=payload,
-            headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]},
+            headers={"Authorization": "Bearer " + os.environ[self.key_variable]},
             timeout=30,
         )
         response.raise_for_status()
