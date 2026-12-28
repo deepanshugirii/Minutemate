@@ -1,0 +1,115 @@
+"""Trace each physical provider attempt, including failed attempts and repairs."""
+
+import json
+import math
+import os
+from datetime import UTC, datetime
+from functools import lru_cache
+from pathlib import Path
+from time import perf_counter_ns
+from uuid import uuid4
+
+from sqlalchemy.orm import Session, sessionmaker
+
+from app.db import database
+from app.llm.anthropic_client import AnthropicClient
+from app.llm.base import LLMClient, Reply, Stats
+from app.llm.mock_client import MockClient
+from app.llm.openai_client import OpenAIClient
+from app.models import LLMCall
+
+PRICING = Path(__file__).resolve().parents[2] / "config" / "pricing.json"
+
+
+def price(call: LLMCall) -> float | None:
+    # Rates are USD per million tokens. Missing usage or prices stay unknown.
+    if call.input_tokens is None or call.output_tokens is None:
+        return None
+    try:
+        rates = json.loads(PRICING.read_text())[call.provider][call.model]
+        for rate in (rates["input"], rates["output"]):
+            if type(rate) not in (int, float) or rate < 0 or not math.isfinite(rate):
+                return None
+        return (
+            call.input_tokens * rates["input"] + call.output_tokens * rates["output"]
+        ) / 1_000_000
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
+
+@lru_cache(maxsize=4)
+def sessions(url: str) -> sessionmaker[Session]:
+    return database(url)
+
+
+class CallLog:
+    def __init__(self, client: LLMClient, run_id: str, version: str, stats: Stats):
+        self.client = client
+        self.provider = {
+            OpenAIClient: "openai",
+            AnthropicClient: "anthropic",
+            MockClient: "mock",
+        }.get(type(client), "custom")
+        self.run_id = run_id
+        self.version = version
+        self.stats = stats
+        self.invocation = uuid4().hex
+        self.rows: list[LLMCall] = []
+
+    def request(self, system: str, data: str, stage: str) -> Reply:
+        model = (
+            os.getenv("LLM_MODEL_FAST")
+            if self.provider in ("openai", "anthropic")
+            else None
+        )
+        row = LLMCall(
+            timestamp=datetime.now(UTC).replace(tzinfo=None),
+            run_id=self.run_id,
+            invocation=self.invocation,
+            stage=stage,
+            provider=self.provider,
+            model=model,
+            version=self.version,
+            retries=len(self.rows),
+            status="error",
+            fallback_used=False,
+        )
+        self.rows.append(row)
+        self.stats.calls += 1
+        start = perf_counter_ns()
+        try:
+            reply = self.client.complete(system, data)
+        except Exception as exc:
+            row.error_type = type(exc).__name__
+            raise
+        finally:
+            row.latency_ms = (perf_counter_ns() - start) / 1e6
+        row.status = "ok"
+        row.input_tokens = reply.input_tokens
+        row.output_tokens = reply.output_tokens
+        row.total_tokens = reply.tokens
+        row.cost = price(row)
+        return reply
+
+    def save(self) -> None:
+        # The last attempt alone triggers fallback. Persist outside the review transaction.
+        if not self.rows:
+            return
+        last = self.rows[-1]
+        if self.stats.fallback:
+            last.fallback_used = True
+            if last.status == "ok":
+                last.status = "error"
+        self.stats.tokens = (
+            sum(r.total_tokens for r in self.rows)
+            if all(r.total_tokens is not None for r in self.rows)
+            else None
+        )
+        self.stats.cost = (
+            sum(r.cost for r in self.rows)
+            if all(r.cost is not None for r in self.rows)
+            else None
+        )
+        factory = sessions(os.getenv("DATABASE_URL", "sqlite:///minutemate.db"))
+        with factory.begin() as db:
+            db.add_all(self.rows)

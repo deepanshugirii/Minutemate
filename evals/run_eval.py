@@ -73,13 +73,16 @@ def evaluate(
 def summary(rows: list[Outcome]) -> dict:
     result = score(rows)
     tokens = [r.stats.tokens for r in rows if r.stats.tokens is not None]
+    costs = [r.stats.cost for r in rows if r.stats.calls]
     result.update(
         json_validity_rate=sum(r.valid for r in rows) / len(rows),
         fallback_rate=sum(r.stats.fallback for r in rows) / len(rows),
         tokens_per_meeting=sum(tokens) / len(rows)
         if len(tokens) == len(rows)
         else None,
-        cost_per_meeting=None,
+        cost_per_meeting=sum(costs) / len(rows)
+        if costs and None not in costs
+        else None,
         cache_hit_rate=None,
     )
     return result
@@ -154,7 +157,7 @@ def main() -> None:
                 "id": r.case.id,
                 "latency_ms": r.latency_ms,
                 "tokens": r.stats.tokens,
-                "cost": None,
+                "cost": r.stats.cost,
                 "calls": r.stats.calls,
                 "fallback": r.stats.fallback,
                 "valid": r.valid,

@@ -49,3 +49,27 @@ class Outbox(Base):
     attempts: Mapped[int] = mapped_column(default=0)
     last_error: Mapped[str | None]
     due: Mapped[datetime]
+
+
+class LLMCall(Base):
+    """Operational metadata only. No prompt, response, speaker or exception message."""
+
+    __tablename__ = "llm_calls"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    timestamp: Mapped[datetime]
+    run_id: Mapped[str] = mapped_column(index=True)
+    invocation: Mapped[str]
+    stage: Mapped[str]
+    provider: Mapped[str]
+    model: Mapped[str | None]
+    version: Mapped[str]
+    latency_ms: Mapped[float]
+    input_tokens: Mapped[int | None]
+    output_tokens: Mapped[int | None]
+    total_tokens: Mapped[int | None]
+    cost: Mapped[float | None]
+    status: Mapped[str]
+    error_type: Mapped[str | None]
+    retries: Mapped[int]
+    fallback_used: Mapped[bool]
+    cache_hit: Mapped[bool] = mapped_column(default=False)

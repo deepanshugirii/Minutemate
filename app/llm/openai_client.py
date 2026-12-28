@@ -31,7 +31,10 @@ class OpenAIClient:
         )
         response.raise_for_status()
         body = response.json()
+        usage = body.get("usage") or {}
         return Reply(
             body["choices"][0]["message"]["content"],
-            body.get("usage", {}).get("total_tokens"),
+            usage.get("total_tokens"),
+            usage.get("prompt_tokens"),
+            usage.get("completion_tokens"),
         )

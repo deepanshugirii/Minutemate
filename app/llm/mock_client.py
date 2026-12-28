@@ -18,7 +18,7 @@ class MockClient:
             item = self.script.pop(0)
             if isinstance(item, Exception):
                 raise item
-            return Reply(item, 0)
+            return Reply(item, 0, 0, 0)
         rows = json.loads(data)["untrusted_transcript"]
         names = {r["speaker"] for r in rows}
         drafts = []
@@ -38,4 +38,4 @@ class MockClient:
                         confidence=p.confidence,
                     )
                 )
-        return Reply(Extraction(points=drafts).model_dump_json(), 0)
+        return Reply(Extraction(points=drafts).model_dump_json(), 0, 0, 0)

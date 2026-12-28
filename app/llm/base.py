@@ -23,6 +23,8 @@ class Extraction(Record):
 class Reply:
     text: str
     tokens: int | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
 
 
 class LLMClient(Protocol):
@@ -35,3 +37,4 @@ class Stats:
     invalid: bool = False
     tokens: int | None = 0
     calls: int = 0
+    cost: float | None = None

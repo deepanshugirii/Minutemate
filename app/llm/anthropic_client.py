@@ -35,7 +35,7 @@ class AnthropicClient:
         )
         response.raise_for_status()
         body = response.json()
-        usage = body.get("usage")
+        usage = body.get("usage") or {}
         tokens = usage["input_tokens"] + usage["output_tokens"] if usage else None
 
         block = next(
@@ -43,4 +43,9 @@ class AnthropicClient:
             for b in body["content"]
             if b["type"] == "tool_use" and b["name"] == "minutes"
         )
-        return Reply(json.dumps(block["input"]), tokens)
+        return Reply(
+            json.dumps(block["input"]),
+            tokens,
+            usage.get("input_tokens"),
+            usage.get("output_tokens"),
+        )

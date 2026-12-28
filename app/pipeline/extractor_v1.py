@@ -1,7 +1,8 @@
 import json
 from datetime import date
 
-from app.llm.base import Extraction, LLMClient, Reply, Stats
+from app.llm.base import Extraction, Reply, Stats
+from app.observability.llm_log import CallLog
 from app.parsing.clean import Turn
 from app.pipeline.prompts import BASIC, EXAMPLES
 from app.pipeline.verifier import materialize
@@ -15,7 +16,7 @@ def extract(
     run_id: str,
     version: str,
     day: date | None,
-    client: LLMClient,
+    log: CallLog,
     stats: Stats,
 ) -> list[Point]:
     rows = [{"speaker": t.speaker, "quote": s.quote} for t in turns for s in t.segments]
@@ -30,16 +31,10 @@ def extract(
     roster = {t.speaker for t in turns}
 
     def request() -> Reply:
-        stats.calls += 1
-        return client.complete(system, data)
+        return log.request(system, data, "repair" if attempt else "extract")
 
     for attempt in range(2):
         reply = retry_with_backoff(request)
-        stats.tokens = (
-            stats.tokens + reply.tokens
-            if stats.tokens is not None and reply.tokens is not None
-            else None
-        )
         try:
             drafts = Extraction.model_validate_json(reply.text).points
             points = {}
@@ -49,7 +44,9 @@ def extract(
                 )
                 points[point.point_id] = point
             return list(points.values())
-        except (ValueError, IndexError):
+        except (ValueError, IndexError) as exc:
+            log.rows[-1].status = "invalid"
+            log.rows[-1].error_type = type(exc).__name__
             stats.invalid = True
             if attempt:
                 raise
