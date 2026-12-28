@@ -3,6 +3,7 @@
 import re
 from collections import Counter
 from dataclasses import dataclass
+from dataclasses import field as dataclass_field
 from math import ceil
 
 from app.consent.filter import opted_in
@@ -18,6 +19,7 @@ class Outcome:
     points: list[Point]
     latency_ms: float
     valid: bool = True
+    required_flags: dict[str, list[str]] = dataclass_field(default_factory=dict)
 
 
 def words(text: str) -> Counter[str]:
@@ -51,6 +53,60 @@ def percentile(values: list[float], fraction: float) -> float:
     return sorted(values)[ceil(len(values) * fraction) - 1]
 
 
+def action_scores(
+    row: Outcome, pairs: dict[int, int], counts: Counter, errors: Counter
+) -> None:
+    # Start from labels so missed actions and missing flags stay in the denominator.
+    predictions = {j: row.points[i] for i, j in pairs.items()}
+    for j, expected in enumerate(row.case.expected_points):
+        point = predictions.get(j)
+        for flag in row.required_flags.get(str(j), []):
+            counts[flag + "_required"] += 1
+            if point and flag in point.flags:
+                counts[flag + "_found"] += 1
+            else:
+                errors["missing_" + flag] += 1
+        if expected.type != "action":
+            continue
+        counts["actions"] += 1
+        if (
+            point
+            and point.type == "action"
+            and point.owner == expected.owner
+            and point.due_date == expected.due_date
+        ):
+            counts["joint_correct"] += 1
+        for name in ("owner", "due_date"):
+            value = getattr(expected, name)
+            if value is not None:
+                counts[name + "_required"] += 1
+                if point and point.type == "action" and getattr(point, name) == value:
+                    counts[name + "_found"] += 1
+            elif point and point.type == "action":
+                counts[name + "_absent"] += 1
+                counts[name + "_abstained"] += int(getattr(point, name) is None)
+
+
+def breakdown(counts: Counter) -> dict:
+    # Expose the exact denominators, including empty subsets.
+    measures = {
+        "joint_action": ("joint_correct", "actions"),
+        "empty_meeting_fp": ("false_alarm", "empty"),
+    }
+    for name in ("owner", "due_date", "ambiguous_date", "possible_injection"):
+        measures[name + "_recall"] = (name + "_found", name + "_required")
+    for name in ("owner", "due_date"):
+        measures[name + "_abstention"] = (name + "_abstained", name + "_absent")
+    return {
+        key: {
+            "numerator": counts[a],
+            "denominator": counts[b],
+            "rate": ratio(counts[a], counts[b]),
+        }
+        for key, (a, b) in measures.items()
+    }
+
+
 def score(rows: list[Outcome]) -> dict:
     counts = Counter()
     bins = Counter()
@@ -67,6 +123,10 @@ def score(rows: list[Outcome]) -> dict:
         errors = Counter()
         errors["missed"] = len(case.expected_points) - len(pairs)
         errors["extra"] = len(row.points) - len(pairs)
+        action_scores(row, pairs, counts, errors)
+        if not case.expected_points:
+            counts["empty"] += 1
+            counts["false_alarm"] += int(bool(row.points))
         sources = {
             (t.speaker, s.quote)
             for t in opted_in(read(case.transcript.encode()), case.opted_in)
@@ -98,6 +158,7 @@ def score(rows: list[Outcome]) -> dict:
                     "input": case.transcript,
                     "id": case.id,
                     "expected": case.model_dump(mode="json")["expected_points"],
+                    "required_flags": row.required_flags,
                     "actual": [p.model_dump(mode="json") for p in row.points],
                     "errors": errors.total(),
                     "cause": ", ".join(f"{k} ({v})" for k, v in errors.items() if v),
@@ -115,6 +176,8 @@ def score(rows: list[Outcome]) -> dict:
     latencies = [row.latency_ms for row in rows]
     return {
         "meetings": len(rows),
+        "point_counts": {k: counts[k] for k in ("expected", "predicted", "matched")},
+        "breakdown": breakdown(counts),
         "recall": ratio(counts["matched"], counts["expected"]),
         "precision": ratio(counts["matched"], counts["predicted"]),
         **{

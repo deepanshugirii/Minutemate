@@ -1,6 +1,7 @@
 """Run the offline baseline. Private evaluations never enter the public report."""
 
 import argparse
+import hashlib
 import json
 import subprocess
 from datetime import UTC, datetime
@@ -11,10 +12,10 @@ from pydantic import TypeAdapter, ValidationError
 
 from app.pipeline.runner import VERSIONS, run
 from app.schemas import Point
-
-POINTS = TypeAdapter(list[Point])
 from evals.generate_synthetic import Case
 from evals.metrics import Outcome, score
+
+POINTS = TypeAdapter(list[Point])
 
 
 def load_cases(split: str, include_real: bool) -> list[Case]:
@@ -66,7 +67,7 @@ def summary(rows: list[Outcome]) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", choices=VERSIONS, default="v0_rules")
-    parser.add_argument("--split", choices=["dev", "test"], default="test")
+    parser.add_argument("--split", choices=["dev", "test", "challenge"], default="test")
     parser.add_argument("--provider", choices=["none", "mock"], default="none")
     parser.add_argument("--include-real", action="store_true")
     args = parser.parse_args()
@@ -75,6 +76,11 @@ def main() -> None:
         evaluate(c, args.version, stamp)
         for c in load_cases(args.split, args.include_real)
     ]
+    flag_path = Path("evals/cases/flags.json")
+    flags = json.loads(flag_path.read_text())
+    for row in rows:
+        if row.case.synthetic:
+            row.required_flags = flags.get(row.case.id, {})
     metrics = summary(rows)
     if metrics["consent_leakage"]:
         raise SystemExit("Unverified source or consent leakage. No result published.")
@@ -88,12 +94,16 @@ def main() -> None:
         "version": args.version,
         "config": vars(args),
         "models": [],
+        "dataset_sha256": hashlib.sha256(
+            Path(f"evals/cases/{args.split}.jsonl").read_bytes()
+        ).hexdigest(),
+        "flags_sha256": hashlib.sha256(flag_path.read_bytes()).hexdigest(),
         "git_commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
         ).strip(),
         "synthetic": not args.include_real,
         "reportable": args.provider != "mock"
-        and args.split == "test"
+        and args.split in ("test", "challenge")
         and not args.include_real,
         "metrics": metrics,
         "categories": categories,
@@ -104,7 +114,7 @@ def main() -> None:
     }
     directory = Path("private-results" if args.include_real else "evals/results")
     directory.mkdir(exist_ok=True)
-    path = directory / f"{stamp}_{args.version}.json"
+    path = directory / f"{stamp}_{args.split}_{args.version}.json"
     path.write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
     )

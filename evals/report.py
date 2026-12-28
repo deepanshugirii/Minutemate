@@ -1,4 +1,4 @@
-"""Only publish the latest reportable synthetic test result per version."""
+"""Only publish the latest reportable synthetic result per version and split."""
 
 import json
 from pathlib import Path
@@ -35,6 +35,18 @@ def table(label: str, fields: list[str], rows: dict) -> list[str]:
     return [*lines, ""]
 
 
+def formatted(metrics: dict) -> dict:
+    cells = {}
+    for name, data in metrics["breakdown"].items():
+        rate = data["rate"]
+        cells[name] = (
+            None
+            if rate is None
+            else f"{data['numerator']}/{data['denominator']} ({rate:.2%})"
+        )
+    return cells
+
+
 def render(paths: list[Path]) -> str:
     latest = {}
     for path in sorted(paths):
@@ -44,7 +56,9 @@ def render(paths: list[Path]) -> str:
             and result["synthetic"]
             and result["config"]["provider"] != "mock"
         ):
-            latest[result["version"]] = result
+            split = result["config"]["split"]
+            if split in ("test", "challenge"):
+                latest[f"{result['version']} / {split}"] = result
     lines = [
         "# MinuteMate evaluation",
         "",
@@ -52,8 +66,18 @@ def render(paths: list[Path]) -> str:
         "",
     ]
     metrics = {name: r["metrics"] for name, r in latest.items()}
-    lines += table("Version", ["meetings", *FIELDS], metrics)
-    lines += table("Version", EXTRA, metrics)
+    lines += table("Version / split", ["meetings", *FIELDS], metrics)
+    lines += [
+        "## Action and guardrail checks",
+        "",
+        "Each cell shows successes / eligible cases and the rate. Empty meeting FP counts meetings with spurious points, where lower is better. Missed actions count against populated-field recall and joint correctness. See [scoring notes](BENCHMARK.md).",
+        "",
+    ]
+    details = {name: formatted(m) for name, m in metrics.items() if "breakdown" in m}
+    if details:
+        lines += table("Version / split", list(next(iter(details.values()))), details)
+    lines += ["## Runtime and calibration", ""]
+    lines += table("Version / split", EXTRA, metrics)
     for name, r in latest.items():
         m = r["metrics"]
         lines += [
@@ -65,6 +89,12 @@ def render(paths: list[Path]) -> str:
             "",
         ]
         lines += table("Category", FIELDS, r["categories"])
+        if "breakdown" in m:
+            lines += table(
+                "Category",
+                ["joint_action", "owner_recall", "due_date_recall", "empty_meeting_fp"],
+                {k: formatted(v) for k, v in r["categories"].items()},
+            )
         lines += ["### Calibration", ""]
         lines += table(
             "Bin lower bound",
@@ -74,7 +104,7 @@ def render(paths: list[Path]) -> str:
         lines += [
             "### Worst failures",
             "",
-            "Sorted by field errors, missed points and extras. Causes are observed mismatches.",
+            "Sorted by total observed errors including missed flags. Causes are observed mismatches.",
             "",
         ]
         for failure in m["failures"][:10]:
