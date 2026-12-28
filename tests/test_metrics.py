@@ -30,3 +30,9 @@ def test_report_filter(tmp_path: Path) -> None:
     path = tmp_path / "mock.json"
     path.write_text(json.dumps({"reportable": False, "version": "mock"}))
     assert "mock" not in render([path])
+
+
+def test_calibration_table() -> None:
+    from evals.report import table
+
+    assert table("Bin", ["count"], {0.4: {"count": 2}})[2] == "| 0.4 | 2 |"

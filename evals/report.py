@@ -31,7 +31,7 @@ def table(label: str, fields: list[str], rows: dict) -> list[str]:
     ]
     for name, row in rows.items():
         values = ["n/a" if row[k] is None else str(row[k]) for k in fields]
-        lines.append("| " + " | ".join([name, *values]) + " |")
+        lines.append("| " + " | ".join([str(name), *values]) + " |")
     return [*lines, ""]
 
 
