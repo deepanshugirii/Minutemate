@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import subprocess
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter_ns
@@ -89,6 +90,32 @@ def categories(rows: list[Outcome]) -> dict:
     return result
 
 
+def accounting(rows: list[Outcome]) -> dict:
+    stats = [row.stats for row in rows]
+    calls = sum(s.calls for s in stats)
+    failed = sum(s.failed_attempts for s in stats)
+    metered = sum(s.metered_calls for s in stats)
+    priced = sum(s.priced_calls for s in stats)
+    known_tokens = sum(s.known_tokens for s in stats) if metered else None
+    known_cost = sum(s.known_cost for s in stats) if priced else None
+    tokens_complete = bool(calls and not failed and metered == calls)
+    cost_complete = bool(calls and not failed and priced == calls)
+    return {
+        "attempts": calls,
+        "failed_attempts": failed,
+        "http_status_codes": dict(sum((s.http_codes for s in stats), Counter())),
+        "timeouts": dict(sum((s.timeouts for s in stats), Counter())),
+        "metered_calls": metered,
+        "priced_calls": priced,
+        "known_tokens": known_tokens,
+        "known_cost": known_cost,
+        "tokens_complete": tokens_complete,
+        "cost_complete": cost_complete,
+        "total_tokens": known_tokens if tokens_complete else None,
+        "total_cost": known_cost if cost_complete else None,
+    }
+
+
 def summary(
     rows: list[Outcome], version: str = "v1_prompt", provider: str = "mock"
 ) -> dict:
@@ -111,16 +138,16 @@ def summary(
         result["fallback_metrics"]["consent_leakage"]
         + score(groups["skipped"])["consent_leakage"]
     )
-    tokens = [r.stats.tokens for r in rows if r.stats.tokens is not None]
-    costs = [r.stats.cost for r in rows if r.stats.calls]
+    usage = accounting(rows)
     result.update(
+        usage=usage,
         json_validity_rate=sum(r.valid for r in rows) / len(rows),
         fallback_rate=sum(r.stats.fallback for r in rows) / len(rows),
-        tokens_per_meeting=sum(tokens) / len(rows)
-        if len(tokens) == len(rows)
+        tokens_per_meeting=usage["total_tokens"] / len(rows)
+        if usage["tokens_complete"]
         else None,
-        cost_per_meeting=sum(costs) / len(rows)
-        if costs and None not in costs
+        cost_per_meeting=usage["total_cost"] / len(rows)
+        if usage["cost_complete"]
         else None,
         cache_hit_rate=None,
     )
@@ -161,6 +188,7 @@ def main() -> None:
         if not limit.isdecimal():
             parser.error("GEMINI_RPM must be a non-negative integer")
         args.gemini_rpm = int(limit)
+        args.read_timeout_seconds = float(os.getenv("GEMINI_READ_TIMEOUT", "90"))
     client = PROVIDERS[args.provider]() if args.provider != "none" else None
     stamp = datetime.now(UTC).strftime("%Y-%m-%dT%H-%M-%S-%fZ")
     rows = [
@@ -180,6 +208,7 @@ def main() -> None:
     ]
     result = {
         "timestamp": stamp,
+        "rewrite_metric_version": "speaker-aware-v2",
         "version": args.version,
         "config": vars(args),
         "models": models,
@@ -207,6 +236,7 @@ def main() -> None:
                 "tokens": r.stats.tokens,
                 "cost": r.stats.cost,
                 "calls": r.stats.calls,
+                "usage": accounting([r]),
                 "fallback": r.stats.fallback,
                 "valid": r.valid,
             }
@@ -233,10 +263,13 @@ def main() -> None:
                         "raw_model_hallucination_rate",
                         "verifier_intervention_rate",
                         "final_hallucination_rate",
+                        "raw_omission_rate",
+                        "omission_rate",
                     )
                 }
             ),
         )
+    print("usage", json.dumps(metrics["usage"]))
     print(path)
 
 

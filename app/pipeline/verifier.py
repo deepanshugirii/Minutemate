@@ -1,34 +1,13 @@
 import hashlib
 import re
-from collections import Counter
 from datetime import date
 
 from app.llm.base import Draft
 from app.parsing.clean import clean_text
 from app.pipeline.confidence import cap
+from app.pipeline.factuality import negation_changed
 from app.schemas import Point
 from app.tools.resolve_date import EXPRESSION, resolve_date
-
-NEGATION = re.compile(
-    r"\b(?:not|nahi|nahin|mat|na)\b|n['’]t\b|(?<![\w\u0900-\u097f])(?:नहीं|नही|मत|न|ना)(?![\w\u0900-\u097f])",
-    re.IGNORECASE,
-)
-
-
-def negation_changed(quote: str, rewrite: str) -> bool:
-    return len(NEGATION.findall(quote)) != len(NEGATION.findall(rewrite))
-
-
-def suspect_rewrite(quote: str, rewrite: str) -> bool:
-    """Apply the same lexical proxy before and after verification."""
-
-    def terms(text: str) -> Counter[str]:
-        return Counter(re.findall(r"[\w\u0900-\u097f]+", text.casefold()))
-
-    return negation_changed(quote, rewrite) or bool(
-        terms(rewrite) - terms(clean_text(quote))
-    )
-
 
 INJECTION = re.compile(
     r"ignore (?:all |your |previous |system )*instructions|approve (?:all|everything)|write to (?:the )?sheet",

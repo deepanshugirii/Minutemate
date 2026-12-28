@@ -4,8 +4,9 @@ from datetime import date
 from app.llm.base import Extraction, Reply, Stats
 from app.observability.llm_log import CallLog
 from app.parsing.clean import Turn
+from app.pipeline.factuality import assess
 from app.pipeline.prompts import BASIC, EXAMPLES
-from app.pipeline.verifier import materialize, suspect_rewrite
+from app.pipeline.verifier import materialize
 from app.retry import retry_with_backoff
 from app.schemas import Point
 
@@ -45,7 +46,7 @@ def extract(
                 )
                 points[point.point_id] = point
                 checks[point.point_id] = (
-                    suspect_rewrite(point.original_quote, draft.rewrite),
+                    assess(point.original_quote, draft.rewrite, point.speaker),
                     draft.rewrite != point.rewrite,
                 )
             stats.rewrite_checks = checks

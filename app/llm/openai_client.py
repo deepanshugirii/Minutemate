@@ -9,6 +9,8 @@ class OpenAIClient:
     endpoint = "https://api.openai.com/v1/chat/completions"
     key_variable = "OPENAI_API_KEY"
 
+    timeout: float | httpx.Timeout = 30
+
     def complete(self, system: str, data: str) -> Reply:
         payload = {
             "model": os.environ["LLM_MODEL_FAST"],
@@ -30,7 +32,7 @@ class OpenAIClient:
             self.endpoint,
             json=payload,
             headers={"Authorization": "Bearer " + os.environ[self.key_variable]},
-            timeout=30,
+            timeout=self.timeout,
         )
         response.raise_for_status()
         body = response.json()
@@ -40,4 +42,5 @@ class OpenAIClient:
             usage.get("total_tokens"),
             usage.get("prompt_tokens"),
             usage.get("completion_tokens"),
+            http_status=response.status_code,
         )

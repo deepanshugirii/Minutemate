@@ -48,4 +48,5 @@ class AnthropicClient:
             tokens,
             usage.get("input_tokens"),
             usage.get("output_tokens"),
+            http_status=response.status_code,
         )

@@ -9,6 +9,7 @@ from pathlib import Path
 from time import perf_counter_ns
 from uuid import uuid4
 
+import httpx
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.db import database
@@ -87,10 +88,16 @@ class CallLog:
             reply = self.client.complete(system, data)
         except Exception as exc:
             code = getattr(getattr(exc, "response", None), "status_code", None)
-            row.error_type = "HTTP429" if code == 429 else type(exc).__name__
+            row.error_type = f"HTTP{code}" if code else type(exc).__name__
+            if code:
+                self.stats.http_codes[code] += 1
+            if isinstance(exc, (httpx.TimeoutException, TimeoutError)):
+                self.stats.timeouts[type(exc).__name__] += 1
             raise
         finally:
             row.latency_ms = (perf_counter_ns() - start) / 1e6
+        if reply.http_status:
+            self.stats.http_codes[reply.http_status] += 1
         row.status = "ok"
         row.input_tokens = reply.input_tokens
         row.output_tokens = reply.output_tokens
@@ -107,16 +114,16 @@ class CallLog:
             last.fallback_used = True
             if last.status == "ok":
                 last.status = "error"
-        self.stats.tokens = (
-            sum(r.total_tokens for r in self.rows)
-            if all(r.total_tokens is not None for r in self.rows)
-            else None
-        )
-        self.stats.cost = (
-            sum(r.cost for r in self.rows)
-            if all(r.cost is not None for r in self.rows)
-            else None
-        )
+        stats = self.stats
+        stats.failed_attempts = sum(r.status != "ok" for r in self.rows)
+        tokens = [r.total_tokens for r in self.rows if r.total_tokens is not None]
+        costs = [r.cost for r in self.rows if r.cost is not None]
+        stats.known_tokens = sum(tokens)
+        stats.known_cost = sum(costs)
+        stats.priced_calls = len(costs)
+        stats.metered_calls = len(tokens)
+        stats.tokens = sum(tokens) if len(tokens) == len(self.rows) else None
+        stats.cost = sum(costs) if len(costs) == len(self.rows) else None
         factory = sessions(os.getenv("DATABASE_URL", "sqlite:///minutemate.db"))
         with factory.begin() as db:
             db.add_all(self.rows)

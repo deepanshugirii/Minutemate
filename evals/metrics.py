@@ -8,9 +8,8 @@ from math import ceil
 
 from app.consent.filter import opted_in
 from app.llm.base import Stats
-from app.parsing.clean import clean_text
 from app.parsing.readers import read
-from app.pipeline.verifier import suspect_rewrite
+from app.pipeline.factuality import KINDS, assess
 from app.schemas import Point
 from evals.generate_synthetic import Case
 
@@ -138,15 +137,22 @@ def score(rows: list[Outcome]) -> dict:
         for i, p in enumerate(row.points):
             if (p.speaker, p.original_quote) not in sources:
                 errors["unverified_source"] += 1
-            if words(p.rewrite) - words(clean_text(p.original_quote)):
-                errors["new_terms"] += 1
+            final = assess(p.original_quote, p.rewrite, p.speaker)
+            errors["unsupported_rewrite"] += int(final.unsupported)
+            for kind in final.omitted:
+                errors["omitted_" + kind] += 1
+                counts["final_" + kind] += 1
+            counts["final_omissions"] += int(bool(final.omitted))
             check = row.stats.rewrite_checks.get(p.point_id)
             if check is not None and not row.stats.fallback:
                 raw, changed = check
                 counts["drafts"] += 1
-                counts["raw"] += int(raw)
+                counts["raw"] += int(raw.unsupported)
+                counts["raw_omissions"] += int(bool(raw.omitted))
+                for kind in raw.omitted:
+                    counts["raw_" + kind] += 1
                 counts["interventions"] += int(changed)
-            counts["final"] += int(suspect_rewrite(p.original_quote, p.rewrite))
+            counts["final"] += int(final.unsupported)
             accurate = i in pairs
             if i in pairs:
                 expected = case.expected_points[pairs[i]]
@@ -160,8 +166,7 @@ def score(rows: list[Outcome]) -> dict:
             bins[bucket] += 1
             correct[bucket] += int(accurate)
             confidence[bucket] += p.confidence
-        for key in ("unverified_source", "new_terms"):
-            counts[key] += errors[key]
+        counts["unverified_source"] += errors["unverified_source"]
         if errors.total():
             failures.append(
                 {
@@ -195,13 +200,22 @@ def score(rows: list[Outcome]) -> dict:
             for field in fields
         },
         "consent_leakage": counts["unverified_source"],
-        "hallucination_rate": ratio(counts["new_terms"], counts["predicted"]),
+        "hallucination_rate": ratio(counts["final"], counts["predicted"]),
         "rewrite_counts": {
             k: counts[k] for k in ("drafts", "raw", "interventions", "final")
         },
         "raw_model_hallucination_rate": ratio(counts["raw"], counts["drafts"]),
         "verifier_intervention_rate": ratio(counts["interventions"], counts["drafts"]),
         "final_hallucination_rate": ratio(counts["final"], counts["predicted"]),
+        "omission_rate": ratio(counts["final_omissions"], counts["predicted"]),
+        "raw_omission_rate": ratio(counts["raw_omissions"], counts["drafts"]),
+        "omissions": {
+            stage: {
+                "points": counts[stage + "_omissions"],
+                **{kind: counts[stage + "_" + kind] for kind in KINDS},
+            }
+            for stage in ("raw", "final")
+        },
         "calibration": calibration,
         "ece": ratio(
             sum(abs(correct[k] - confidence[k]) for k in bins), counts["predicted"]

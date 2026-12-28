@@ -1,8 +1,10 @@
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Protocol
 
 from pydantic import Field
 
+from app.pipeline.factuality import Assessment
 from app.schemas import Kind, Record
 
 
@@ -25,6 +27,7 @@ class Reply:
     tokens: int | None = None
     input_tokens: int | None = None
     output_tokens: int | None = None
+    http_status: int | None = None
 
 
 class LLMClient(Protocol):
@@ -39,4 +42,11 @@ class Stats:
     calls: int = 0
     cost: float | None = None
     # Store indicators only, never raw drafts. Keys follow final point deduplication.
-    rewrite_checks: dict[str, tuple[bool, bool]] = field(default_factory=dict)
+    rewrite_checks: dict[str, tuple[Assessment, bool]] = field(default_factory=dict)
+    http_codes: Counter[int] = field(default_factory=Counter)
+    timeouts: Counter[str] = field(default_factory=Counter)
+    failed_attempts: int = 0
+    known_tokens: int = 0
+    known_cost: float = 0.0
+    priced_calls: int = 0
+    metered_calls: int = 0

@@ -30,7 +30,7 @@ def table(label: str, fields: list[str], rows: dict) -> list[str]:
         "|---" * (len(fields) + 1) + "|",
     ]
     for name, row in rows.items():
-        values = ["n/a" if row[k] is None else str(row[k]) for k in fields]
+        values = ["n/a" if row.get(k) is None else str(row[k]) for k in fields]
         lines.append("| " + " | ".join([str(name), *values]) + " |")
     return [*lines, ""]
 
@@ -58,6 +58,8 @@ def rewrite_tables(metrics: dict) -> list[str]:
         "raw_model_hallucination_rate",
         "verifier_intervention_rate",
         "final_hallucination_rate",
+        "raw_omission_rate",
+        "omission_rate",
     ]
     lines = [
         "## Rewrite checks",
