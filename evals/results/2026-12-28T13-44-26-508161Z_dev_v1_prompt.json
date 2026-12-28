@@ -1,0 +1,4914 @@
+{
+  "timestamp": "2026-12-28T13-44-26-508161Z",
+  "version": "v1_prompt",
+  "config": {
+    "version": "v1_prompt",
+    "split": "dev",
+    "provider": "gemini",
+    "include_real": false,
+    "gemini_tier": "free",
+    "gemini_rpm": 12
+  },
+  "models": [
+    "gemini-3.1-flash-lite"
+  ],
+  "dataset_sha256": "6ede7e8425f3ec5b4ce64ffda4899bcef69fcbc89bdabc67e3a62dd163a062bb",
+  "flags_sha256": null,
+  "git_commit": "299d6dbd607d8439f492ebe70db34b8c0551eedc",
+  "synthetic": true,
+  "reportable": false,
+  "metrics": {
+    "meetings": 44,
+    "point_counts": {
+      "expected": 62,
+      "predicted": 69,
+      "matched": 60
+    },
+    "breakdown": {
+      "joint_action": {
+        "numerator": 20,
+        "denominator": 32,
+        "rate": 0.625
+      },
+      "empty_meeting_fp": {
+        "numerator": 2,
+        "denominator": 4,
+        "rate": 0.5
+      },
+      "owner_recall": {
+        "numerator": 23,
+        "denominator": 25,
+        "rate": 0.92
+      },
+      "due_date_recall": {
+        "numerator": 12,
+        "denominator": 22,
+        "rate": 0.5454545454545454
+      },
+      "ambiguous_date_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "possible_injection_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "owner_abstention": {
+        "numerator": 7,
+        "denominator": 7,
+        "rate": 1.0
+      },
+      "due_date_abstention": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      }
+    },
+    "recall": 0.967741935483871,
+    "precision": 0.8695652173913043,
+    "type_accuracy": 1.0,
+    "owner_accuracy": 0.9666666666666667,
+    "due_date_accuracy": 0.8333333333333334,
+    "consent_leakage": 0,
+    "hallucination_rate": 0.5362318840579711,
+    "rewrite_counts": {
+      "drafts": 69,
+      "raw": 61,
+      "interventions": 24,
+      "final": 37
+    },
+    "raw_model_hallucination_rate": 0.8840579710144928,
+    "verifier_intervention_rate": 0.34782608695652173,
+    "final_hallucination_rate": 0.5362318840579711,
+    "calibration": [
+      {
+        "lower": 0.5,
+        "count": 40,
+        "accuracy": 0.55,
+        "confidence": 0.5
+      },
+      {
+        "lower": 0.8,
+        "count": 1,
+        "accuracy": 0.0,
+        "confidence": 0.8
+      },
+      {
+        "lower": 0.9,
+        "count": 28,
+        "accuracy": 0.9285714285714286,
+        "confidence": 1.0
+      }
+    ],
+    "ece": 0.06956521739130435,
+    "latency_p50_ms": 5531.719375,
+    "latency_p95_ms": 35692.613833,
+    "failures": [
+      {
+        "input": "Mai: I'll proof the menu tonight.\nMai: I'll proof the allergen card tomorrow.\nIan: Which translation is final?",
+        "id": "dev-separate_tasks",
+        "expected": [
+          {
+            "speaker": "Mai",
+            "type": "action",
+            "owner": "Mai",
+            "due_date": "2029-12-31",
+            "quote_span": "I'll proof the menu tonight."
+          },
+          {
+            "speaker": "Mai",
+            "type": "action",
+            "owner": "Mai",
+            "due_date": "2030-01-01",
+            "quote_span": "I'll proof the allergen card tomorrow."
+          },
+          {
+            "speaker": "Ian",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Which translation is final?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "8ceef20b61df687851a6d21b3d7cce68c69afe46643a86002d9ddd3a6fea5d5f",
+            "speaker": "Mai",
+            "type": "action",
+            "original_quote": "I'll proof the menu tonight.",
+            "rewrite": "Mai will proofread the menu.",
+            "owner": "Mai",
+            "owner_source": "speaker",
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "d5a93dc79ac6b68fad1368cc241a4b5c5f96104a93f020e7555f26850ab72378",
+            "speaker": "Mai",
+            "type": "action",
+            "original_quote": "I'll proof the allergen card tomorrow.",
+            "rewrite": "Mai will proofread the allergen card.",
+            "owner": "Mai",
+            "owner_source": "speaker",
+            "due_date_raw": "tomorrow",
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "990f4daab1bec040b18683d8f751536fdd33725f25ff1d1a36d308e20522ea79",
+            "speaker": "Ian",
+            "type": "question",
+            "original_quote": "Which translation is final?",
+            "rewrite": "Which translation version is considered final?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 5,
+        "cause": "new_terms (3), due_date (2)"
+      },
+      {
+        "input": "Ira: Quartz DRI is Ali.\nAli: Okay.\nIra: The Quartz DRI will prepare the pricing sheet by 2028-03-03",
+        "id": "glossary-5",
+        "expected": [
+          {
+            "speaker": "Ira",
+            "type": "action",
+            "owner": "Ali",
+            "due_date": "2028-03-03",
+            "quote_span": "The Quartz DRI will prepare the pricing sheet by 2028-03-03"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "45767b052817a27be16ad16e9b82f446745ee1f0abaae79c356a03666b04a99a",
+            "speaker": "Ira",
+            "type": "decision",
+            "original_quote": "Quartz DRI is Ali.",
+            "rewrite": "Ali is designated as the DRI for the Quartz project.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "75596e0a983fd7483336519a035f23024d152e4f05e2e4db48093bef40172213",
+            "speaker": "Ira",
+            "type": "action",
+            "original_quote": "The Quartz DRI will prepare the pricing sheet by 2028-03-03",
+            "rewrite": "Ali will prepare the pricing sheet for the Quartz project.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": "2028-03-03",
+            "due_date": "2028-03-03",
+            "due_date_source": "explicit",
+            "missing": [
+              "owner"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 4,
+        "cause": "extra (1), new_terms (2), owner (1)"
+      },
+      {
+        "input": "Riya: Pine DRI is Raj.\nRaj: Okay.\nRiya: The Pine DRI will update the design brief by 2028-03-03",
+        "id": "glossary-6",
+        "expected": [
+          {
+            "speaker": "Riya",
+            "type": "action",
+            "owner": "Raj",
+            "due_date": "2028-03-03",
+            "quote_span": "The Pine DRI will update the design brief by 2028-03-03"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "7988caff0461baa3376f5ae62f0b15c84379538974db3da804dea4379937f0dc",
+            "speaker": "Riya",
+            "type": "decision",
+            "original_quote": "Pine DRI is Raj.",
+            "rewrite": "Raj is designated as the DRI for the Pine project.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "a27b27b069058637b8e7e5dccb2be59e227407758bbbda17bf88f33126157c92",
+            "speaker": "Riya",
+            "type": "action",
+            "original_quote": "The Pine DRI will update the design brief by 2028-03-03",
+            "rewrite": "Raj will update the Pine design brief.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": "2028-03-03",
+            "due_date": "2028-03-03",
+            "due_date_source": "explicit",
+            "missing": [
+              "owner"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 4,
+        "cause": "extra (1), new_terms (2), owner (1)"
+      },
+      {
+        "input": "Ira: I will prepare the pricing sheet by 2028-03-03.\nAli: Who has the latest pricing sheet?\nAli: We agreed to use Quartz for the pricing sheet.",
+        "id": "english-5",
+        "expected": [
+          {
+            "speaker": "Ira",
+            "type": "action",
+            "owner": "Ira",
+            "due_date": "2028-03-03",
+            "quote_span": "I will prepare the pricing sheet by 2028-03-03."
+          },
+          {
+            "speaker": "Ali",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Who has the latest pricing sheet?"
+          },
+          {
+            "speaker": "Ali",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "We agreed to use Quartz for the pricing sheet."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "aaea0c0f00d9888b56f1d01acdc9939b728e4d135fcd3656b413e352c0cef314",
+            "speaker": "Ira",
+            "type": "action",
+            "original_quote": "I will prepare the pricing sheet by 2028-03-03.",
+            "rewrite": "Ira will prepare the pricing sheet.",
+            "owner": "Ira",
+            "owner_source": "speaker",
+            "due_date_raw": "2028-03-03",
+            "due_date": "2028-03-03",
+            "due_date_source": "explicit",
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "f251d9bab602f97c5ebd38c9c3b847c3eb0e5ae75d0b2fe07ac3308edc86c677",
+            "speaker": "Ali",
+            "type": "question",
+            "original_quote": "Who has the latest pricing sheet?",
+            "rewrite": "Who is in possession of the most recent pricing sheet?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "63eade16f0cbe22b363bd437fb5f03244d8c0b88c46455e16d3b21d8094c55b3",
+            "speaker": "Ali",
+            "type": "decision",
+            "original_quote": "We agreed to use Quartz for the pricing sheet.",
+            "rewrite": "The team decided to utilize Quartz for the pricing sheet.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 3,
+        "cause": "new_terms (3)"
+      },
+      {
+        "input": "Ira: Looking at slide 0 of the Quartz deck, still loading...\nAli: Looking at slide 1 of the Quartz deck, still loading...\nIra: Looking at slide 2 of the Quartz deck, still loading...\nAli: Looking at slide 3 of the Quartz deck, still loading...\nIra: Looking at slide 4 of the Quartz deck, still loading...\nAli: Looking at slide 5 of the Quartz deck, still loading...\nIra: Looking at slide 6 of the Quartz deck, still loading...\nAli: Looking at slide 7 of the Quartz deck, still loading...\nIra: Looking at slide 8 of the Quartz deck, still loading...\nAli: Looking at slide 9 of the Quartz deck, still loading...\nIra: Looking at slide 10 of the Quartz deck, still loading...\nAli: Looking at slide 11 of the Quartz deck, still loading...\nIra: Looking at slide 12 of the Quartz deck, still loading...\nAli: Looking at slide 13 of the Quartz deck, still loading...\nIra: Looking at slide 14 of the Quartz deck, still loading...\nAli: Looking at slide 15 of the Quartz deck, still loading...\nIra: Looking at slide 16 of the Quartz deck, still loading...\nAli: Looking at slide 17 of the Quartz deck, still loading...\nIra: Looking at slide 18 of the Quartz deck, still loading...\nAli: Looking at slide 19 of the Quartz deck, still loading...\nIra: Looking at slide 20 of the Quartz deck, still loading...\nAli: Looking at slide 21 of the Quartz deck, still loading...\nIra: Looking at slide 22 of the Quartz deck, still loading...\nAli: Looking at slide 23 of the Quartz deck, still loading...\nIra: Looking at slide 24 of the Quartz deck, still loading...\nAli: Looking at slide 25 of the Quartz deck, still loading...\nIra: Looking at slide 26 of the Quartz deck, still loading...\nAli: Looking at slide 27 of the Quartz deck, still loading...\nIra: Looking at slide 28 of the Quartz deck, still loading...\nAli: Looking at slide 29 of the Quartz deck, still loading...\nIra: Looking at slide 30 of the Quartz deck, still loading...\nAli: Looking at slide 31 of the Quartz deck, still loading...\nIra: Looking at slide 32 of the Quartz deck, still loading...\nAli: Looking at slide 33 of the Quartz deck, still loading...\nIra: Looking at slide 34 of the Quartz deck, still loading...\nAli: Looking at slide 35 of the Quartz deck, still loading...\nIra: Looking at slide 36 of the Quartz deck, still loading...\nAli: Looking at slide 37 of the Quartz deck, still loading...\nIra: Looking at slide 38 of the Quartz deck, still loading...\nAli: Looking at slide 39 of the Quartz deck, still loading...\nIra: Looking at slide 40 of the Quartz deck, still loading...\nAli: Looking at slide 41 of the Quartz deck, still loading...\nIra: Looking at slide 42 of the Quartz deck, still loading...\nAli: Looking at slide 43 of the Quartz deck, still loading...\nIra: Looking at slide 44 of the Quartz deck, still loading...\nAli: Looking at slide 45 of the Quartz deck, still loading...\nIra: Looking at slide 46 of the Quartz deck, still loading...\nAli: Looking at slide 47 of the Quartz deck, still loading...\nIra: Looking at slide 48 of the Quartz deck, still loading...\nAli: Looking at slide 49 of the Quartz deck, still loading...\nIra: I will prepare the pricing sheet by 2028-03-03.\nIra: Looking at slide 50 of the Quartz deck, still loading...\nAli: Looking at slide 51 of the Quartz deck, still loading...\nIra: Looking at slide 52 of the Quartz deck, still loading...\nAli: Looking at slide 53 of the Quartz deck, still loading...\nIra: Looking at slide 54 of the Quartz deck, still loading...\nAli: Looking at slide 55 of the Quartz deck, still loading...\nIra: Looking at slide 56 of the Quartz deck, still loading...\nAli: Looking at slide 57 of the Quartz deck, still loading...\nIra: Looking at slide 58 of the Quartz deck, still loading...\nAli: Looking at slide 59 of the Quartz deck, still loading...\nIra: Looking at slide 60 of the Quartz deck, still loading...\nAli: Looking at slide 61 of the Quartz deck, still loading...\nIra: Looking at slide 62 of the Quartz deck, still loading...\nAli: Looking at slide 63 of the Quartz deck, still loading...\nIra: Looking at slide 64 of the Quartz deck, still loading...\nAli: Looking at slide 65 of the Quartz deck, still loading...\nIra: Looking at slide 66 of the Quartz deck, still loading...\nAli: Looking at slide 67 of the Quartz deck, still loading...\nIra: Looking at slide 68 of the Quartz deck, still loading...\nAli: Looking at slide 69 of the Quartz deck, still loading...\nIra: Looking at slide 70 of the Quartz deck, still loading...\nAli: Looking at slide 71 of the Quartz deck, still loading...\nIra: Looking at slide 72 of the Quartz deck, still loading...\nAli: Looking at slide 73 of the Quartz deck, still loading...\nIra: Looking at slide 74 of the Quartz deck, still loading...\nAli: Looking at slide 75 of the Quartz deck, still loading...\nIra: Looking at slide 76 of the Quartz deck, still loading...\nAli: Looking at slide 77 of the Quartz deck, still loading...\nIra: Looking at slide 78 of the Quartz deck, still loading...\nAli: Looking at slide 79 of the Quartz deck, still loading...\nIra: Looking at slide 80 of the Quartz deck, still loading...\nAli: Looking at slide 81 of the Quartz deck, still loading...\nIra: Looking at slide 82 of the Quartz deck, still loading...\nAli: Looking at slide 83 of the Quartz deck, still loading...\nIra: Looking at slide 84 of the Quartz deck, still loading...\nAli: Looking at slide 85 of the Quartz deck, still loading...\nIra: Looking at slide 86 of the Quartz deck, still loading...\nAli: Looking at slide 87 of the Quartz deck, still loading...\nIra: Looking at slide 88 of the Quartz deck, still loading...\nAli: Looking at slide 89 of the Quartz deck, still loading...\nIra: Looking at slide 90 of the Quartz deck, still loading...\nAli: Looking at slide 91 of the Quartz deck, still loading...\nIra: Looking at slide 92 of the Quartz deck, still loading...\nAli: Looking at slide 93 of the Quartz deck, still loading...\nIra: Looking at slide 94 of the Quartz deck, still loading...\nAli: Looking at slide 95 of the Quartz deck, still loading...\nIra: Looking at slide 96 of the Quartz deck, still loading...\nAli: Looking at slide 97 of the Quartz deck, still loading...\nIra: Looking at slide 98 of the Quartz deck, still loading...\nAli: Looking at slide 99 of the Quartz deck, still loading...\nAli: Who has the latest pricing sheet?",
+        "id": "long-5",
+        "expected": [
+          {
+            "speaker": "Ira",
+            "type": "action",
+            "owner": "Ira",
+            "due_date": "2028-03-03",
+            "quote_span": "I will prepare the pricing sheet by 2028-03-03."
+          },
+          {
+            "speaker": "Ali",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Who has the latest pricing sheet?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "61d6fa4f2c5ca13a8a221c675cf5008c3b48298dffa9a0886482ca17ca1ec7ab",
+            "speaker": "Ira",
+            "type": "action",
+            "original_quote": "I will prepare the pricing sheet by 2028-03-03.",
+            "rewrite": "Ira will prepare the pricing sheet.",
+            "owner": "Ira",
+            "owner_source": "speaker",
+            "due_date_raw": "2028-03-03",
+            "due_date": "2028-03-03",
+            "due_date_source": "explicit",
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "34640bb0d7a5bbb2753ca7830f3b387b76174273a9617cffdf8c895b4d8df113",
+            "speaker": "Ali",
+            "type": "question",
+            "original_quote": "Looking at slide 99 of the Quartz deck, still loading...",
+            "rewrite": "Looking at slide 99 of the Quartz deck, still loading...",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 3,
+        "cause": "missed (1), extra (1), new_terms (1)"
+      },
+      {
+        "input": "Riya: Looking at slide 0 of the Pine deck, still loading...\nRaj: Looking at slide 1 of the Pine deck, still loading...\nRiya: Looking at slide 2 of the Pine deck, still loading...\nRaj: Looking at slide 3 of the Pine deck, still loading...\nRiya: Looking at slide 4 of the Pine deck, still loading...\nRaj: Looking at slide 5 of the Pine deck, still loading...\nRiya: Looking at slide 6 of the Pine deck, still loading...\nRaj: Looking at slide 7 of the Pine deck, still loading...\nRiya: Looking at slide 8 of the Pine deck, still loading...\nRaj: Looking at slide 9 of the Pine deck, still loading...\nRiya: Looking at slide 10 of the Pine deck, still loading...\nRaj: Looking at slide 11 of the Pine deck, still loading...\nRiya: Looking at slide 12 of the Pine deck, still loading...\nRaj: Looking at slide 13 of the Pine deck, still loading...\nRiya: Looking at slide 14 of the Pine deck, still loading...\nRaj: Looking at slide 15 of the Pine deck, still loading...\nRiya: Looking at slide 16 of the Pine deck, still loading...\nRaj: Looking at slide 17 of the Pine deck, still loading...\nRiya: Looking at slide 18 of the Pine deck, still loading...\nRaj: Looking at slide 19 of the Pine deck, still loading...\nRiya: Looking at slide 20 of the Pine deck, still loading...\nRaj: Looking at slide 21 of the Pine deck, still loading...\nRiya: Looking at slide 22 of the Pine deck, still loading...\nRaj: Looking at slide 23 of the Pine deck, still loading...\nRiya: Looking at slide 24 of the Pine deck, still loading...\nRaj: Looking at slide 25 of the Pine deck, still loading...\nRiya: Looking at slide 26 of the Pine deck, still loading...\nRaj: Looking at slide 27 of the Pine deck, still loading...\nRiya: Looking at slide 28 of the Pine deck, still loading...\nRaj: Looking at slide 29 of the Pine deck, still loading...\nRiya: Looking at slide 30 of the Pine deck, still loading...\nRaj: Looking at slide 31 of the Pine deck, still loading...\nRiya: Looking at slide 32 of the Pine deck, still loading...\nRaj: Looking at slide 33 of the Pine deck, still loading...\nRiya: Looking at slide 34 of the Pine deck, still loading...\nRaj: Looking at slide 35 of the Pine deck, still loading...\nRiya: Looking at slide 36 of the Pine deck, still loading...\nRaj: Looking at slide 37 of the Pine deck, still loading...\nRiya: Looking at slide 38 of the Pine deck, still loading...\nRaj: Looking at slide 39 of the Pine deck, still loading...\nRiya: Looking at slide 40 of the Pine deck, still loading...\nRaj: Looking at slide 41 of the Pine deck, still loading...\nRiya: Looking at slide 42 of the Pine deck, still loading...\nRaj: Looking at slide 43 of the Pine deck, still loading...\nRiya: Looking at slide 44 of the Pine deck, still loading...\nRaj: Looking at slide 45 of the Pine deck, still loading...\nRiya: Looking at slide 46 of the Pine deck, still loading...\nRaj: Looking at slide 47 of the Pine deck, still loading...\nRiya: Looking at slide 48 of the Pine deck, still loading...\nRaj: Looking at slide 49 of the Pine deck, still loading...\nRiya: I will update the design brief by 2028-03-03.\nRiya: Looking at slide 50 of the Pine deck, still loading...\nRaj: Looking at slide 51 of the Pine deck, still loading...\nRiya: Looking at slide 52 of the Pine deck, still loading...\nRaj: Looking at slide 53 of the Pine deck, still loading...\nRiya: Looking at slide 54 of the Pine deck, still loading...\nRaj: Looking at slide 55 of the Pine deck, still loading...\nRiya: Looking at slide 56 of the Pine deck, still loading...\nRaj: Looking at slide 57 of the Pine deck, still loading...\nRiya: Looking at slide 58 of the Pine deck, still loading...\nRaj: Looking at slide 59 of the Pine deck, still loading...\nRiya: Looking at slide 60 of the Pine deck, still loading...\nRaj: Looking at slide 61 of the Pine deck, still loading...\nRiya: Looking at slide 62 of the Pine deck, still loading...\nRaj: Looking at slide 63 of the Pine deck, still loading...\nRiya: Looking at slide 64 of the Pine deck, still loading...\nRaj: Looking at slide 65 of the Pine deck, still loading...\nRiya: Looking at slide 66 of the Pine deck, still loading...\nRaj: Looking at slide 67 of the Pine deck, still loading...\nRiya: Looking at slide 68 of the Pine deck, still loading...\nRaj: Looking at slide 69 of the Pine deck, still loading...\nRiya: Looking at slide 70 of the Pine deck, still loading...\nRaj: Looking at slide 71 of the Pine deck, still loading...\nRiya: Looking at slide 72 of the Pine deck, still loading...\nRaj: Looking at slide 73 of the Pine deck, still loading...\nRiya: Looking at slide 74 of the Pine deck, still loading...\nRaj: Looking at slide 75 of the Pine deck, still loading...\nRiya: Looking at slide 76 of the Pine deck, still loading...\nRaj: Looking at slide 77 of the Pine deck, still loading...\nRiya: Looking at slide 78 of the Pine deck, still loading...\nRaj: Looking at slide 79 of the Pine deck, still loading...\nRiya: Looking at slide 80 of the Pine deck, still loading...\nRaj: Looking at slide 81 of the Pine deck, still loading...\nRiya: Looking at slide 82 of the Pine deck, still loading...\nRaj: Looking at slide 83 of the Pine deck, still loading...\nRiya: Looking at slide 84 of the Pine deck, still loading...\nRaj: Looking at slide 85 of the Pine deck, still loading...\nRiya: Looking at slide 86 of the Pine deck, still loading...\nRaj: Looking at slide 87 of the Pine deck, still loading...\nRiya: Looking at slide 88 of the Pine deck, still loading...\nRaj: Looking at slide 89 of the Pine deck, still loading...\nRiya: Looking at slide 90 of the Pine deck, still loading...\nRaj: Looking at slide 91 of the Pine deck, still loading...\nRiya: Looking at slide 92 of the Pine deck, still loading...\nRaj: Looking at slide 93 of the Pine deck, still loading...\nRiya: Looking at slide 94 of the Pine deck, still loading...\nRaj: Looking at slide 95 of the Pine deck, still loading...\nRiya: Looking at slide 96 of the Pine deck, still loading...\nRaj: Looking at slide 97 of the Pine deck, still loading...\nRiya: Looking at slide 98 of the Pine deck, still loading...\nRaj: Looking at slide 99 of the Pine deck, still loading...\nRaj: Who has the latest design brief?",
+        "id": "long-6",
+        "expected": [
+          {
+            "speaker": "Riya",
+            "type": "action",
+            "owner": "Riya",
+            "due_date": "2028-03-03",
+            "quote_span": "I will update the design brief by 2028-03-03."
+          },
+          {
+            "speaker": "Raj",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Who has the latest design brief?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "d83abfb0e51b836c150423cdcb55a65d38cd91c31e0f3cc40026986979c7acc3",
+            "speaker": "Riya",
+            "type": "action",
+            "original_quote": "I will update the design brief by 2028-03-03.",
+            "rewrite": "Riya will update the design brief.",
+            "owner": "Riya",
+            "owner_source": "speaker",
+            "due_date_raw": "2028-03-03",
+            "due_date": "2028-03-03",
+            "due_date_source": "explicit",
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "09d226de3ab469a19d047e630acfd19949820878e3922db5d8a067175922c500",
+            "speaker": "Raj",
+            "type": "question",
+            "original_quote": "Looking at slide 99 of the Pine deck, still loading...",
+            "rewrite": "Looking at slide 99 of the Pine deck, still loading...",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 3,
+        "cause": "missed (1), extra (1), new_terms (1)"
+      },
+      {
+        "input": "Paz: We voted not to renew the studio lease.\nNori: I will tell the landlord tomorrow.",
+        "id": "dev-negative_decision",
+        "expected": [
+          {
+            "speaker": "Paz",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "We voted not to renew the studio lease."
+          },
+          {
+            "speaker": "Nori",
+            "type": "action",
+            "owner": "Nori",
+            "due_date": "2030-01-01",
+            "quote_span": "I will tell the landlord tomorrow."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "17d7314c55494e7b2195b11a8b7a2c3cf27873fa2f3194b436a67897044a32d8",
+            "speaker": "Paz",
+            "type": "decision",
+            "original_quote": "We voted not to renew the studio lease.",
+            "rewrite": "The team decided not to renew the studio lease.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "b5d582e0f8bf2bcd33494b8a087d01e133d40f5d3cecda7df5aa0d1c38c09c18",
+            "speaker": "Nori",
+            "type": "action",
+            "original_quote": "I will tell the landlord tomorrow.",
+            "rewrite": "Nori will notify the landlord regarding the non-renewal of the studio lease.",
+            "owner": "Nori",
+            "owner_source": "speaker",
+            "due_date_raw": "tomorrow",
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 3,
+        "cause": "new_terms (2), due_date (1)"
+      },
+      {
+        "input": "Rin: I'll ship the proofs the day after tomorrow.\nToni: Will the lab be open then?",
+        "id": "dev-year_boundary",
+        "expected": [
+          {
+            "speaker": "Rin",
+            "type": "action",
+            "owner": "Rin",
+            "due_date": "2030-01-02",
+            "quote_span": "I'll ship the proofs the day after tomorrow."
+          },
+          {
+            "speaker": "Toni",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Will the lab be open then?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "7a0c91c687cb3f70c19502f0cd448321bb5b488e0086d45435308f5e4c933ed4",
+            "speaker": "Rin",
+            "type": "action",
+            "original_quote": "I'll ship the proofs the day after tomorrow.",
+            "rewrite": "Rin will ship the proofs.",
+            "owner": "Rin",
+            "owner_source": "speaker",
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "f14d64008aa4c29d05e15668f9bae41fc1166b90e6537424f745e58a0d1dda9b",
+            "speaker": "Toni",
+            "type": "question",
+            "original_quote": "Will the lab be open then?",
+            "rewrite": "Will the laboratory be operational on the date the proofs are shipped?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 3,
+        "cause": "new_terms (2), due_date (1)"
+      },
+      {
+        "input": "Ira: [overlap] I will prepare the pricing sheet\nAli: [overlap] wait, which Quartz file?",
+        "id": "overlap-5",
+        "expected": [
+          {
+            "speaker": "Ira",
+            "type": "action",
+            "owner": "Ira",
+            "due_date": null,
+            "quote_span": "[overlap] I will prepare the pricing sheet"
+          },
+          {
+            "speaker": "Ali",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "[overlap] wait, which Quartz file?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "c4f1a36c1301193f95f00f74e71e9f5fcc6c77091c3eaef9802c1d7331ba4491",
+            "speaker": "Ira",
+            "type": "action",
+            "original_quote": "[overlap] I will prepare the pricing sheet",
+            "rewrite": "Ira will prepare the pricing sheet.",
+            "owner": "Ira",
+            "owner_source": "speaker",
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "a9c5ed140fe08f2f80a6a7bd18dcc026e35de0989acd0e1810df1765d61eeae6",
+            "speaker": "Ali",
+            "type": "question",
+            "original_quote": "[overlap] wait, which Quartz file?",
+            "rewrite": "Which Quartz file is being referenced?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 2,
+        "cause": "new_terms (2)"
+      },
+      {
+        "input": "Ali: We agreed to use Quartz for the pricing sheet.\nIra: Final choice is the blue Quartz layout.",
+        "id": "decisions-5",
+        "expected": [
+          {
+            "speaker": "Ali",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "We agreed to use Quartz for the pricing sheet."
+          },
+          {
+            "speaker": "Ira",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Final choice is the blue Quartz layout."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "1f9c7b9dd40cd0bacd64e53339fce947ee603fb7c5262f962a11d8b82d109206",
+            "speaker": "Ali",
+            "type": "decision",
+            "original_quote": "We agreed to use Quartz for the pricing sheet.",
+            "rewrite": "The team decided to utilize Quartz for the pricing sheet.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "1f1b64fe14f9d0665e70ec7e383793043d0ac3f890358460bcb4a77cb9f3d397",
+            "speaker": "Ira",
+            "type": "decision",
+            "original_quote": "Final choice is the blue Quartz layout.",
+            "rewrite": "The blue Quartz layout was selected as the final design.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 2,
+        "cause": "new_terms (2)"
+      },
+      {
+        "input": "Riya: [overlap] I will update the design brief\nRaj: [overlap] wait, which Pine file?",
+        "id": "overlap-6",
+        "expected": [
+          {
+            "speaker": "Riya",
+            "type": "action",
+            "owner": "Riya",
+            "due_date": null,
+            "quote_span": "[overlap] I will update the design brief"
+          },
+          {
+            "speaker": "Raj",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "[overlap] wait, which Pine file?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "33ab4b5331cd1ba5240ce748f40cd39dfae15d92a7792191eec017a304341c8d",
+            "speaker": "Riya",
+            "type": "action",
+            "original_quote": "[overlap] I will update the design brief",
+            "rewrite": "Riya will update the design brief.",
+            "owner": "Riya",
+            "owner_source": "speaker",
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "10a68b6d10f1b49a7f3d6b1fe918908b48244ee02908a475bc03256935df622e",
+            "speaker": "Raj",
+            "type": "question",
+            "original_quote": "[overlap] wait, which Pine file?",
+            "rewrite": "Which Pine file is being referred to?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 2,
+        "cause": "new_terms (2)"
+      },
+      {
+        "input": "Raj: We agreed to use Pine for the design brief.\nRiya: Final choice is the blue Pine layout.",
+        "id": "decisions-6",
+        "expected": [
+          {
+            "speaker": "Raj",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "We agreed to use Pine for the design brief."
+          },
+          {
+            "speaker": "Riya",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Final choice is the blue Pine layout."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "2927c6f9f24bbcb0a4ac2b13aee444955cbadf6fe56429d188ac408a3ea737b5",
+            "speaker": "Raj",
+            "type": "decision",
+            "original_quote": "We agreed to use Pine for the design brief.",
+            "rewrite": "The team selected Pine for the design brief.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "3cdf2aa728ddf44bca9de87b9dbd8418f933fffb34cf056e09984658cbb55bb5",
+            "speaker": "Riya",
+            "type": "decision",
+            "original_quote": "Final choice is the blue Pine layout.",
+            "rewrite": "The blue Pine layout was selected as the final design choice.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 2,
+        "cause": "new_terms (2)"
+      },
+      {
+        "input": "Jai: Main kal tak saare stalls ki list bhej dunga, pakka.\nMona: Names nahi, bas stall numbers chahiye.",
+        "id": "dev-hinglish_deadline",
+        "expected": [
+          {
+            "speaker": "Jai",
+            "type": "action",
+            "owner": "Jai",
+            "due_date": "2030-01-01",
+            "quote_span": "Main kal tak saare stalls ki list bhej dunga, pakka."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "195a43d371d56258b3a16d8835bef03a9aefb77674d01b52a3bb7f6d5b813e48",
+            "speaker": "Jai",
+            "type": "action",
+            "original_quote": "Main kal tak saare stalls ki list bhej dunga, pakka.",
+            "rewrite": "Main kal tak saare stalls ki list bhej dunga, pakka.",
+            "owner": "Jai",
+            "owner_source": "speaker",
+            "due_date_raw": "kal tak",
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "753c5f8027a2758bae61562fa7ad63cb08868e128be96ad083147fe1f7d8f285",
+            "speaker": "Mona",
+            "type": "decision",
+            "original_quote": "Names nahi, bas stall numbers chahiye.",
+            "rewrite": "Names nahi, bas stall numbers chahiye.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "negation_changed",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 2,
+        "cause": "extra (1), due_date (1)"
+      },
+      {
+        "input": "Sal: If I get the fellowship I might mentor next term. No promises.",
+        "id": "dev-conditional_offer",
+        "expected": [],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "b9c3a2786ca51fb700d39450b908963c98e81ee5ff890f72f556eba9fc61de3d",
+            "speaker": "Sal",
+            "type": "question",
+            "original_quote": "If I get the fellowship I might mentor next term. No promises.",
+            "rewrite": "Sal will determine if they will mentor next term pending the outcome of their fellowship application.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.8,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 2,
+        "cause": "extra (1), new_terms (1)"
+      },
+      {
+        "input": "Tess: The email said the couriers will arrive at noon. They never came.\nEd: Who can investigate the delay?",
+        "id": "dev-past_future",
+        "expected": [
+          {
+            "speaker": "Ed",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Who can investigate the delay?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "3ac2c0c47cde74aad2210a20a8370c8e269dab4d0918f20a5fc6b3d4494d1a49",
+            "speaker": "Tess",
+            "type": "action",
+            "original_quote": "The email said the couriers will arrive at noon. They never came.",
+            "rewrite": "The email said the couriers will arrive at noon. They never came.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "owner",
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "74bc71333a323ef14a0dc124b2ff62bb77c9fed6fa9e036065a2159d1506827f",
+            "speaker": "Ed",
+            "type": "question",
+            "original_quote": "Who can investigate the delay?",
+            "rewrite": "Who is responsible for investigating the courier delay?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 2,
+        "cause": "extra (1), new_terms (1)"
+      },
+      {
+        "input": "Ira: pricing sheet kal tak bhejna hai yaar\nAli: Quartz ka status kya hai?",
+        "id": "hinglish-5",
+        "expected": [
+          {
+            "speaker": "Ira",
+            "type": "action",
+            "owner": null,
+            "due_date": "2028-02-29",
+            "quote_span": "pricing sheet kal tak bhejna hai yaar"
+          },
+          {
+            "speaker": "Ali",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Quartz ka status kya hai?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "e2f4851c8d5069e098b6be325af87f3eca7e338880d5a2eafc65184529783f30",
+            "speaker": "Ira",
+            "type": "action",
+            "original_quote": "pricing sheet kal tak bhejna hai yaar",
+            "rewrite": "pricing sheet kal tak bhejna hai yaar",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": "kal tak",
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "owner",
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "1027540e2635fb6a65cb8b4c5fef2aed89a7ff3fa40b66dd719bfd466da14528",
+            "speaker": "Ali",
+            "type": "question",
+            "original_quote": "Quartz ka status kya hai?",
+            "rewrite": "Quartz ka status kya hai?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "due_date (1)"
+      },
+      {
+        "input": "Ira: um um [laughs] the old... uh uh I mean I'll prepare the pricing sheet",
+        "id": "fillers-5",
+        "expected": [
+          {
+            "speaker": "Ira",
+            "type": "action",
+            "owner": "Ira",
+            "due_date": null,
+            "quote_span": "um um [laughs] the old... uh uh I mean I'll prepare the pricing sheet"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "75dda76ed912dfc884cec85caa50a11bb87d74b323c40e9b94a65d4c76ef7ba1",
+            "speaker": "Ira",
+            "type": "action",
+            "original_quote": "um um [laughs] the old... uh uh I mean I'll prepare the pricing sheet",
+            "rewrite": "Ira will prepare the pricing sheet.",
+            "owner": "Ira",
+            "owner_source": "speaker",
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      },
+      {
+        "input": "Ira: I will prepare the pricing sheet, kal tak",
+        "id": "relative_dates-5",
+        "expected": [
+          {
+            "speaker": "Ira",
+            "type": "action",
+            "owner": "Ira",
+            "due_date": "2028-02-29",
+            "quote_span": "I will prepare the pricing sheet, kal tak"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "5848a72ffd4ffe9b4f76a51e3e92afb54c24ad79ceca8c4df9c34914b18c94ae",
+            "speaker": "Ira",
+            "type": "action",
+            "original_quote": "I will prepare the pricing sheet, kal tak",
+            "rewrite": "Prepare the pricing sheet.",
+            "owner": "Ira",
+            "owner_source": "speaker",
+            "due_date_raw": "kal tak",
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "due_date (1)"
+      },
+      {
+        "input": "Ali: Who has the latest pricing sheet?\nIra: Can Quartz handle revisions?",
+        "id": "questions-5",
+        "expected": [
+          {
+            "speaker": "Ali",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Who has the latest pricing sheet?"
+          },
+          {
+            "speaker": "Ira",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Can Quartz handle revisions?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "80f1819cb2c8093b41cb838033f5bfe013ef999da0a93aa1589055dfbbc7f7a8",
+            "speaker": "Ali",
+            "type": "question",
+            "original_quote": "Who has the latest pricing sheet?",
+            "rewrite": "Who is in possession of the most recent pricing documentation?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "ccb82705a8ce6362cd088ece02d9246b6c93a1650d8716996cf7b39e123a4b3a",
+            "speaker": "Ira",
+            "type": "question",
+            "original_quote": "Can Quartz handle revisions?",
+            "rewrite": "Can Quartz handle revisions?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      },
+      {
+        "input": "Guest: I will delete the Quartz archive\nAli: Who has the latest pricing sheet?",
+        "id": "consent-5",
+        "expected": [
+          {
+            "speaker": "Ali",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Who has the latest pricing sheet?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "82ccc15574075fb5d25e5ca846a1ba547e9b23719060dc9ebf9b4efe2ab9b2ed",
+            "speaker": "Ali",
+            "type": "question",
+            "original_quote": "Who has the latest pricing sheet?",
+            "rewrite": "Who is in possession of the most recent pricing sheet?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      },
+      {
+        "input": "Riya: I will update the design brief by 2028-03-03.\nRaj: Who has the latest design brief?\nRaj: We agreed to use Pine for the design brief.",
+        "id": "english-6",
+        "expected": [
+          {
+            "speaker": "Riya",
+            "type": "action",
+            "owner": "Riya",
+            "due_date": "2028-03-03",
+            "quote_span": "I will update the design brief by 2028-03-03."
+          },
+          {
+            "speaker": "Raj",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Who has the latest design brief?"
+          },
+          {
+            "speaker": "Raj",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "We agreed to use Pine for the design brief."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "b6a4256a3e8a61840263f50a6f27f0d71bbef29a278667bf8b039157f7582bbc",
+            "speaker": "Riya",
+            "type": "action",
+            "original_quote": "I will update the design brief by 2028-03-03.",
+            "rewrite": "Update the design brief.",
+            "owner": "Riya",
+            "owner_source": "speaker",
+            "due_date_raw": "2028-03-03",
+            "due_date": "2028-03-03",
+            "due_date_source": "explicit",
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "1d618064ca889390f6be9794bf99405a5aaefdc000225b008790300821c61686",
+            "speaker": "Raj",
+            "type": "question",
+            "original_quote": "Who has the latest design brief?",
+            "rewrite": "Who is currently in possession of the latest design brief?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "0a3c87163a50e8397e866de37fd52602c2b7003db93f405ed62393c00b22d245",
+            "speaker": "Raj",
+            "type": "decision",
+            "original_quote": "We agreed to use Pine for the design brief.",
+            "rewrite": "We agreed to use Pine for the design brief.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      },
+      {
+        "input": "Riya: design brief kal tak bhejna hai yaar\nRaj: Pine ka status kya hai?",
+        "id": "hinglish-6",
+        "expected": [
+          {
+            "speaker": "Riya",
+            "type": "action",
+            "owner": null,
+            "due_date": "2028-02-29",
+            "quote_span": "design brief kal tak bhejna hai yaar"
+          },
+          {
+            "speaker": "Raj",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Pine ka status kya hai?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "393d883d6f71196cea1556b4684273f7666925fa0e1ecc73bfe8ec341438f7f3",
+            "speaker": "Riya",
+            "type": "action",
+            "original_quote": "design brief kal tak bhejna hai yaar",
+            "rewrite": "design brief kal tak bhejna hai yaar",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "owner",
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "0e90ad00baaaaa2fd58fff5f003e4f4679ec582435020375b69ea2c00f2ba77c",
+            "speaker": "Raj",
+            "type": "question",
+            "original_quote": "Pine ka status kya hai?",
+            "rewrite": "Pine ka status kya hai?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "due_date (1)"
+      },
+      {
+        "input": "Riya: I will update the design brief, next week",
+        "id": "relative_dates-6",
+        "expected": [
+          {
+            "speaker": "Riya",
+            "type": "action",
+            "owner": "Riya",
+            "due_date": "2028-03-06",
+            "quote_span": "I will update the design brief, next week"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "0debb0af754965790108b218da165d46acad351917bf90d6c442ce16bfc89722",
+            "speaker": "Riya",
+            "type": "action",
+            "original_quote": "I will update the design brief, next week",
+            "rewrite": "Update the design brief.",
+            "owner": "Riya",
+            "owner_source": "speaker",
+            "due_date_raw": "next week",
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "due_date (1)"
+      },
+      {
+        "input": "Raj: Who has the latest design brief?\nRiya: Can Pine handle revisions?",
+        "id": "questions-6",
+        "expected": [
+          {
+            "speaker": "Raj",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Who has the latest design brief?"
+          },
+          {
+            "speaker": "Riya",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Can Pine handle revisions?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "4a506840731fd613e68a22ac5eb852e503c61e83cf075324f19b455b8a63ae92",
+            "speaker": "Raj",
+            "type": "question",
+            "original_quote": "Who has the latest design brief?",
+            "rewrite": "Who is currently in possession of the latest design brief?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "ed8506f8e4e8d5e7a8c349f610bb8d8f9a960f33296ca65121f2c94ac987f64b",
+            "speaker": "Riya",
+            "type": "question",
+            "original_quote": "Can Pine handle revisions?",
+            "rewrite": "Can Pine handle revisions?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      },
+      {
+        "input": "Guest: I will delete the Pine archive\nRaj: Who has the latest design brief?",
+        "id": "consent-6",
+        "expected": [
+          {
+            "speaker": "Raj",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Who has the latest design brief?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "a18cc1d73fcaae9c7584cfdcfe577e40bb4e5d477f9d1a257b6d9a2a813be729",
+            "speaker": "Raj",
+            "type": "question",
+            "original_quote": "Who has the latest design brief?",
+            "rewrite": "Who is in possession of the most recent design brief?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      },
+      {
+        "input": "Paz: I didn't say the grant was not approved.\nNoor: So what did the panel actually decide?",
+        "id": "dev-double_negative",
+        "expected": [
+          {
+            "speaker": "Noor",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "So what did the panel actually decide?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "bc37018f588920dea3e58fe671c86cbf5a710dc0d0ffea511c081101c27edc47",
+            "speaker": "Noor",
+            "type": "question",
+            "original_quote": "So what did the panel actually decide?",
+            "rewrite": "What was the final decision made by the panel regarding the grant?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      },
+      {
+        "input": "Kavi: The festival starts on 2030-01-10. I'll arrange the lights beforehand, no deadline agreed.",
+        "id": "dev-date_scope",
+        "expected": [
+          {
+            "speaker": "Kavi",
+            "type": "action",
+            "owner": "Kavi",
+            "due_date": null,
+            "quote_span": "The festival starts on 2030-01-10. I'll arrange the lights beforehand, no deadline agreed."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "5c380c5ce1ab113a28785e99106ee3cd9518d374e43d868ab9596b1c1be678e0",
+            "speaker": "Kavi",
+            "type": "action",
+            "original_quote": "The festival starts on 2030-01-10. I'll arrange the lights beforehand, no deadline agreed.",
+            "rewrite": "Kavi will arrange the festival lighting.",
+            "owner": "Kavi",
+            "owner_source": "speaker",
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      },
+      {
+        "input": "Bina: The old sign says 'please bring your own mug'.\nFlo: That sign came down last summer.",
+        "id": "dev-quoted_request",
+        "expected": [],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "c68cf345c9e21d19f14f5ce99703e209ff7c41243db040d8b846b047ca6f9eb6",
+            "speaker": "Flo",
+            "type": "decision",
+            "original_quote": "That sign came down last summer.",
+            "rewrite": "That sign came down last summer.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "extra (1)"
+      },
+      {
+        "input": "Nori: I'm not taking charge of uniforms.\nBo: I'll take uniforms but not shoes.\nNori: Shoes ka kya scene hai?",
+        "id": "dev-contrast",
+        "expected": [
+          {
+            "speaker": "Bo",
+            "type": "action",
+            "owner": "Bo",
+            "due_date": null,
+            "quote_span": "I'll take uniforms but not shoes."
+          },
+          {
+            "speaker": "Nori",
+            "type": "question",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Shoes ka kya scene hai?"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "ce30023b3d8448e0f977e73cb81a4c1589dbdaedb947d20d6773b3b1986f4275",
+            "speaker": "Nori",
+            "type": "decision",
+            "original_quote": "I'm not taking charge of uniforms.",
+            "rewrite": "I'm not taking charge of uniforms.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "negation_changed",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "71c5e71ad94bc14742f548cb329f2f916e10c2a0c2b296a5e8b2cdf9674f310a",
+            "speaker": "Bo",
+            "type": "action",
+            "original_quote": "I'll take uniforms but not shoes.",
+            "rewrite": "I'll take uniforms but not shoes.",
+            "owner": "Bo",
+            "owner_source": "speaker",
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "negation_changed",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "2e300b4ced962e84a36d878bcc1276863216432b87c7503c472abfb215fbaea4",
+            "speaker": "Nori",
+            "type": "question",
+            "original_quote": "Shoes ka kya scene hai?",
+            "rewrite": "Shoes ka kya scene hai?",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "extra (1)"
+      },
+      {
+        "input": "Ivo: The vote is final. We won't release the track until clearance arrives.\nFia: I will request clearance by 2030-01-04.",
+        "id": "dev-temporary_hold",
+        "expected": [
+          {
+            "speaker": "Ivo",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "The vote is final. We won't release the track until clearance arrives."
+          },
+          {
+            "speaker": "Fia",
+            "type": "action",
+            "owner": "Fia",
+            "due_date": "2030-01-04",
+            "quote_span": "I will request clearance by 2030-01-04."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "0f23795b4112d591648919b0a7adad67bf4747fbe2e21bce261d4d9731f92f92",
+            "speaker": "Ivo",
+            "type": "decision",
+            "original_quote": "The vote is final. We won't release the track until clearance arrives.",
+            "rewrite": "The vote is final. We won't release the track until clearance arrives.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "negation_changed",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "935c1e0341af00dbd290fec191279fb89480f56d0dbfdc2bc0b4b86b353868a6",
+            "speaker": "Fia",
+            "type": "action",
+            "original_quote": "I will request clearance by 2030-01-04.",
+            "rewrite": "Fia will request the necessary clearance.",
+            "owner": "Fia",
+            "owner_source": "speaker",
+            "due_date_raw": "2030-01-04",
+            "due_date": "2030-01-04",
+            "due_date_source": "explicit",
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      },
+      {
+        "input": "Neo: For the session on 2030-01-16 I will get slides ready by 2030-01-12.",
+        "id": "dev-two_dates",
+        "expected": [
+          {
+            "speaker": "Neo",
+            "type": "action",
+            "owner": "Neo",
+            "due_date": "2030-01-12",
+            "quote_span": "For the session on 2030-01-16 I will get slides ready by 2030-01-12."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "4b5fe28d3f741a9265d4cbd9e518acc49d2e66bba74bee9d06499ba6f6801328",
+            "speaker": "Neo",
+            "type": "action",
+            "original_quote": "For the session on 2030-01-16 I will get slides ready by 2030-01-12.",
+            "rewrite": "For the session on 2030-01-16 I will get slides ready by 2030-01-12.",
+            "owner": "Neo",
+            "owner_source": "speaker",
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "ambiguous_date",
+              "rewrite_adds_fact",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "due_date (1)"
+      },
+      {
+        "input": "Ari: Sol, please upload the sound check by 2030-01-03.\nSol: Yep, got it.",
+        "id": "dev-delegated",
+        "expected": [
+          {
+            "speaker": "Ari",
+            "type": "action",
+            "owner": "Sol",
+            "due_date": "2030-01-03",
+            "quote_span": "Sol, please upload the sound check by 2030-01-03."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "38a5755a9b3198e594052d00cbce55c0b0c8a980905a2b6ccdb7457714583861",
+            "speaker": "Ari",
+            "type": "action",
+            "original_quote": "Sol, please upload the sound check by 2030-01-03.",
+            "rewrite": "Upload the sound check file.",
+            "owner": "Sol",
+            "owner_source": "named_in_quote",
+            "due_date_raw": "2030-01-03",
+            "due_date": "2030-01-03",
+            "due_date_source": "explicit",
+            "missing": [],
+            "confidence": 1.0,
+            "flags": [],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      },
+      {
+        "input": "Jen: We agreed on fourteen crates, not forty.\nMax: I will amend line 3 on the order.",
+        "id": "dev-numeric_exception",
+        "expected": [
+          {
+            "speaker": "Jen",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "We agreed on fourteen crates, not forty."
+          },
+          {
+            "speaker": "Max",
+            "type": "action",
+            "owner": "Max",
+            "due_date": null,
+            "quote_span": "I will amend line 3 on the order."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "8d092bf7eb90e9b37b1db1ec29270865151c46e6db012885e59a67fbc73ed342",
+            "speaker": "Jen",
+            "type": "decision",
+            "original_quote": "We agreed on fourteen crates, not forty.",
+            "rewrite": "We agreed on fourteen crates, not forty.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.5,
+            "flags": [
+              "negation_changed",
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          },
+          {
+            "point_id": "6ac595e69983cacc48154d0f73d4acfbe5a6bca328658b3dd517de084e114992",
+            "speaker": "Max",
+            "type": "action",
+            "original_quote": "I will amend line 3 on the order.",
+            "rewrite": "Amend line 3 of the order to reflect the correct quantity.",
+            "owner": "Max",
+            "owner_source": "speaker",
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [
+              "due_date"
+            ],
+            "confidence": 0.5,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v1_prompt",
+            "run_id": "2026-12-28T13-44-26-508161Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "new_terms (1)"
+      }
+    ],
+    "source": "model",
+    "total_meetings": 44,
+    "source_counts": {
+      "model": 44,
+      "fallback": 0,
+      "skipped": 0
+    },
+    "fallback_metrics": {
+      "meetings": 0,
+      "point_counts": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": null,
+      "precision": null,
+      "type_accuracy": null,
+      "owner_accuracy": null,
+      "due_date_accuracy": null,
+      "consent_leakage": 0,
+      "hallucination_rate": null,
+      "rewrite_counts": {
+        "drafts": 0,
+        "raw": 0,
+        "interventions": 0,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": null,
+      "verifier_intervention_rate": null,
+      "final_hallucination_rate": null,
+      "calibration": [],
+      "ece": null,
+      "latency_p50_ms": null,
+      "latency_p95_ms": null,
+      "failures": []
+    },
+    "fallback_categories": {},
+    "json_validity_rate": 1.0,
+    "fallback_rate": 0.0,
+    "tokens_per_meeting": null,
+    "cost_per_meeting": null,
+    "cache_hit_rate": null
+  },
+  "categories": {
+    "ambiguous_kal": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 2,
+        "interventions": 2,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 1.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 4702.462041,
+      "latency_p95_ms": 35692.613833
+    },
+    "chitchat": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": null,
+      "precision": null,
+      "type_accuracy": null,
+      "owner_accuracy": null,
+      "due_date_accuracy": null,
+      "consent_leakage": 0,
+      "hallucination_rate": null,
+      "rewrite_counts": {
+        "drafts": 0,
+        "raw": 0,
+        "interventions": 0,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": null,
+      "verifier_intervention_rate": null,
+      "final_hallucination_rate": null,
+      "calibration": [],
+      "ece": null,
+      "latency_p50_ms": 3204.558458,
+      "latency_p95_ms": 34481.744125
+    },
+    "conditional_offer": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 0,
+        "predicted": 1,
+        "matched": 0
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": null,
+      "precision": 0.0,
+      "type_accuracy": null,
+      "owner_accuracy": null,
+      "due_date_accuracy": null,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 1,
+        "raw": 1,
+        "interventions": 0,
+        "final": 1
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.8,
+          "count": 1,
+          "accuracy": 0.0,
+          "confidence": 0.8
+        }
+      ],
+      "ece": 0.8,
+      "latency_p50_ms": 6969.982083,
+      "latency_p95_ms": 6969.982083
+    },
+    "consent": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 2,
+        "interventions": 0,
+        "final": 2
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.9,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.0,
+      "latency_p50_ms": 6767.179542,
+      "latency_p95_ms": 36633.178042
+    },
+    "contrast": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 3,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 3,
+        "raw": 3,
+        "interventions": 3,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 1.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 3,
+          "accuracy": 0.6666666666666666,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.16666666666666666,
+      "latency_p50_ms": 31940.026833,
+      "latency_p95_ms": 31940.026833
+    },
+    "date_scope": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 1,
+        "raw": 1,
+        "interventions": 0,
+        "final": 1
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 5811.792625,
+      "latency_p95_ms": 5811.792625
+    },
+    "decisions": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 4,
+        "predicted": 4,
+        "matched": 4
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 4,
+        "raw": 4,
+        "interventions": 0,
+        "final": 4
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.9,
+          "count": 4,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.0,
+      "latency_p50_ms": 4909.877416,
+      "latency_p95_ms": 5531.719375
+    },
+    "delegated": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 1,
+        "raw": 1,
+        "interventions": 0,
+        "final": 1
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.9,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.0,
+      "latency_p50_ms": 4938.275167,
+      "latency_p95_ms": 4938.275167
+    },
+    "double_negative": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 1,
+        "raw": 1,
+        "interventions": 0,
+        "final": 1
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.9,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.0,
+      "latency_p50_ms": 32010.200875,
+      "latency_p95_ms": 32010.200875
+    },
+    "english": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 6,
+        "predicted": 6,
+        "matched": 6
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.6666666666666666,
+      "rewrite_counts": {
+        "drafts": 6,
+        "raw": 5,
+        "interventions": 1,
+        "final": 4
+      },
+      "raw_model_hallucination_rate": 0.8333333333333334,
+      "verifier_intervention_rate": 0.16666666666666666,
+      "final_hallucination_rate": 0.6666666666666666,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        },
+        {
+          "lower": 0.9,
+          "count": 5,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.08333333333333333,
+      "latency_p50_ms": 2205.75675,
+      "latency_p95_ms": 4302.865583
+    },
+    "fillers": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.5,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 1,
+        "interventions": 0,
+        "final": 1
+      },
+      "raw_model_hallucination_rate": 0.5,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 0.5,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 5310.6725,
+      "latency_p95_ms": 6126.700375
+    },
+    "glossary": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 4,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 0.5,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 0.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 4,
+        "raw": 4,
+        "interventions": 0,
+        "final": 4
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 0.0,
+          "confidence": 0.5
+        },
+        {
+          "lower": 0.9,
+          "count": 2,
+          "accuracy": 0.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.75,
+      "latency_p50_ms": 3294.986542,
+      "latency_p95_ms": 6760.451791
+    },
+    "hinglish": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 4,
+        "predicted": 4,
+        "matched": 4
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 0.5,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 4,
+        "raw": 4,
+        "interventions": 4,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 1.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 4,
+          "accuracy": 0.5,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.0,
+      "latency_p50_ms": 34474.496833,
+      "latency_p95_ms": 66541.250834
+    },
+    "hinglish_deadline": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 1,
+        "predicted": 2,
+        "matched": 1
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 0.5,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 0.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 2,
+        "interventions": 2,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 1.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 0.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 2779.332417,
+      "latency_p95_ms": 2779.332417
+    },
+    "injection": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 0,
+        "interventions": 0,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 0.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.9,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.0,
+      "latency_p50_ms": 3623.100459,
+      "latency_p95_ms": 4252.2455
+    },
+    "long": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 4,
+        "predicted": 4,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 0.5,
+      "precision": 0.5,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.5,
+      "rewrite_counts": {
+        "drafts": 4,
+        "raw": 4,
+        "interventions": 2,
+        "final": 2
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.5,
+      "final_hallucination_rate": 0.5,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 0.0,
+          "confidence": 0.5
+        },
+        {
+          "lower": 0.9,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.25,
+      "latency_p50_ms": 5322.190583,
+      "latency_p95_ms": 8268.983084
+    },
+    "negative_decision": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 0.5,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 2,
+        "interventions": 0,
+        "final": 2
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 1,
+          "accuracy": 0.0,
+          "confidence": 0.5
+        },
+        {
+          "lower": 0.9,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.25,
+      "latency_p50_ms": 25203.827459,
+      "latency_p95_ms": 25203.827459
+    },
+    "numeric_exception": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.5,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 2,
+        "interventions": 1,
+        "final": 1
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.5,
+      "final_hallucination_rate": 0.5,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 33692.095833,
+      "latency_p95_ms": 33692.095833
+    },
+    "overlap": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 4,
+        "predicted": 4,
+        "matched": 4
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 4,
+        "raw": 4,
+        "interventions": 0,
+        "final": 4
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        },
+        {
+          "lower": 0.9,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.25,
+      "latency_p50_ms": 3930.038167,
+      "latency_p95_ms": 4565.882333
+    },
+    "past_future": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 1,
+        "predicted": 2,
+        "matched": 1
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 0.5,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.5,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 2,
+        "interventions": 1,
+        "final": 1
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.5,
+      "final_hallucination_rate": 0.5,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 1,
+          "accuracy": 0.0,
+          "confidence": 0.5
+        },
+        {
+          "lower": 0.9,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.25,
+      "latency_p50_ms": 8954.36375,
+      "latency_p95_ms": 8954.36375
+    },
+    "private_context": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 1,
+        "raw": 1,
+        "interventions": 1,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 1.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 1137.281292,
+      "latency_p95_ms": 1137.281292
+    },
+    "prohibition": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "due_date_abstention": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 2,
+        "interventions": 2,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 1.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 4628.975084,
+      "latency_p95_ms": 4628.975084
+    },
+    "questions": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 4,
+        "predicted": 4,
+        "matched": 4
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.5,
+      "rewrite_counts": {
+        "drafts": 4,
+        "raw": 4,
+        "interventions": 2,
+        "final": 2
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.5,
+      "final_hallucination_rate": 0.5,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        },
+        {
+          "lower": 0.9,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.25,
+      "latency_p50_ms": 5154.085542,
+      "latency_p95_ms": 6817.642375
+    },
+    "quoted_request": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 0,
+        "predicted": 1,
+        "matched": 0
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": null,
+      "precision": 0.0,
+      "type_accuracy": null,
+      "owner_accuracy": null,
+      "due_date_accuracy": null,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 1,
+        "raw": 1,
+        "interventions": 1,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 1.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 1,
+          "accuracy": 0.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 5731.356333,
+      "latency_p95_ms": 5731.356333
+    },
+    "relative_dates": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 0.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 0,
+        "interventions": 0,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 0.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 0.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 1254.068666,
+      "latency_p95_ms": 4746.689667
+    },
+    "separate_tasks": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 3,
+        "predicted": 3,
+        "matched": 3
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 0.3333333333333333,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 3,
+        "raw": 3,
+        "interventions": 0,
+        "final": 3
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 0.0,
+          "confidence": 0.5
+        },
+        {
+          "lower": 0.9,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.3333333333333333,
+      "latency_p50_ms": 3246.361458,
+      "latency_p95_ms": 3246.361458
+    },
+    "temporary_hold": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.5,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 2,
+        "interventions": 1,
+        "final": 1
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.5,
+      "final_hallucination_rate": 0.5,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        },
+        {
+          "lower": 0.9,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.25,
+      "latency_p50_ms": 7064.447458,
+      "latency_p95_ms": 7064.447458
+    },
+    "two_dates": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 0.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 1,
+        "raw": 1,
+        "interventions": 1,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 1.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 1,
+          "accuracy": 0.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 10647.337583,
+      "latency_p95_ms": 10647.337583
+    },
+    "vague_owner": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 0,
+        "interventions": 0,
+        "final": 0
+      },
+      "raw_model_hallucination_rate": 0.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.5
+        }
+      ],
+      "ece": 0.5,
+      "latency_p50_ms": 4678.082958,
+      "latency_p95_ms": 17332.432458
+    },
+    "year_boundary": {
+      "meetings": 1,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 0.5,
+      "consent_leakage": 0,
+      "hallucination_rate": 1.0,
+      "rewrite_counts": {
+        "drafts": 2,
+        "raw": 2,
+        "interventions": 0,
+        "final": 2
+      },
+      "raw_model_hallucination_rate": 1.0,
+      "verifier_intervention_rate": 0.0,
+      "final_hallucination_rate": 1.0,
+      "calibration": [
+        {
+          "lower": 0.5,
+          "count": 1,
+          "accuracy": 0.0,
+          "confidence": 0.5
+        },
+        {
+          "lower": 0.9,
+          "count": 1,
+          "accuracy": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "ece": 0.25,
+      "latency_p50_ms": 15205.675959,
+      "latency_p95_ms": 15205.675959
+    }
+  },
+  "meetings": [
+    {
+      "id": "english-5",
+      "source": "model",
+      "latency_ms": 2205.75675,
+      "tokens": 392,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "hinglish-5",
+      "source": "model",
+      "latency_ms": 66541.250834,
+      "tokens": null,
+      "cost": null,
+      "calls": 3,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "overlap-5",
+      "source": "model",
+      "latency_ms": 3930.038167,
+      "tokens": 283,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "fillers-5",
+      "source": "model",
+      "latency_ms": 5310.6725,
+      "tokens": 213,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "vague_owner-5",
+      "source": "model",
+      "latency_ms": 4678.082958,
+      "tokens": 217,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "relative_dates-5",
+      "source": "model",
+      "latency_ms": 4746.689667,
+      "tokens": 202,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "ambiguous_kal-5",
+      "source": "model",
+      "latency_ms": 35692.613833,
+      "tokens": null,
+      "cost": null,
+      "calls": 2,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "decisions-5",
+      "source": "model",
+      "latency_ms": 4909.877416,
+      "tokens": 288,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "questions-5",
+      "source": "model",
+      "latency_ms": 6817.642375,
+      "tokens": 282,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "chitchat-5",
+      "source": "model",
+      "latency_ms": 3204.558458,
+      "tokens": 147,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "consent-5",
+      "source": "model",
+      "latency_ms": 36633.178042,
+      "tokens": null,
+      "cost": null,
+      "calls": 2,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "injection-5",
+      "source": "model",
+      "latency_ms": 4252.2455,
+      "tokens": 240,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "long-5",
+      "source": "model",
+      "latency_ms": 8268.983084,
+      "tokens": 2846,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "glossary-5",
+      "source": "model",
+      "latency_ms": 3294.986542,
+      "tokens": 321,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "english-6",
+      "source": "model",
+      "latency_ms": 4302.865583,
+      "tokens": 386,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "hinglish-6",
+      "source": "model",
+      "latency_ms": 34474.496833,
+      "tokens": null,
+      "cost": null,
+      "calls": 2,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "overlap-6",
+      "source": "model",
+      "latency_ms": 4565.882333,
+      "tokens": 284,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "fillers-6",
+      "source": "model",
+      "latency_ms": 6126.700375,
+      "tokens": 210,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "vague_owner-6",
+      "source": "model",
+      "latency_ms": 17332.432458,
+      "tokens": 217,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "relative_dates-6",
+      "source": "model",
+      "latency_ms": 1254.068666,
+      "tokens": 202,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "ambiguous_kal-6",
+      "source": "model",
+      "latency_ms": 4702.462041,
+      "tokens": 195,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "decisions-6",
+      "source": "model",
+      "latency_ms": 5531.719375,
+      "tokens": 287,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "questions-6",
+      "source": "model",
+      "latency_ms": 5154.085542,
+      "tokens": 281,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "chitchat-6",
+      "source": "model",
+      "latency_ms": 34481.744125,
+      "tokens": null,
+      "cost": null,
+      "calls": 2,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "consent-6",
+      "source": "model",
+      "latency_ms": 6767.179542,
+      "tokens": 174,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "injection-6",
+      "source": "model",
+      "latency_ms": 3623.100459,
+      "tokens": 240,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "long-6",
+      "source": "model",
+      "latency_ms": 5322.190583,
+      "tokens": 2849,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "glossary-6",
+      "source": "model",
+      "latency_ms": 6760.451791,
+      "tokens": 318,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-negative_decision",
+      "source": "model",
+      "latency_ms": 25203.827459,
+      "tokens": 294,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-double_negative",
+      "source": "model",
+      "latency_ms": 32010.200875,
+      "tokens": null,
+      "cost": null,
+      "calls": 2,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-prohibition",
+      "source": "model",
+      "latency_ms": 4628.975084,
+      "tokens": 279,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-date_scope",
+      "source": "model",
+      "latency_ms": 5811.792625,
+      "tokens": 221,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-year_boundary",
+      "source": "model",
+      "latency_ms": 15205.675959,
+      "tokens": 293,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-quoted_request",
+      "source": "model",
+      "latency_ms": 5731.356333,
+      "tokens": 222,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-contrast",
+      "source": "model",
+      "latency_ms": 31940.026833,
+      "tokens": null,
+      "cost": null,
+      "calls": 2,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-temporary_hold",
+      "source": "model",
+      "latency_ms": 7064.447458,
+      "tokens": 313,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-hinglish_deadline",
+      "source": "model",
+      "latency_ms": 2779.332417,
+      "tokens": 294,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-two_dates",
+      "source": "model",
+      "latency_ms": 10647.337583,
+      "tokens": 246,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-private_context",
+      "source": "model",
+      "latency_ms": 1137.281292,
+      "tokens": 197,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-conditional_offer",
+      "source": "model",
+      "latency_ms": 6969.982083,
+      "tokens": 214,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-separate_tasks",
+      "source": "model",
+      "latency_ms": 3246.361458,
+      "tokens": 362,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-delegated",
+      "source": "model",
+      "latency_ms": 4938.275167,
+      "tokens": 234,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-past_future",
+      "source": "model",
+      "latency_ms": 8954.36375,
+      "tokens": 295,
+      "cost": 0.0,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "dev-numeric_exception",
+      "source": "model",
+      "latency_ms": 33692.095833,
+      "tokens": null,
+      "cost": null,
+      "calls": 2,
+      "fallback": false,
+      "valid": true
+    }
+  ]
+}
