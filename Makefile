@@ -2,11 +2,14 @@ PYTHON ?= $(shell for p in python3 python3.14 python3.13 python3.12 python3.11; 
 PY = .venv/bin/python
 VERSION ?= v0_rules
 SPLIT ?= challenge
-.PHONY: setup test lint eval report check
+.PHONY: run setup test lint eval report check
 setup:
 	@test -n "$(PYTHON)" || (echo "Install Python 3.11+" && exit 1)
 	$(PYTHON) -m venv .venv
 	$(PY) -m pip install -r requirements.txt
+	$(PY) scripts/web_assets.py
+run:
+	$(PY) -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
 test:
 	$(PY) -m pytest -q
 lint:

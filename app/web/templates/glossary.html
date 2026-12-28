@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Glossary{% endblock %}
+{% block body %}
+<header><div><h1>Glossary and roster</h1><p>Matching terms appear in review as references. They don’t change extraction.</p></div></header>
+{% macro editor(e) %}<form method="post" class="stack">{{token()}}
+{% if e %}<input type="hidden" name="id" value="{{e.id}}">{% endif %}
+<div class="pair"><label>Type<select name="kind"><option>Term</option><option {{'selected' if e and e.kind=='Person'}}>Person</option></select></label>
+<label>Name<input name="name" required maxlength="80" value="{{e.name if e else ''}}"></label></div>
+<label>Definition or role<input required name="description" maxlength="500" value="{{e.description if e else ''}}"></label>
+<label>Aliases, comma separated<input name="aliases" maxlength="300" value="{{e.aliases if e else ''}}"></label>
+<div class="actions"><button class="primary">{{'Save changes' if e else 'Add entry'}}</button>{% if e %}<button class="danger" name="delete" value="yes" formnovalidate>Delete</button>{% endif %}</div></form>{% endmacro %}
+<div class="pair"><section class="panel stack"><h2>New entry</h2>{{editor(none)}}</section><section class="panel stack"><h2>Team reference · {{entries|length}}</h2>
+{% for e in entries %}<details><summary>{{e.name}} · {{e.kind}}</summary><p>{{e.description}}</p>{{editor(e)}}</details>{% else %}<p>No entries yet.</p>{% endfor %}</section></div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body %}
+<header><div><h1>Meetings</h1><p>Manage transcripts, review notes and track approvals.</p></div><span class="badge mint">{{icon('shield',16)}}Consent required</span></header>
+<section class="hero">
+<div><small>{{'Offline mock' if provider=='mock' else provider}} · Host review</small>
+<h2>Turn a transcript into<br>meeting notes.</h2>
+<p>Collect decisions, actions and questions from the speakers who opted in.</p>
+<div class="actions"><a class="button primary" href="/meetings/new">{{icon('plus')}}New meeting</a><a class="button soft" href="/meetings/new?sample=true">Try a sample {{icon('arrow',16)}}</a></div></div>
+<img src="/static/notes.svg" alt=""></section>
+<div class="strip">
+{% for key,label,symbol,color in [('meetings','Meetings','meet','purple'),('pending','To review','clock','amber'),('approved','Approved points','check','mint'),('outbox','Awaiting sync','sync','blue')] %}
+<div><span class="tile {{color}}">{{icon(symbol,21)}}</span><div>{{label}}<b>{{stats[key]}}</b></div></div>
+{% endfor %}
+</div>
+<div class="row heading"><h2>Recent meetings</h2>
+{% if history %}<input id="search" type="search" aria-label="Search meetings" placeholder="Search meetings">{% endif %}</div>
+<section class="panel listing">
+{% for m in history %}
+<a class="meeting" href="/meetings/{{m.id}}/review">
+<span class="tile purple">{{icon('file')}}</span><div><strong>{{m.details.title}}</strong><p>{{m.details.meeting_date}} · {{mode(m)}} · {{counts[m.id][0]}} points</p></div>
+<span class="badge {{'mint' if m.all_reviewed_at else 'amber'}}">{{'Reviewed' if m.all_reviewed_at else counts[m.id][1]|string + ' to review'}}</span>{{icon('arrow')}}</a>
+{% else %}
+<div class="empty"><span class="tile purple">{{icon('file',24)}}</span><h3>No meetings yet</h3><p>Start with your own transcript or explore the sample meeting.</p></div>
+{% endfor %}
+<div hidden id="no-match" class="empty">No meetings match your search.</div>
+</section>
+{% endblock %}

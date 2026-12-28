@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block body %}
+<header><div><h1>Feedback</h1><p>Record anonymised feedback and add measurements as you iterate.</p></div></header>
+{% macro editor(r) %}<form method="post" class="stack">{{token()}}
+{% if r %}<input type="hidden" name="id" value="{{r.id}}">{% endif %}
+<label>What the user said<textarea required rows="3" name="comment" maxlength="2000">{{r.comment if r else ''}}</textarea></label>
+<label>Change made<textarea rows="3" name="change" maxlength="2000">{{r.change if r else ''}}</textarea></label>
+<div class="pair">{% for k in ['before','after'] %}<label>Metric {{k}}<input name="{{k}}" maxlength="200" value="{{r[k] if r else ''}}"></label>{% endfor %}</div>
+<label>Evidence reference<input name="evidence" maxlength="500" value="{{r.evidence if r else ''}}"></label>
+<button class="primary">Save feedback</button></form>{% endmacro %}
+<div class="pair"><section class="panel stack"><h2>New feedback</h2>{{editor(none)}}</section>
+<section class="panel stack"><h2>Iteration log</h2>{% for r in rows %}<details><summary>{{r.created.date()}} · {{r.comment|truncate(60)}}</summary>{{editor(r)}}</details>{% else %}<p>No feedback recorded yet.</p>{% endfor %}
+{% if rows %}<a href="/feedback/export">Download ITERATION_LOG.md</a>{% endif %}</section></div>
+{% endblock %}

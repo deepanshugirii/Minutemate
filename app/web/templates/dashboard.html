@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block scripts %}<script defer src="/static/vendor/chart.js"></script>{% endblock %}
+{% block body %}
+<header><div><h1>Dashboard</h1><p>All your meetings, including mock and sample runs.</p></div><a href="/evals">View evaluations →</a></header>
+{% macro number(n,unit='') %}{{'%g'|format(n) ~ unit if n is not none else 'n/a'}}{% endmacro %}
+<div class="pair">
+<section class="panel"><h2>Review activity</h2>
+{% for k in ['meetings','points','approved','edited','rejected','pending','outbox'] %}<div class="stat">{{k|title}}<b>{{stats[k]}}</b></div>{% endfor %}
+<div class="stat">Approval rate<b>{{pct(stats.approval_rate)}}</b></div><div class="stat">Edit rate<b>{{pct(stats.edit_rate)}}</b></div>
+<p>Rates use reviewed points. Approvals include edits.</p></section>
+<section class="panel"><h2>Point types</h2>{% if stats.points %}<div class="chart"><canvas data-chart='{{stats.kinds|tojson}}' aria-label="{{stats.kinds}}" role="img"></canvas></div>
+{% for k,n in stats.kinds.items() %}<div class="stat">{{k|title}}<b>{{n}}</b></div>{% endfor %}{% else %}<p>Extract points to see the breakdown.</p>{% endif %}</section>
+<section class="panel"><h2>Processing</h2>
+{% for label,k,unit in [('LLM attempts','calls',''),('Latency p50','latency_p50',' ms'),('Latency p95','latency_p95',' ms'),('Tokens per meeting','tokens_per_meeting',''),('Cost per meeting','cost_per_meeting',' USD'),('Errors¹','errors',''),('Fallbacks','fallback_count',''),('Tool calls','tool_calls',''),('Tool failures','tool_failures','')] %}<div class="stat">{{label}}<b>{{number(stats[k],unit)}}</b></div>{% endfor %}
+<div class="stat">Cache hit rate<b>{{pct(stats.cache_hit_rate)}}</b></div>
+<p>¹ Failed LLM attempts and retries on pending writes. Incomplete usage appears as n/a.</p></section>
+<section class="panel stack"><h2>Time to notes</h2><div class="stat">Average upload to full review<b>{{number(stats.average_minutes,' min')}}</b></div>
+<form method="post" class="stack">{{token()}}<label>Manual baseline in minutes<input type="number" name="minutes" min="0.01" step="any" value="{{stats.manual_minutes or ''}}"></label>
+<p>Enter the time measured with your user. Clear to remove.</p><button>Save baseline</button></form>
+{% if stats.manual_minutes %}<div class="hint"><small>Measured with user</small><p>Before · {{stats.manual_minutes}} min (entered)</p><p>After · {{number(stats.average_minutes,' min')}} (workspace average, includes demos)</p></div>{% endif %}
+</section></div>
+<section class="panel"><h2>Meeting runs</h2>{% for m in history %}<div class="stat"><a href="/meetings/{{m.id}}/review">{{m.details.title}}</a>{{mode(m)}} · {{m.details.provider|default('unknown')}}</div>{% else %}<p>No runs yet.</p>{% endfor %}</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Evaluations{% endblock %}
+{% block body %}
+<header><div><h1>Evaluations</h1><p>Latest reportable synthetic runs · Challenge is the primary benchmark. Test is templated. Model scores exclude fallback answers. Consent leakage is a count.</p></div></header>
+{% set fields=['recall','precision','type_accuracy','owner_accuracy','due_date_accuracy','raw_model_hallucination_rate','verifier_intervention_rate','final_hallucination_rate','omission_rate','consent_leakage'] %}
+{% macro headings(label) %}<tr><th>{{label}}</th><th>Meetings</th>{% for f in fields %}<th>{{f.replace('_',' ')|capitalize}}</th>{% endfor %}</tr>{% endmacro %}
+{% macro cells(m) %}<td>{{m.meetings|default('n/a')}}</td>{% for f in fields %}<td>{{m.get(f,'n/a') if f=='consent_leakage' else pct(m.get(f))}}</td>{% endfor %}{% endmacro %}
+{% for split, runs in results|groupby('config.split') %}
+<section class="panel stack"><h2>{{split|title}}</h2><div class="scroll" tabindex="0"><table>{{headings('Version')}}{% for r in runs %}<tr><th>{{r.version}}</th>{{cells(r.metrics)}}</tr>{% endfor %}</table></div>
+{% for r in runs %}<details><summary>{{r.version}} · Categories and failures</summary>
+<p>{{r.timestamp}} · {{r.config.provider}} · {{r.metrics.source|default('rules')}} · Fallback rate {{pct(r.metrics.get('fallback_rate'))}}</p>
+<div class="scroll" tabindex="0"><table>{{headings('Category')}}{% for name,m in r.categories.items() %}<tr><th>{{name}}</th>{{cells(m)}}</tr>{% endfor %}</table></div>
+{% if r.metrics.fallback_metrics and r.metrics.fallback_metrics.meetings %}{% set fm=r.metrics.fallback_metrics %}<p>Fallback only · {{fm.meetings}} meetings · Recall {{pct(fm.recall)}} · Precision {{pct(fm.precision)}}</p>{% endif %}
+<h3>Worst failures</h3>{% for f in r.metrics.failures[:10] %}<details><summary>{{f.id}} · {{f.cause}}</summary><pre>{{f|tojson(indent=2)}}</pre></details>{% else %}<p>No failures recorded.</p>{% endfor %}</details>{% endfor %}</section>
+{% else %}<p>No reportable results yet.</p>{% endfor %}
+{% endblock %}
