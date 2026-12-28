@@ -141,3 +141,35 @@ def test_empty_fallback_is_counted() -> None:
     row = evaluate(case, "v2_optimised", "fixture", MockClient(["bad", "bad"]))
     assert not row.points and summary([row])["fallback_rate"] == 1
     assert summary([row])["json_validity_rate"] == 0
+
+
+@pytest.mark.parametrize(
+    "original,rewrite",
+    [
+        (
+            "We voted not to renew the studio lease.",
+            "We voted to renew the studio lease.",
+        ),
+        (
+            "We voted to renew the studio lease.",
+            "We voted not to renew the studio lease.",
+        ),
+        ("We won't release the track.", "We will release the track."),
+    ],
+)
+def test_negation_changes_restore_evidence(original: str, rewrite: str) -> None:
+    draft = {
+        "source": 0,
+        "type": "decision",
+        "owner": None,
+        "due_date_raw": None,
+        "rewrite": rewrite,
+        "confidence": 0.99,
+    }
+    client = MockClient([json.dumps({"points": [draft]})])
+    point = run("v2_optimised", "dev", "r", "Paz: " + original, ["Paz"], client=client)[
+        0
+    ]
+    assert point.rewrite == original
+    assert {"negation_changed", "low_confidence"} <= set(point.flags)
+    assert point.confidence <= 0.5

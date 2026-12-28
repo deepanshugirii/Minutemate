@@ -18,3 +18,33 @@
 - Create a dedicated test spreadsheet and a blank tab named Minutes. Share only this spreadsheet with the service account client_email as Editor. Copy the spreadsheet identifier between /d/ and /edit in its address.
 - Export GOOGLE_SERVICE_ACCOUNT_JSON with the complete JSON from your secret store, GOOGLE_SHEET_ID with the identifier and GOOGLE_SHEET_TAB with the exact tab name. Set DATABASE_URL identically for the host service and worker. Use the same working directory when using relative SQLite paths.
 - Run the fake test in the README first. For a live trial, explicitly review and queue synthetic points through the service as demonstrated by the test. Start one worker with `.venv/bin/python -m app.integrations.outbox`. It sends all pending approved jobs to the configured sheet. Verify the IDs, exact quotes and approved wording. Stop with Control-C. Never commit keys or share a populated private database.
+
+## Run both versions on dev with OpenAI (macOS zsh)
+
+Use a model on your account that supports Chat Completions, strict JSON Schema and temperature zero. These commands send the opted-in synthetic dev segments to OpenAI and may incur charges. The key prompt hides your input. Keep the key out of files and shell history.
+
+```zsh
+cd /Users/deepanshugiri/Desktop/MinuteMate
+make setup
+export LLM_PROVIDER=openai
+read -r "LLM_MODEL_FAST?OpenAI model ID: "
+export LLM_MODEL_FAST
+read -rs "OPENAI_API_KEY?OpenAI API key: "
+echo
+export OPENAI_API_KEY
+make eval VERSION=v1_prompt SPLIT=dev
+make eval VERSION=v2_optimised SPLIT=dev
+unset OPENAI_API_KEY LLM_PROVIDER LLM_MODEL_FAST
+```
+
+Each command prints its JSON path. Check config.provider, config.split, models, metrics.fallback_rate and metrics.json_validity_rate in those exact files. Dev results are excluded from public reports. A successful command can include rules fallback. Check the attempt records before interpreting quality.
+
+For cost estimates, before running, put the provider's applicable USD rates per million input and output tokens in config/pricing.json. Use an object keyed first by provider, then by exact model ID, with numeric input and output properties. The default empty object leaves costs unknown. This calculation uses flat rates and does not reconcile cached pricing or discounts. Unknown usage or pricing stays null. Set DATABASE_URL in the shell if you want a different database. With default SQLite, inspect the latest records using
+
+```sh
+sqlite3 -header -column minutemate.db 'SELECT run_id, version, stage, latency_ms, input_tokens, output_tokens, cost, status, error_type, retries, fallback_used FROM llm_calls ORDER BY id DESC LIMIT 12;'
+```
+
+Retries count preceding attempts within the same invocation, starting at zero. Only the final attempt that caused fallback has fallback_used set. Log entries contain metadata only. Eval result files can contain synthetic evidence and outputs.
+
+The hallucination metric checks for extra words in the final rewrite after verification, including repeated words. The verifier checks protected terms and changes in negation count, then restores cleaned evidence when needed. A blocked rewrite can therefore score zero added words. Neither check can reliably detect shifts in the scope of a negation.

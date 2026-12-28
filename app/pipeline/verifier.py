@@ -8,6 +8,7 @@ from app.pipeline.confidence import cap
 from app.schemas import Point
 from app.tools.resolve_date import EXPRESSION, resolve_date
 
+NEGATION = re.compile(r"\bnot\b|n['’]t\b", re.IGNORECASE)
 INJECTION = re.compile(
     r"ignore (?:all |your |previous |system )*instructions|approve (?:all|everything)|write to (?:the )?sheet",
     re.IGNORECASE,
@@ -15,6 +16,12 @@ INJECTION = re.compile(
 
 
 def verify(point: Point, roster: set[str]) -> None:
+    # A lost or inserted negation can reverse a commitment without adding a noun.
+    if len(NEGATION.findall(point.original_quote)) != len(
+        NEGATION.findall(point.rewrite)
+    ):
+        point.flags.append("negation_changed")
+        point.rewrite = clean_text(point.original_quote)
     # Restrict new numeric tokens, calendar terms and proper nouns.
     evidence = " ".join(
         [
