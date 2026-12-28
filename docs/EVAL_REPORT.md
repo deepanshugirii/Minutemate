@@ -8,11 +8,11 @@ Synthetic meetings only. See README for scoring conventions. Missing denominator
 
 | Version | json_validity_rate | fallback_rate | latency_p50_ms | latency_p95_ms | tokens_per_meeting | cost_per_meeting | cache_hit_rate | ece |
 |---|---|---|---|---|---|---|---|---|
-| v0_rules | 1.0 | 0.0 | 0.016708 | 0.50075 | 0 | n/a | n/a | 0.4421052631578955 |
+| v0_rules | 1.0 | 0.0 | 0.017375 | 0.510042 | 0 | n/a | n/a | 0.4421052631578955 |
 
 ## v0_rules
 
-Run 2026-12-28T12-25-57-783138Z at commit `324579bdb949752cd69295d99051a768c940aa30`
+Run 2026-12-28T12-30-46-340077Z at commit `c844fbd4a568e20de1fcb0f71b6ea2c3e721d4d2`
 
 ### Categories
 
@@ -90,7 +90,7 @@ due_date (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     },
     {
       "point_id": "d31acc49ed19971a640ed5da97b62108e2433340d44a9bca59f8122b882bb58b",
@@ -111,7 +111,7 @@ due_date (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     }
   ],
   "errors": 1,
@@ -158,7 +158,7 @@ due_date (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     }
   ],
   "errors": 1,
@@ -210,7 +210,7 @@ missed (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     }
   ],
   "errors": 1,
@@ -257,7 +257,7 @@ owner (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     }
   ],
   "errors": 1,
@@ -312,7 +312,7 @@ due_date (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     },
     {
       "point_id": "2ae66827a4d9629e59299f462ca44355192b7ee873aecab4c4b98a7cc8efdf05",
@@ -333,7 +333,7 @@ due_date (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     }
   ],
   "errors": 1,
@@ -380,7 +380,7 @@ due_date (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     }
   ],
   "errors": 1,
@@ -432,7 +432,7 @@ missed (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     }
   ],
   "errors": 1,
@@ -479,7 +479,7 @@ owner (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     }
   ],
   "errors": 1,
@@ -534,7 +534,7 @@ due_date (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     },
     {
       "point_id": "68dd66e9d484b72509f23baedb3c0ce2d66f3cb20237360e28d8f283260d3589",
@@ -555,7 +555,7 @@ due_date (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     }
   ],
   "errors": 1,
@@ -602,7 +602,7 @@ due_date (1)
       ],
       "status": "extracted",
       "version": "v0_rules",
-      "run_id": "2026-12-28T12-25-57-783138Z"
+      "run_id": "2026-12-28T12-30-46-340077Z"
     }
   ],
   "errors": 1,
