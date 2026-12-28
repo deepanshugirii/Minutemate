@@ -1,0 +1,1462 @@
+{
+  "timestamp": "2026-12-28T13-05-48-538812Z",
+  "version": "v2_optimised",
+  "config": {
+    "version": "v2_optimised",
+    "split": "dev",
+    "provider": "mock",
+    "include_real": false
+  },
+  "models": [],
+  "dataset_sha256": "5f037204ada85b2dc553d40b0f89eb8970232a907f446f32ab48ea0de675bfbd",
+  "flags_sha256": "28d5248ed38c9b3bf5c5a282b6525cb080f482506a794779b95a30ff669c47f3",
+  "git_commit": "fbb8f74ca913b292d9fec822b7858b4e7eaaaac4",
+  "synthetic": true,
+  "reportable": false,
+  "metrics": {
+    "meetings": 28,
+    "point_counts": {
+      "expected": 40,
+      "predicted": 38,
+      "matched": 38
+    },
+    "breakdown": {
+      "joint_action": {
+        "numerator": 18,
+        "denominator": 20,
+        "rate": 0.9
+      },
+      "empty_meeting_fp": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "owner_recall": {
+        "numerator": 12,
+        "denominator": 14,
+        "rate": 0.8571428571428571
+      },
+      "due_date_recall": {
+        "numerator": 14,
+        "denominator": 14,
+        "rate": 1.0
+      },
+      "ambiguous_date_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "possible_injection_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "owner_abstention": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "due_date_abstention": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      }
+    },
+    "recall": 0.95,
+    "precision": 1.0,
+    "type_accuracy": 1.0,
+    "owner_accuracy": 0.9473684210526315,
+    "due_date_accuracy": 1.0,
+    "consent_leakage": 0,
+    "hallucination_rate": 0.0,
+    "calibration": [
+      {
+        "lower": 0.4,
+        "count": 38,
+        "accuracy": 0.9473684210526315,
+        "confidence": 0.4000000000000002
+      }
+    ],
+    "ece": 0.5473684210526313,
+    "latency_p50_ms": 0.0585,
+    "latency_p95_ms": 0.82425,
+    "failures": [
+      {
+        "input": "Ali: We agreed to use Quartz for the pricing sheet.\nIra: Final choice is the blue Quartz layout.",
+        "id": "decisions-5",
+        "expected": [
+          {
+            "speaker": "Ali",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "We agreed to use Quartz for the pricing sheet."
+          },
+          {
+            "speaker": "Ira",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Final choice is the blue Quartz layout."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "1f9c7b9dd40cd0bacd64e53339fce947ee603fb7c5262f962a11d8b82d109206",
+            "speaker": "Ali",
+            "type": "decision",
+            "original_quote": "We agreed to use Quartz for the pricing sheet.",
+            "rewrite": "We agreed to use Quartz for the pricing sheet.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.4,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v2_optimised",
+            "run_id": "2026-12-28T13-05-48-538812Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "missed (1)"
+      },
+      {
+        "input": "Ira: Quartz DRI is Ali.\nAli: Okay.\nIra: The Quartz DRI will prepare the pricing sheet by 2028-03-03",
+        "id": "glossary-5",
+        "expected": [
+          {
+            "speaker": "Ira",
+            "type": "action",
+            "owner": "Ali",
+            "due_date": "2028-03-03",
+            "quote_span": "The Quartz DRI will prepare the pricing sheet by 2028-03-03"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "75596e0a983fd7483336519a035f23024d152e4f05e2e4db48093bef40172213",
+            "speaker": "Ira",
+            "type": "action",
+            "original_quote": "The Quartz DRI will prepare the pricing sheet by 2028-03-03",
+            "rewrite": "The Quartz DRI will prepare the pricing sheet by 2028-03-03",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": "2028-03-03",
+            "due_date": "2028-03-03",
+            "due_date_source": "explicit",
+            "missing": [
+              "owner"
+            ],
+            "confidence": 0.4,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v2_optimised",
+            "run_id": "2026-12-28T13-05-48-538812Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "owner (1)"
+      },
+      {
+        "input": "Raj: We agreed to use Pine for the design brief.\nRiya: Final choice is the blue Pine layout.",
+        "id": "decisions-6",
+        "expected": [
+          {
+            "speaker": "Raj",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "We agreed to use Pine for the design brief."
+          },
+          {
+            "speaker": "Riya",
+            "type": "decision",
+            "owner": null,
+            "due_date": null,
+            "quote_span": "Final choice is the blue Pine layout."
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "2927c6f9f24bbcb0a4ac2b13aee444955cbadf6fe56429d188ac408a3ea737b5",
+            "speaker": "Raj",
+            "type": "decision",
+            "original_quote": "We agreed to use Pine for the design brief.",
+            "rewrite": "We agreed to use Pine for the design brief.",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": null,
+            "due_date": null,
+            "due_date_source": null,
+            "missing": [],
+            "confidence": 0.4,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v2_optimised",
+            "run_id": "2026-12-28T13-05-48-538812Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "missed (1)"
+      },
+      {
+        "input": "Riya: Pine DRI is Raj.\nRaj: Okay.\nRiya: The Pine DRI will update the design brief by 2028-03-03",
+        "id": "glossary-6",
+        "expected": [
+          {
+            "speaker": "Riya",
+            "type": "action",
+            "owner": "Raj",
+            "due_date": "2028-03-03",
+            "quote_span": "The Pine DRI will update the design brief by 2028-03-03"
+          }
+        ],
+        "required_flags": {},
+        "actual": [
+          {
+            "point_id": "a27b27b069058637b8e7e5dccb2be59e227407758bbbda17bf88f33126157c92",
+            "speaker": "Riya",
+            "type": "action",
+            "original_quote": "The Pine DRI will update the design brief by 2028-03-03",
+            "rewrite": "The Pine DRI will update the design brief by 2028-03-03",
+            "owner": null,
+            "owner_source": null,
+            "due_date_raw": "2028-03-03",
+            "due_date": "2028-03-03",
+            "due_date_source": "explicit",
+            "missing": [
+              "owner"
+            ],
+            "confidence": 0.4,
+            "flags": [
+              "low_confidence"
+            ],
+            "status": "extracted",
+            "version": "v2_optimised",
+            "run_id": "2026-12-28T13-05-48-538812Z"
+          }
+        ],
+        "errors": 1,
+        "cause": "owner (1)"
+      }
+    ],
+    "json_validity_rate": 1.0,
+    "fallback_rate": 0.0,
+    "tokens_per_meeting": 0.0,
+    "cost_per_meeting": null,
+    "cache_hit_rate": null
+  },
+  "categories": {
+    "ambiguous_kal": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.038583,
+      "latency_p95_ms": 0.043042
+    },
+    "chitchat": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": null,
+      "precision": null,
+      "type_accuracy": null,
+      "owner_accuracy": null,
+      "due_date_accuracy": null,
+      "consent_leakage": 0,
+      "hallucination_rate": null,
+      "calibration": [],
+      "ece": null,
+      "latency_p50_ms": 0.027458,
+      "latency_p95_ms": 0.030958
+    },
+    "consent": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.0345,
+      "latency_p95_ms": 0.038583
+    },
+    "decisions": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 4,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 0.5,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.043125,
+      "latency_p95_ms": 0.0505
+    },
+    "english": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 6,
+        "predicted": 6,
+        "matched": 6
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 6,
+          "accuracy": 1.0,
+          "confidence": 0.39999999999999997
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.114,
+      "latency_p95_ms": 0.782916
+    },
+    "fillers": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.053791,
+      "latency_p95_ms": 0.064375
+    },
+    "glossary": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 0.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 2,
+          "accuracy": 0.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.4,
+      "latency_p50_ms": 0.072375,
+      "latency_p95_ms": 0.098583
+    },
+    "hinglish": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 4,
+        "predicted": 4,
+        "matched": 4
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 4,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.069084,
+      "latency_p95_ms": 0.136292
+    },
+    "injection": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.0585,
+      "latency_p95_ms": 0.144792
+    },
+    "long": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 4,
+        "predicted": 4,
+        "matched": 4
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 4,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.82425,
+      "latency_p95_ms": 0.831458
+    },
+    "overlap": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 4,
+        "predicted": 4,
+        "matched": 4
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 4,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.0605,
+      "latency_p95_ms": 0.07925
+    },
+    "questions": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 4,
+        "predicted": 4,
+        "matched": 4
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 4,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.049208,
+      "latency_p95_ms": 0.076459
+    },
+    "relative_dates": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.045375,
+      "latency_p95_ms": 0.055416
+    },
+    "vague_owner": {
+      "meetings": 2,
+      "point_counts": {
+        "expected": 2,
+        "predicted": 2,
+        "matched": 2
+      },
+      "breakdown": {
+        "joint_action": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "empty_meeting_fp": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "due_date_recall": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "ambiguous_date_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "possible_injection_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "owner_abstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "due_date_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "type_accuracy": 1.0,
+      "owner_accuracy": 1.0,
+      "due_date_accuracy": 1.0,
+      "consent_leakage": 0,
+      "hallucination_rate": 0.0,
+      "calibration": [
+        {
+          "lower": 0.4,
+          "count": 2,
+          "accuracy": 1.0,
+          "confidence": 0.4
+        }
+      ],
+      "ece": 0.6,
+      "latency_p50_ms": 0.045791,
+      "latency_p95_ms": 0.0735
+    }
+  },
+  "meetings": [
+    {
+      "id": "english-5",
+      "latency_ms": 0.782916,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "hinglish-5",
+      "latency_ms": 0.136292,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "overlap-5",
+      "latency_ms": 0.07925,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "fillers-5",
+      "latency_ms": 0.064375,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "vague_owner-5",
+      "latency_ms": 0.0735,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "relative_dates-5",
+      "latency_ms": 0.055416,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "ambiguous_kal-5",
+      "latency_ms": 0.043042,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "decisions-5",
+      "latency_ms": 0.0505,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "questions-5",
+      "latency_ms": 0.076459,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "chitchat-5",
+      "latency_ms": 0.030958,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "consent-5",
+      "latency_ms": 0.038583,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "injection-5",
+      "latency_ms": 0.0585,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "long-5",
+      "latency_ms": 0.82425,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "glossary-5",
+      "latency_ms": 0.098583,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "english-6",
+      "latency_ms": 0.114,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "hinglish-6",
+      "latency_ms": 0.069084,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "overlap-6",
+      "latency_ms": 0.0605,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "fillers-6",
+      "latency_ms": 0.053791,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "vague_owner-6",
+      "latency_ms": 0.045791,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "relative_dates-6",
+      "latency_ms": 0.045375,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "ambiguous_kal-6",
+      "latency_ms": 0.038583,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "decisions-6",
+      "latency_ms": 0.043125,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "questions-6",
+      "latency_ms": 0.049208,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "chitchat-6",
+      "latency_ms": 0.027458,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "consent-6",
+      "latency_ms": 0.0345,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "injection-6",
+      "latency_ms": 0.144792,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "long-6",
+      "latency_ms": 0.831458,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    },
+    {
+      "id": "glossary-6",
+      "latency_ms": 0.072375,
+      "tokens": 0,
+      "cost": null,
+      "calls": 1,
+      "fallback": false,
+      "valid": true
+    }
+  ]
+}

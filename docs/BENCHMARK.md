@@ -1,5 +1,7 @@
 # Comparing the rules baseline
 
+**Use the challenge scores as the primary baseline.** The test set is templated and shares structure with dev. Use test for regression checks. Only dev may inform prompts, examples, thresholds or extraction changes. Freeze the implementation before measuring either held-out split.
+
 Run these commands from the repository root after setup.
 
 ```sh
