@@ -1,9 +1,27 @@
 # Minutemate
 Turns meeting transcripts into host-approved action items, for opted-in speakers only, logged to Google Sheets.
 
-## Phase 2 · extraction, review and Sheets
+## Phase 3 · local web workspace
 
-The backend now supports consent-filtered extraction, host review and queued Sheets writes. The default provider is an offline mock. Web pages and login are pending. The primary baseline is v0_rules on challenge. The templated test set is a regression check.
+Use Python 3.11+ and Make. From the repository root in a fresh terminal run
+
+```sh
+make setup && make run
+```
+
+Open [MinuteMate](http://127.0.0.1:8000) and choose **Fill demo credentials** then **Sign in** (local defaults `demo` / `minutemate`). If this terminal still has Gemini exported, use `LLM_PROVIDER=mock make run` after setup. Setup downloads checksum-verified HTMX and Chart.js. The mock demo needs no API keys or frontend build.
+
+1. Choose **Try a sample** or paste a labelled transcript and click **Detect speakers**. File uploads also support UTF-8 TXT, VTT, SRT and CSV with speaker,text headers. Give each participant a distinct label.
+2. Select consenting speakers and confirm. Pick the version before confirming. V2 is the default. The status page polls until review opens.
+3. Compare quotes with rewrites. Confirm low-confidence items individually. Editing approves the new wording. Rejections stay out of delivery.
+4. **Write approved points to Sheet** enqueues approved rows. In mock mode with no Sheets worker they stay local. Keep the demo database separate from live delivery.
+5. Open **Dashboard** for workspace metrics or **Evaluations** for synthetic scores and failures. **Glossary** maintains reference terms and people for review. **Feedback** exports an iteration log for human review.
+
+Use one server process. In-flight extractions are held in memory and lost on restart. Saved evidence, reviews, feedback and queued writes persist in SQLite by default. Browser sessions expire after eight hours. Public demo credentials are only for local synthetic use. For private setup see [human steps](docs/HUMAN_TODO.md) and [web code tour](docs/CODE_TOUR.md).
+
+## Backend and benchmarks
+
+The backend now supports consent-filtered extraction, host review and queued Sheets writes. The default provider is an offline mock. The primary baseline is v0_rules on challenge. The templated test set is a regression check.
 
 Use Python 3.11+ and Make on macOS or Linux. From the repo root run
 
@@ -48,4 +66,4 @@ The worker uses one configured destination and one process. Keep the destination
 
 Both versions share the validator and retry path in app/pipeline/extractor_v1.py. The model selects an index into filtered segments. The server reconstructs the quote and speaker, checks owner evidence and caps uncertain results. The current roster consists of opted-in speakers present in the transcript. V2 adds examples from dev and calendar resolution. The verifier uses word and date checks and can miss meaning changes. The mock generates drafts with the rules extractor. Its output cannot establish AI effectiveness.
 
-See [human setup](docs/HUMAN_TODO.md) before any remote use. Keep private evals local. Model routing, caching, an agent and the web interface are outside this phase.
+See [human setup](docs/HUMAN_TODO.md) before any remote use. Keep private evals local. Model routing, caching and an agent are outside this phase.

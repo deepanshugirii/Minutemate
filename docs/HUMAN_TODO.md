@@ -77,3 +77,10 @@ The following runs use the same dev data and separate output files. Enter a posi
 GEMINI_TIER selects a local cost estimate only. It cannot change billing or cap charges. The pricing file contains standard text rates for this model. Unknown tiers, missing rates and incomplete usage produce null estimates. A paid project may incur charges even with GEMINI_TIER=free.
 
 Each command prints the model and fallback summaries and its JSON path. Inspect metrics.source_counts before comparing results. Check llm_calls for HTTP429 errors. The sequential eval client spaces starts and retries transient failures with backoff. It respects numeric Retry-After or Google retryDelay hints up to two minutes. Longer waits or exhausted retries trigger rules fallback. If daily quota is exhausted, stop and resume when quota is available. The pacing setting applies per process. Avoid parallel runs on a shared quota.
+
+## Phase 3 host trial
+
+1. Use the local mock demo with synthetic text first. Run the app and any live worker against separate demo and live databases. Never start a live Sheets worker against a demo queue.
+2. Before enabling a real provider or Sheets, set DEMO_USER and a private DEMO_PASSWORD, and generate a SESSION_SECRET with `export SESSION_SECRET="$(.venv/bin/python -c 'import secrets; print(secrets.token_urlsafe(48))')"`. Supply these through the environment. Keep them out of Git. Production requires HTTPS and APP_ENV=production. Deployment comes later.
+3. Confirm permission before any external processing. After configuring Sheets, run `.venv/bin/python -m app.integrations.outbox` in another terminal with the same live DATABASE_URL and Sheets environment as the live web server. Check the destination and queue before starting. The worker can deliver earlier approvals.
+4. Measure manual time with the user before entering a dashboard baseline. Use a fresh dedicated trial database so mock sessions do not skew the average. Record anonymised feedback, change, comparable before and after measurements and evidence on Feedback. Download the log and review it for privacy before merging any approved entries into docs/ITERATION_LOG.md.

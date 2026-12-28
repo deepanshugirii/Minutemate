@@ -1,0 +1,19 @@
+# Web code tour
+
+Start at `make run`. The server uses the existing extraction and approval services.
+
+| File | Role |
+|---|---|
+| scripts/web_assets.py | install verifies and stores the two browser libraries locally. |
+| app/main.py | create_app wires database sessions, login, health, static files, errors and routers. |
+| app/auth.py | guard checks the signed host session, bounded form body and CSRF token. Login.authenticate verifies an Argon2 hash and limits failures. |
+| app/web/pages.py | page passes session and provider information to autoescaped Jinja templates. |
+| app/web/routes_meetings.py | transcript detects speakers. create rechecks consent and schedules process. decide and write check host and meeting membership. |
+| app/review.py | ingest calls app/pipeline/runner.py and saves evidence. review records decisions and edits. request_write checks approval before queuing. |
+| app/models.py and app/db.py | SQLAlchemy records persist across restarts. database returns a session factory. |
+| app/integrations/outbox.py | drain rechecks approval and retries delivery in a separate worker. |
+| app/web/analytics.py | metrics joins host meetings to points and uses run IDs to exclude evaluation calls. |
+| app/web/routes_workspace.py | home and dashboard show host activity. evaluations reads synthetic result files. Glossary and feedback forms save host-owned records. export_log creates a Markdown download. |
+| app/web/templates/ | base.html holds navigation and form helpers. login, home, new, status, review and error cover the meeting flow. dashboard, evals, glossary and feedback render workspace tools. |
+| app/web/static/ | site.js handles detection, editing, search and charts. style.css adapts layouts to narrow screens. notes.svg illustrates the demo. |
+| tests/test_web.py | TestClient exercises access control, upload, review, the outbox and workspace forms on isolated SQLite databases. |
