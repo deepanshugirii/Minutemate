@@ -47,6 +47,34 @@ def formatted(metrics: dict) -> dict:
     return cells
 
 
+def rewrite_tables(metrics: dict) -> list[str]:
+    current = {key: m for key, m in metrics.items() if "fallback_metrics" in m}
+    if not current:
+        return []
+    columns = [
+        "source",
+        "total_meetings",
+        "meetings",
+        "raw_model_hallucination_rate",
+        "verifier_intervention_rate",
+        "final_hallucination_rate",
+    ]
+    lines = [
+        "## Rewrite checks",
+        "",
+        "Primary quality scores exclude fallback and skipped meetings. Rates are lexical proxies. Only model drafts can receive a raw score. See BENCHMARK.md for denominators.",
+        "",
+    ]
+    lines += table("Version / split", columns, current)
+    lines += ["### Rules fallback only", ""]
+    lines += table(
+        "Version / split",
+        ["meetings", "recall", "precision", "final_hallucination_rate"],
+        {k: m["fallback_metrics"] for k, m in current.items()},
+    )
+    return lines
+
+
 def render(paths: list[Path]) -> str:
     latest = {}
     for path in sorted(paths):
@@ -75,6 +103,7 @@ def render(paths: list[Path]) -> str:
     ]
     metrics = {name: r["metrics"] for name, r in latest.items()}
     lines += table("Version / split", ["meetings", *FIELDS], metrics)
+    lines += rewrite_tables(metrics)
     lines += [
         "## Action and guardrail checks",
         "",

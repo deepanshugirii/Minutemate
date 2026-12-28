@@ -70,8 +70,47 @@ def evaluate(
     )
 
 
-def summary(rows: list[Outcome]) -> dict:
-    result = score(rows)
+def source(row: Outcome, version: str, provider: str) -> str:
+    if version == "v0_rules":
+        return "rules"
+    if row.stats.fallback:
+        return "fallback"
+    if not row.stats.calls:
+        return "skipped"
+    return "mock" if provider == "mock" else "model"
+
+
+def categories(rows: list[Outcome]) -> dict:
+    result = {}
+    for name in sorted({r.case.category for r in rows}):
+        metrics = score([r for r in rows if r.case.category == name])
+        metrics.pop("failures")
+        result[name] = metrics
+    return result
+
+
+def summary(
+    rows: list[Outcome], version: str = "v1_prompt", provider: str = "mock"
+) -> dict:
+    # Quality is conditional on answer source. Spending and safety cover all attempts.
+    primary = (
+        "rules"
+        if version == "v0_rules"
+        else ("mock" if provider == "mock" else "model")
+    )
+    groups = {key: [] for key in (primary, "fallback", "skipped")}
+    for row in rows:
+        groups[source(row, version, provider)].append(row)
+    result = score(groups[primary])
+    result["source"] = primary
+    result["total_meetings"] = len(rows)
+    result["source_counts"] = {key: len(group) for key, group in groups.items()}
+    result["fallback_metrics"] = score(groups["fallback"])
+    result["fallback_categories"] = categories(groups["fallback"])
+    result["consent_leakage"] += (
+        result["fallback_metrics"]["consent_leakage"]
+        + score(groups["skipped"])["consent_leakage"]
+    )
     tokens = [r.stats.tokens for r in rows if r.stats.tokens is not None]
     costs = [r.stats.cost for r in rows if r.stats.calls]
     result.update(
@@ -121,18 +160,16 @@ def main() -> None:
         for c in load_cases(args.split, args.include_real)
     ]
     flag_path = Path("evals/cases/flags.json")
-    flags = json.loads(flag_path.read_text())
+    flags = {} if args.split == "dev" else json.loads(flag_path.read_text())
     for row in rows:
         if row.case.synthetic:
             row.required_flags = flags.get(row.case.id, {})
-    metrics = summary(rows)
+    metrics = summary(rows, args.version, args.provider)
     if metrics["consent_leakage"]:
         raise SystemExit("Unverified source or consent leakage. No result published.")
-    categories = {}
-    for name in sorted({r.case.category for r in rows}):
-        category = score([r for r in rows if r.case.category == name])
-        category.pop("failures")
-        categories[name] = category
+    primary_rows = [
+        r for r in rows if source(r, args.version, args.provider) == metrics["source"]
+    ]
     result = {
         "timestamp": stamp,
         "version": args.version,
@@ -141,7 +178,9 @@ def main() -> None:
         "dataset_sha256": hashlib.sha256(
             Path(f"evals/cases/{args.split}.jsonl").read_bytes()
         ).hexdigest(),
-        "flags_sha256": hashlib.sha256(flag_path.read_bytes()).hexdigest(),
+        "flags_sha256": None
+        if args.split == "dev"
+        else hashlib.sha256(flag_path.read_bytes()).hexdigest(),
         "git_commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
         ).strip(),
@@ -151,10 +190,11 @@ def main() -> None:
         and not args.include_real
         and (not models or any(r.stats.calls and not r.stats.fallback for r in rows)),
         "metrics": metrics,
-        "categories": categories,
+        "categories": categories(primary_rows),
         "meetings": [
             {
                 "id": r.case.id,
+                "source": source(r, args.version, args.provider),
                 "latency_ms": r.latency_ms,
                 "tokens": r.stats.tokens,
                 "cost": r.stats.cost,
@@ -171,6 +211,24 @@ def main() -> None:
     path.write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
     )
+    for group in (metrics, metrics["fallback_metrics"]):
+        name = group.get("source", "fallback")
+        print(
+            name,
+            json.dumps(
+                {
+                    key: group[key]
+                    for key in (
+                        "meetings",
+                        "recall",
+                        "precision",
+                        "raw_model_hallucination_rate",
+                        "verifier_intervention_rate",
+                        "final_hallucination_rate",
+                    )
+                }
+            ),
+        )
     print(path)
 
 

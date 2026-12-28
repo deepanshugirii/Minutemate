@@ -38,3 +38,13 @@ The legacy table retains the original matching and field metrics, including corr
 Flag labels in evals/cases/flags.json use case ID and zero-based expected point index. Only required flags are scored. Extra flags are not penalized. Missing flags count in failure ranking alongside missed points, extra predictions and field errors. Ties retain input order.
 
 A zero new-word rate cannot rule out changed meaning. Consent checks verify each predicted quote against opted-in source turns. They do not audit future provider prompts or logs. No provider or external integration is used here.
+
+## Reading dev results before a paid run
+
+Run `LLM_PROVIDER=mock make eval VERSION=v1_prompt SPLIT=dev` and repeat with `VERSION=v2_optimised`. The CLI prints separate summaries and the JSON path. Dev runs stay outside the public report.
+
+- `metrics.source` identifies model, mock or standalone rules. The top-level quality metrics, calibration, latency, failures and categories use only that source. Check `metrics.source_counts` and `metrics.total_meetings` before comparing runs. A small surviving subset may overstate quality.
+- `metrics.fallback_metrics` and `metrics.fallback_categories` score rules substitutions separately, even when they return no points. A model run with no model answers gets null quality rates. A successful repair stays in the model group. Meetings skipped without a call stay out of model quality. The consent gate, first-attempt validity, fallback rate and spending totals cover the full run.
+- `raw_model_hallucination_rate` checks the last valid draft for each unique output point before rewrite verification. Invalid attempts and duplicate drafts superseded by another draft are excluded. `verifier_intervention_rate` counts drafts whose rewrite text actually changed. Confidence changes alone do not count. Both rates use the draft count and are unavailable for rules. Mock drafts only exercise the scoring code.
+- `final_hallucination_rate` checks delivered rewrites in each group. Both raw and final checks flag additional words or a changed negation count. Inspect `rewrite_counts` and `point_counts.predicted` for the counts. The historical `hallucination_rate` remains the added-word measure alone.
+- These are lexical warnings. A valid paraphrase can add words, and an unchanged negation count can hide a change in meaning. Standalone nahi, nahin, mat and na and Hindi equivalents are handled conservatively. A conversational na or an English noun such as mat can cause a false alarm. Review flagged points against their evidence.

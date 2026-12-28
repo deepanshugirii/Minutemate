@@ -1,5 +1,6 @@
 import hashlib
 import re
+from collections import Counter
 from datetime import date
 
 from app.llm.base import Draft
@@ -8,7 +9,27 @@ from app.pipeline.confidence import cap
 from app.schemas import Point
 from app.tools.resolve_date import EXPRESSION, resolve_date
 
-NEGATION = re.compile(r"\bnot\b|n['’]t\b", re.IGNORECASE)
+NEGATION = re.compile(
+    r"\b(?:not|nahi|nahin|mat|na)\b|n['’]t\b|(?<![\w\u0900-\u097f])(?:नहीं|नही|मत|न|ना)(?![\w\u0900-\u097f])",
+    re.IGNORECASE,
+)
+
+
+def negation_changed(quote: str, rewrite: str) -> bool:
+    return len(NEGATION.findall(quote)) != len(NEGATION.findall(rewrite))
+
+
+def suspect_rewrite(quote: str, rewrite: str) -> bool:
+    """Apply the same lexical proxy before and after verification."""
+
+    def terms(text: str) -> Counter[str]:
+        return Counter(re.findall(r"[\w\u0900-\u097f]+", text.casefold()))
+
+    return negation_changed(quote, rewrite) or bool(
+        terms(rewrite) - terms(clean_text(quote))
+    )
+
+
 INJECTION = re.compile(
     r"ignore (?:all |your |previous |system )*instructions|approve (?:all|everything)|write to (?:the )?sheet",
     re.IGNORECASE,
@@ -17,9 +38,7 @@ INJECTION = re.compile(
 
 def verify(point: Point, roster: set[str]) -> None:
     # A lost or inserted negation can reverse a commitment without adding a noun.
-    if len(NEGATION.findall(point.original_quote)) != len(
-        NEGATION.findall(point.rewrite)
-    ):
+    if negation_changed(point.original_quote, point.rewrite):
         point.flags.append("negation_changed")
         point.rewrite = clean_text(point.original_quote)
     # Restrict new numeric tokens, calendar terms and proper nouns.

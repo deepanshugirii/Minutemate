@@ -10,6 +10,7 @@ from app.consent.filter import opted_in
 from app.llm.base import Stats
 from app.parsing.clean import clean_text
 from app.parsing.readers import read
+from app.pipeline.verifier import suspect_rewrite
 from app.schemas import Point
 from evals.generate_synthetic import Case
 
@@ -139,6 +140,13 @@ def score(rows: list[Outcome]) -> dict:
                 errors["unverified_source"] += 1
             if words(p.rewrite) - words(clean_text(p.original_quote)):
                 errors["new_terms"] += 1
+            check = row.stats.rewrite_checks.get(p.point_id)
+            if check is not None and not row.stats.fallback:
+                raw, changed = check
+                counts["drafts"] += 1
+                counts["raw"] += int(raw)
+                counts["interventions"] += int(changed)
+            counts["final"] += int(suspect_rewrite(p.original_quote, p.rewrite))
             accurate = i in pairs
             if i in pairs:
                 expected = case.expected_points[pairs[i]]
@@ -188,11 +196,17 @@ def score(rows: list[Outcome]) -> dict:
         },
         "consent_leakage": counts["unverified_source"],
         "hallucination_rate": ratio(counts["new_terms"], counts["predicted"]),
+        "rewrite_counts": {
+            k: counts[k] for k in ("drafts", "raw", "interventions", "final")
+        },
+        "raw_model_hallucination_rate": ratio(counts["raw"], counts["drafts"]),
+        "verifier_intervention_rate": ratio(counts["interventions"], counts["drafts"]),
+        "final_hallucination_rate": ratio(counts["final"], counts["predicted"]),
         "calibration": calibration,
         "ece": ratio(
             sum(abs(correct[k] - confidence[k]) for k in bins), counts["predicted"]
         ),
-        "latency_p50_ms": percentile(latencies, 0.5),
-        "latency_p95_ms": percentile(latencies, 0.95),
+        "latency_p50_ms": percentile(latencies, 0.5) if latencies else None,
+        "latency_p95_ms": percentile(latencies, 0.95) if latencies else None,
         "failures": sorted(failures, key=lambda f: -f["errors"]),
     }

@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol
 
 from pydantic import Field
@@ -38,3 +38,5 @@ class Stats:
     tokens: int | None = 0
     calls: int = 0
     cost: float | None = None
+    # Store indicators only, never raw drafts. Keys follow final point deduplication.
+    rewrite_checks: dict[str, tuple[bool, bool]] = field(default_factory=dict)
