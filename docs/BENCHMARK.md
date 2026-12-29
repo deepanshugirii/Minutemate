@@ -1,3 +1,7 @@
+## Language scope
+
+The frozen Gemini challenge reports 72 model meetings on a mixed-language benchmark. The challenge file has 73 records. Check source counts before interpreting denominators. No split has a reliable per-meeting language field. Category describes a challenge type and filtering to the english category would omit other English meetings. Defer English-only measurement until independent labels or a separate versioned English benchmark are available. Preserve historical prompts, results and regression tests. No improvement is claimed.
+
 # Comparing the rules baseline
 
 **Use the challenge scores as the primary baseline.** The test set is templated and shares structure with dev. Use test for regression checks. Only dev may inform prompts, examples, thresholds or extraction changes. Freeze the implementation before measuring either held-out split.

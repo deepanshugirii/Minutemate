@@ -17,3 +17,14 @@ Start at `make run`. The server uses the existing extraction and approval servic
 | app/web/templates/ | base.html holds navigation and form helpers. login, home, new, status, review and error cover the meeting flow. dashboard, evals, glossary and feedback render workspace tools. |
 | app/web/static/ | site.js handles detection, editing, search and charts. style.css adapts layouts to narrow screens. notes.svg illustrates the demo. |
 | tests/test_web.py | TestClient exercises access control, upload, review, the outbox and workspace forms on isolated SQLite databases. |
+
+## Offline streaming
+
+Read [the active design](RECALL_AI_BRIEF.md) alongside these files.
+
+- app/streaming/events.py defines immutable validated envelopes. Speech text is excluded from object representations.
+- app/streaming/providers/recall.py verifies signed synthetic requests and maps the supported subset to presence, speech or a text-free incomplete-timing control.
+- app/streaming/session.py keeps the lifecycle, membership, replay keys, consent gate and buffer under one lock. Follow receive, decide and _cutoff. _speech checks cumulative timing before _select_text applies revision priority. The frozen snapshot goes to the callback outside the lock.
+- app/streaming/transcript_csv.py shares one row encoder between the preflight byte check and extraction.
+- app/streaming/ingestion.py converts approved-for-processing rows to quoted in-memory CSV and calls the existing ingest function. app/observability/llm_log.py uses a context-local database override for this call.
+- app/streaming/simulator.py supplies synthetic events and a mock model. tests/test_streaming.py checks the boundary through review and fake delivery.

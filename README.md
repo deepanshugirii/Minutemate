@@ -1,5 +1,21 @@
-# Minutemate
-Turns meeting transcripts into host-approved action items, for opted-in speakers only, logged to Google Sheets.
+# MinuteMate
+
+The English-only MVP targets Google Meet and Zoom through Recall.ai bots. Live bot access and meeting management are planned for Phase 3.5B. Today hosts can upload or paste transcripts, verify extracted decisions, actions and questions, and approve delivery to Sheets. Other languages are unvalidated.
+
+## Phase 3.5A · offline streaming
+
+After setup, run these from the repository root. Synthetic scenarios use a mock model and isolated memory. No account required.
+
+```sh
+.venv/bin/python -m app.streaming.simulator --scenario normal
+.venv/bin/python -m app.streaming.simulator --scenario all
+.venv/bin/python -m pytest -q tests/test_streaming.py
+make check
+```
+
+See the [updated build brief](docs/BUILD_BRIEF.md), [active specification and diagrams](docs/RECALL_AI_BRIEF.md) and [benchmark scope](docs/BENCHMARK.md). The existing Gemini challenge results are historical mixed-language results.
+
+Offline sessions invoke extraction at most once per object. A failed callback is terminal. Ambiguous Recall intervals can exclude a participant for the rest of the recording, and a null word end makes the session incomplete. See the [consent and recovery policies](docs/RECALL_AI_BRIEF.md#lifecycle-and-finalisation) before interpreting results.
 
 ## Phase 3 · local web workspace
 
