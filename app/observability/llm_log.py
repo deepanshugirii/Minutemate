@@ -3,6 +3,7 @@
 import json
 import math
 import os
+from contextvars import ContextVar
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -44,6 +45,12 @@ def price(call: LLMCall) -> float | None:
 @lru_cache(maxsize=4)
 def sessions(url: str) -> sessionmaker[Session]:
     return database(url)
+
+
+# Offline concurrent simulations must never inherit the operator's log destination.
+log_destination: ContextVar[sessionmaker[Session] | None] = ContextVar(
+    "log_destination", default=None
+)
 
 
 class CallLog:
@@ -124,6 +131,8 @@ class CallLog:
         stats.metered_calls = len(tokens)
         stats.tokens = sum(tokens) if len(tokens) == len(self.rows) else None
         stats.cost = sum(costs) if len(costs) == len(self.rows) else None
-        factory = sessions(os.getenv("DATABASE_URL", "sqlite:///minutemate.db"))
+        factory = log_destination.get() or sessions(
+            os.getenv("DATABASE_URL", "sqlite:///minutemate.db")
+        )
         with factory.begin() as db:
             db.add_all(self.rows)

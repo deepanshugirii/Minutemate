@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.llm.base import LLMClient, Stats
+from app.llm.mock_client import MockClient
 from app.models import Edit, MeetingRow, Outbox, PointRow
 from app.parsing.readers import safe_filename
 from app.pipeline.runner import run
@@ -46,7 +47,11 @@ def ingest(
     details["source_filename"] = filename
     details["run_id"] = run_id
     details["provider"] = (
-        "rules" if version == "v0_rules" else os.getenv("LLM_PROVIDER", "mock")
+        "rules"
+        if version == "v0_rules"
+        else "mock"
+        if isinstance(client, MockClient)
+        else os.getenv("LLM_PROVIDER", "mock")
     )
     db.add(
         MeetingRow(
