@@ -28,3 +28,7 @@ Read [the active design](RECALL_AI_BRIEF.md) alongside these files.
 - app/streaming/transcript_csv.py shares one row encoder between the preflight byte check and extraction.
 - app/streaming/ingestion.py converts approved-for-processing rows to quoted in-memory CSV and calls the existing ingest function. app/observability/llm_log.py uses a context-local database override for this call.
 - app/streaming/simulator.py supplies synthetic events and a mock model. tests/test_streaming.py checks the boundary through review and fake delivery.
+
+## Recall.ai client · Phase 3.5B.1
+
+Start with [offline setup](RECALL_AI_SETUP.md) and tests/test_recall.py. In app/integrations/recall, config.py reads exported settings, doctor.py reports safe local readiness and meeting_url.py checks a restricted meeting-link grammar. models.py builds redacted JSON and projects bot responses to IDs and status codes. client.py pins the REST destination and applies read-only retries over a caller-owned HTTPX transport. errors.py defines safe categories and uncertain creation results. No web route or streaming session invokes the client.
