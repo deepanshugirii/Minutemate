@@ -2,6 +2,10 @@
 
 The English-only MVP targets Google Meet and Zoom through Recall.ai bots. Live bot access and meeting management are planned for Phase 3.5B. Today hosts can upload or paste transcripts, verify extracted decisions, actions and questions, and approve delivery to Sheets. Other languages are unvalidated.
 
+## Phase 3.5B.2 · signed offline webhooks
+
+[Webhook architecture and recovery](docs/RECALL_WEBHOOKS.md) covers synthetic receivers, durable creation reservations, consent and delayed finalisation. Run `.venv/bin/python -m pytest -q tests/test_webhooks.py`. Normal startup leaves these routes disabled. No live creation route exists.
+
 ## Phase 3.5B.1 · Recall.ai client
 
 The [Recall.ai setup guide](docs/RECALL_AI_SETUP.md) covers Tokyo, credentials, consent, Oregon transcription processing and zero recording-media retention. The client is disabled by default and tested with mocked HTTP only. No live bot, webhook listener or credentials are needed. Run `.venv/bin/python -m app.integrations.recall.doctor` for a network-free configuration check.

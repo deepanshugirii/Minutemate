@@ -1,5 +1,7 @@
 # MinuteMate · active live integration specification
 
+**Phase 3.5B.2** adds [offline signed receivers, durable tracking and recovery](RECALL_WEBHOOKS.md). Live capture remains disabled.
+
 **Phase 3.5B.1 adds a [mock-tested client](RECALL_AI_SETUP.md) alongside the offline simulator.** The English MVP targets Recall.ai meeting bots for Google Meet and Zoom. The current web app still accepts paste and upload. No live bot creation, public webhook, recording, real credentials, deployment or live management UI is included. Other languages are unvalidated. No language detector has been added. See the [roadmap and non-goals](BUILD_BRIEF.md) and [historical benchmark](BENCHMARK.md).
 
 ## Data path

@@ -1,5 +1,7 @@
 # MinuteMate: build brief for Codex
 
+**Phase 3.5B.2** adds [offline signed receivers, durable tracking and recovery](RECALL_WEBHOOKS.md). Live capture remains disabled.
+
 **Current delivery** — Phases 1–3 are implemented. Phase 3.5A is offline only. The [Recall.ai brief](RECALL_AI_BRIEF.md) governs streaming. Historical [mixed-language results](BENCHMARK.md) remain frozen. Future changes require a separate English evaluation. This revision supersedes the original input and language assumptions.
 
 **Provenance.** This is the revised working brief. The original brief and external guidelines were unavailable for independent comparison during remediation.

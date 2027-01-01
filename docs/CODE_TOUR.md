@@ -32,3 +32,7 @@ Read [the active design](RECALL_AI_BRIEF.md) alongside these files.
 ## Recall.ai client · Phase 3.5B.1
 
 Start with [offline setup](RECALL_AI_SETUP.md) and tests/test_recall.py. In app/integrations/recall, config.py reads exported settings, doctor.py reports safe local readiness and meeting_url.py checks a restricted meeting-link grammar. models.py builds redacted JSON and projects bot responses to IDs and status codes. client.py pins the REST destination and applies read-only retries over a caller-owned HTTPX transport. errors.py defines safe categories and uncertain creation results. No web route or streaming session invokes the client.
+
+## Phase 3.5B.2 · offline webhooks
+
+Follow [the event flow](RECALL_WEBHOOKS.md) and tests/test_webhooks.py. In app/integrations/recall, operations.py reserves creation in Capture before mock dispatch. webhooks.py mounts only with explicit OfflineHooks and guards a single worker. tracking.py routes signed messages, serialises Session updates with Receipt inserts and claims finalisation. app/streaming/ingestion.py accepts a transaction callback to commit completion alongside review evidence. Browser guard exemptions cover only the two signed POSTs. Host consent uses normal authentication and CSRF.

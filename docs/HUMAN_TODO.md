@@ -84,3 +84,7 @@ Each command prints the model and fallback summaries and its JSON path. Inspect 
 2. Before enabling a real provider or Sheets, set DEMO_USER and a private DEMO_PASSWORD, and generate a SESSION_SECRET with `export SESSION_SECRET="$(.venv/bin/python -c 'import secrets; print(secrets.token_urlsafe(48))')"`. Supply these through the environment. Keep them out of Git. Production requires HTTPS and APP_ENV=production. Deployment comes later.
 3. Confirm permission before any external processing. After configuring Sheets, run `.venv/bin/python -m app.integrations.outbox` in another terminal with the same live DATABASE_URL and Sheets environment as the live web server. Check the destination and queue before starting. The worker can deliver earlier approvals.
 4. Measure manual time with the user before entering a dashboard baseline. Use a fresh dedicated trial database so mock sessions do not skew the average. Record anonymised feedback, change, comparable before and after measurements and evidence on Feedback. Download the log and review it for privacy before merging any approved entries into docs/ITERATION_LOG.md.
+
+## Recall.ai after offline verification
+
+Keep capture disabled. Follow [the database upgrade and future validation checklist](RECALL_WEBHOOKS.md#upgrade-and-later-manual-steps) before any separate live authorisation.
