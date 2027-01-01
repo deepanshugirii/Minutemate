@@ -1,6 +1,10 @@
 # MinuteMate
 
-The English-only MVP targets Google Meet and Zoom through Recall.ai bots. Live bot access and meeting management are planned for Phase 3.5B. Today hosts can upload or paste transcripts, verify extracted decisions, actions and questions, and approve delivery to Sheets. Other languages are unvalidated.
+The English-only MVP targets Google Meet and Zoom through Recall.ai bots. Meeting management is available in explicit offline simulation. Live access remains disabled. Today hosts can upload or paste transcripts, verify extracted decisions, actions and questions, and approve delivery to Sheets. Other languages are unvalidated.
+
+## Phase 3.5B.3 · Meeting management
+
+[Run the local demo on macOS](docs/MEETING_MANAGEMENT.md) to manage a synthetic bot, record consent, reconcile a meeting and review notes before a mock Sheets write. Use a fresh SQLite file. Both live integration and simulation default off. No paid service is required.
 
 ## Phase 3.5B.2 · signed offline webhooks
 

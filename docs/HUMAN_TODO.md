@@ -88,3 +88,7 @@ Each command prints the model and fallback summaries and its JSON path. Inspect 
 ## Recall.ai after offline verification
 
 Keep capture disabled. Follow [the database upgrade and future validation checklist](RECALL_WEBHOOKS.md#upgrade-and-later-manual-steps) before any separate live authorisation.
+
+## Phase 3.5B.4 gate
+
+Independently repeat the [synthetic walkthrough](MEETING_MANAGEMENT.md) first. Keep all live integrations disabled until separately authorised. Verify pre-capture controls for late arrivals, processing regions, event and clock contracts, interruption recovery, retention, spend limits and incident procedures before considering provider trials.

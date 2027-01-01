@@ -31,8 +31,12 @@ Read [the active design](RECALL_AI_BRIEF.md) alongside these files.
 
 ## Recall.ai client · Phase 3.5B.1
 
-Start with [offline setup](RECALL_AI_SETUP.md) and tests/test_recall.py. In app/integrations/recall, config.py reads exported settings, doctor.py reports safe local readiness and meeting_url.py checks a restricted meeting-link grammar. models.py builds redacted JSON and projects bot responses to IDs and status codes. client.py pins the REST destination and applies read-only retries over a caller-owned HTTPX transport. errors.py defines safe categories and uncertain creation results. No web route or streaming session invokes the client.
+Start with [offline setup](RECALL_AI_SETUP.md) and tests/test_recall.py. In app/integrations/recall, config.py reads exported settings, doctor.py reports safe local readiness and meeting_url.py checks a restricted meeting-link grammar. models.py builds redacted JSON and projects bot responses to IDs and status codes. client.py pins the REST destination and applies read-only retries over a caller-owned HTTPX transport. errors.py defines safe categories and uncertain creation results. Only the explicit local simulation uses the mock client from a web route.
 
 ## Phase 3.5B.2 · offline webhooks
 
 Follow [the event flow](RECALL_WEBHOOKS.md) and tests/test_webhooks.py. In app/integrations/recall, operations.py reserves creation in Capture before mock dispatch. webhooks.py mounts only with explicit OfflineHooks and guards a single worker. tracking.py routes signed messages, serialises Session updates with Receipt inserts and claims finalisation. app/streaming/ingestion.py accepts a transaction callback to commit completion alongside review evidence. Browser guard exemptions cover only the two signed POSTs. Host consent uses normal authentication and CSRF.
+
+## Phase 3.5B.3 · Offline management
+
+Start with [the walkthrough](MEETING_MANAGEMENT.md) and tests/test_management.py. app/main.py checks simulation.settings and isolates the SQLite file. app/web/captures.py validates forms, projects host-owned history and reads a locked roster without speech. invite.html, capture.html, fragment.html and runs.html share the base macros. site.js handles consent response headers, timers and serial HTMX refreshes. app/integrations/recall/simulation.py advances a durable DemoRun through Operations, mock REST and signed ASGI deliveries. The normal tracker passes the title into ingestion. routes_meetings.py and review.py apply host corrections while preserving evidence. The simulation drains only the requested meeting to FakeSheet.

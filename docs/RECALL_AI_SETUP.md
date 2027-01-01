@@ -1,6 +1,6 @@
 # Recall.ai setup · Phase 3.5B.1
 
-**Offline only.** MinuteMate now has a provider client with mocked contract tests. Nothing in the web app invokes it. Phase 3.5B.2 adds [synthetic receivers](RECALL_WEBHOOKS.md) through explicit test injection only. There is no automatic capture, live meeting UI or live verification. Leave Recall disabled. Host review, explicit approval and the Sheets outbox remain unchanged.
+**Offline only.** MinuteMate now has a provider client with mocked contract tests. The [development simulation](MEETING_MANAGEMENT.md) invokes it exclusively with MockTransport. Phase 3.5B.2 adds [synthetic receivers](RECALL_WEBHOOKS.md) through explicit test injection only. There is no automatic capture, live meeting UI or live verification. Leave Recall disabled. Host review, explicit approval and the Sheets outbox remain unchanged.
 
 Recall MCP authenticated to **MinuteMate Demo**, **Asia Pacific (Tokyo)**, `ap-northeast-1`. MCP lets the development assistant inspect workspace metadata and documentation. It does not provision the application's REST or webhook credentials. The contracts below come from Recall's v1.11 docs. Workspace entitlements, credits, actual billing, meeting access and delivery remain untested.
 
