@@ -1,4 +1,4 @@
-"""Offline subset of Recall real-time webhooks. No HTTP listener or API calls."""
+"""Signed Recall real-time subset. No API calls."""
 
 import base64
 import hashlib
@@ -58,6 +58,16 @@ def adapt(
     delivery = verify(raw, headers, secret, now)
     try:
         payload = json.loads(raw)
+    except (ValueError, RecursionError):
+        raise ValueError("Invalid Recall event") from None
+    return map_verified(payload, delivery, bot, recording)
+
+
+def map_verified(
+    payload: dict, delivery: str, bot: str, recording: str
+) -> Control | Presence | Speech:
+    """Only for payloads already authenticated against the exact request bytes."""
+    try:
         envelope = payload["data"]
         if (
             not valid_id(bot)

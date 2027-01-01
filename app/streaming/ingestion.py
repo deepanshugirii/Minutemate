@@ -1,5 +1,6 @@
 """Bridge finalised speech to the existing consent-filtered CSV reader."""
 
+from collections.abc import Callable
 from datetime import date
 
 from sqlalchemy.orm import Session, sessionmaker
@@ -19,6 +20,8 @@ def extract(
     day: date,
     rows: list[tuple[str, str]],
     client: MockClient,
+    *,
+    on_saved: Callable[[Session], None] | None = None,
 ) -> None:
     text = "".join(csv_lines(rows))
     meeting = Meeting(
@@ -36,5 +39,7 @@ def extract(
         token = log_destination.set(factory)
         try:
             ingest(db, meeting, text, True, client=client)
+            if on_saved:
+                on_saved(db)
         finally:
             log_destination.reset(token)

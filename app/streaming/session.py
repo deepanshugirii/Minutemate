@@ -117,6 +117,12 @@ class Session:
         self.finish = None
         self.blocked.clear()
 
+    def abort(self) -> None:
+        """Release volatile evidence after an external interruption."""
+        with self.lock:
+            if self.state not in TERMINAL and self.state != State.FINALISING:
+                self._close(State.INCOMPLETE, "interrupted")
+
     def expire(self) -> None:
         """Check idle deadline on demand in addition to the watchdog."""
         with self.lock:
