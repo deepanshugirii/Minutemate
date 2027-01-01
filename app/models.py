@@ -101,3 +101,36 @@ class Feedback(Base):
     before: Mapped[str]
     after: Mapped[str]
     evidence: Mapped[str]
+
+
+class Capture(Base):
+    """One offline creation reservation and at most one recording per bot."""
+
+    __tablename__ = "captures"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    host: Mapped[str]
+    provider: Mapped[str] = mapped_column(default="recall")
+    operation: Mapped[str] = mapped_column(unique=True)
+    bot: Mapped[str | None] = mapped_column(unique=True)
+    recording: Mapped[str | None] = mapped_column(unique=True)
+    state: Mapped[str] = mapped_column(default="pending", index=True)
+    created: Mapped[datetime]
+    updated: Mapped[datetime]
+    started: Mapped[datetime | None]
+    ended: Mapped[datetime | None]
+    cutoff: Mapped[datetime | None]
+    failure: Mapped[str | None]
+    finalisation: Mapped[str] = mapped_column(default="waiting")
+    accepted: Mapped[int] = mapped_column(default=0)
+    duplicates: Mapped[int] = mapped_column(default=0)
+    excluded: Mapped[int] = mapped_column(default=0)
+    revision: Mapped[int] = mapped_column(default=1)
+    __mapper_args__: ClassVar[dict] = {"version_id_col": revision}
+
+
+class Receipt(Base):
+    __tablename__ = "capture_receipts"
+    capture: Mapped[str] = mapped_column(ForeignKey("captures.id"), primary_key=True)
+    channel: Mapped[str] = mapped_column(primary_key=True)
+    delivery: Mapped[str] = mapped_column(primary_key=True)
+    received: Mapped[datetime] = mapped_column(index=True)
