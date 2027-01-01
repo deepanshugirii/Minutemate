@@ -67,6 +67,8 @@ def guard(app: FastAPI, signed_paths: set[str] | tuple = ()) -> None:
             return await call_next(request)
         public = path in ("/health", "/login") or path.startswith("/static/")
         if not public and request.session.get("host") != login.name:
+            if request.headers.get("HX-Request"):
+                return Response(status_code=401, headers={"HX-Redirect": "/login"})
             return RedirectResponse("/login", 303)
         if path != "/health" and not path.startswith("/static/"):
             request.session.setdefault("csrf", secrets.token_hex(32))

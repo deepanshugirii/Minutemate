@@ -11,6 +11,7 @@ from starlette.datastructures import State, UploadFile
 from starlette.responses import Response
 
 from app.config import MAX_UPLOAD_BYTES
+from app.integrations.outbox import drain
 from app.models import Entry, MeetingRow, Outbox, PointRow
 from app.parsing.readers import read, safe_filename
 from app.pipeline.runner import VERSIONS
@@ -205,6 +206,12 @@ def decide(request: Request, mid: str) -> Response:
                 key,
                 decision,
                 edit=field(request, "edit", 5000, False),
+                owner=field(request, "owner", 120, False)
+                if "owner" in request.state.form
+                else None,
+                due=field(request, "due", 10, False)
+                if "due" in request.state.form
+                else None,
                 confirm=request.state.form.get("confirm") == "yes",
             )
     return redirect(request, f"/meetings/{mid}/review", "Review saved.")
@@ -219,6 +226,19 @@ def write(request: Request, mid: str) -> Response:
         if not keys or not set(keys) <= {p.id for p in meeting_points(db, mid)}:
             raise PermissionError
         request_write(db, actor, keys)
+    demo = request.app.state.simulation
+    if demo:
+        with demo.lock:
+            count = drain(
+                request.app.state.sessions, lambda: demo.sheet, meeting_id=mid
+            )
+        return redirect(
+            request,
+            f"/meetings/{mid}/review",
+            f"Simulation · {count} points delivered to mock Sheets."
+            if count
+            else "Simulation · No new writes. Check the queue and retry when due.",
+        )
     message = (
         "Saved to the outbox. The Sheets worker will sync approved points."
         if request.app.state.sheets

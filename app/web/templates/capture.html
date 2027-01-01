@@ -1,0 +1,51 @@
+{% extends "fragment.html" if fragment else "base.html" %}
+{% block title %}Manage meeting{% endblock %}
+{% block body %}
+{% if not fragment %}
+<a class="back" href="/dashboard">{{icon('back',16)}}Dashboard</a>
+<div id="connection" role="alert"></div><div id="result" role="status"></div>
+<div id="room" hx-get="/captures/{{row.id}}" hx-trigger="refreshRoom" hx-sync="this:drop" hx-request='{"timeout":10000}' data-poll="{{poll}}">
+{% endif %}
+<div id="snapshot" data-active="{{1 if active else 0}}" data-version="{{row.revision}}-{{run.step}}-{{run.stop}}-{{remaining==0}}">
+<header><div><div class="actions"><span class="badge {{'mint' if review or row.state=='active' else 'amber'}}">{{label}}</span><small>{{run.platform}} · English</small></div>
+<h1 class="room-title">{{run.title}}</h1>
+<p>{{scenario}} · MinuteMate {{'connected' if row.state=='active' else 'disconnected' if row.ended else 'connecting' if row.state=='joining' else 'unavailable'}}{% if run.stop %} · Stop {{run.stop}}{% endif %}</p></div>
+{% if duration is not none %}<b class="clock">{{icon('clock')}} <span data-seconds="{{duration}}" data-flow="{{1 if row.state=='active' else 0}}">{{duration}}s</span></b>{% endif %}</header>
+{% if action or row.state in ['joining','active'] %}
+<div class="panel row">
+<div class="step"><small>Simulation controls</small>
+<p>{% if row.state=='joining' %}Advance the bot to test admission.{% elif action %}Record consent before discussion. {% if run.scenario=='mixed' %}Try granting Alice and denying Bob.{% elif run.scenario=='withdraw' %}Grant both, simulate discussion, then withdraw Bob.{% else %}Only eligible speech can enter notes.{% endif %}{% else %}Discussion received. Check withdrawals before stopping.{% endif %}</p></div>
+<div class="actions">
+{% if action %}<form method="post" action="/captures/{{row.id}}/advance" data-once>{{token()}}<input type="hidden" name="step" value="{{run.step}}"><button class="primary">{{action}} {{icon('arrow',16)}}</button></form>{% endif %}
+<form method="post" action="/captures/{{row.id}}/stop" data-once data-confirm="Remove MinuteMate and stop capture? The meeting itself will continue.">{{token()}}<input type="hidden" name="confirm" value="yes"><button class="danger">Stop capture</button></form>
+</div></div>
+{% elif review %}
+<section class="panel stack"><h2>Notes processed</h2><p>Check extracted points and approve them before any delivery.</p><div><a class="button primary" href="/meetings/{{row.id}}/review">Review Meeting Notes {{icon('arrow')}}</a></div></section>
+{% elif row.state=='closing' %}
+<section class="panel stack"><h2>Capture ended</h2><p>Receiving remaining information and checking permissions. Reconciliation window remaining · <b data-remaining="{{remaining}}">{{remaining}}s</b></p><p>Finalisation waits for outstanding deliveries. You can return from Meetings.</p></section>
+{% elif active %}
+<div class="hint" role="status">{{'Generating meeting notes from eligible speech…' if row.state=='finalising' else 'Preparing invitation…'}}</div>
+{% else %}
+<section class="panel stack"><h2>{{label}}</h2><p>{% if row.state=='uncertain' %}Do not invite another bot. Ask the operator to reconcile this reservation before retrying.{% elif row.state=='completed' %}No eligible speech remained. No notes were generated.{% else %}{{reason}}{% endif %}</p>
+<a href="/meetings/new">Upload or paste a separate pre-redacted transcript →</a></section>
+{% endif %}
+{% if people %}
+<div class="strip">{% for n,title in [(people|length,'Participants'),(granted,'Granted'),(awaiting,'Awaiting'),(excluded,'Excluded now')] %}<div><div>{{title}}<b>{{n}}</b></div></div>{% endfor %}</div>
+<section class="panel roster"><h2>{{icon('people')}} Participants</h2>
+<p>Host-recorded choices apply from now on. Withdrawal removes that participant’s buffered speech. A new join requires fresh consent.</p>
+{% for p in people %}
+<div class="person row">
+<div class="actions"><span class="avatar">{{p.name[0]}}</span><div><strong>{{p.name}} · {{p.label}}</strong><p class="fine">{{'Left' if p.left else 'Joined at stop' if row.ended else 'Joined'}} · <span class="badge {{'mint' if p.choice=='granted' else 'amber'}}">{{'Awaiting consent' if p.choice=='unknown' else p.choice|title}}</span></p></div></div>
+{% if not p.left and remaining!=0 %}
+<form class="actions choices" method="post" action="/captures/{{row.id}}/consent" aria-label="{{p.name}} {{p.label}}">{{token()}}
+<input type="hidden" name="participant" value="{{p.pid}}"><input type="hidden" name="join" value="{{p.join}}">
+{% for value,name in [('granted','Grant'),('denied','Deny'),('withdrawn','Withdraw')] %}
+{% if p.choice!=value and (value!='withdrawn' or p.choice=='granted') %}<button name="choice" value="{{value}}" class="{{'soft' if value=='granted' else 'danger' if value=='withdrawn'}}">{{name}}</button>{% endif %}
+{% endfor %}</form>{% endif %}
+{% if p.blocked %}<p class="fine restricted">Prior exclusions or identity changes prevent reliable attribution. Speech stays excluded even after a new grant.</p>{% endif %}
+</div>{% endfor %}</section>
+{% endif %}
+<div class="fine usage">Simulation · $0 external spend · No provider-billed time · {{row.accepted}} events received · {{row.excluded}} speech exclusions or removals</div>
+</div>
+{% if not fragment %}</div>{% endif %}
+{% endblock %}

@@ -2,7 +2,8 @@
 {% block title %}Dashboard{% endblock %}
 {% block scripts %}<script defer src="/static/vendor/chart.js"></script>{% endblock %}
 {% block body %}
-<header><div><h1>Dashboard</h1><p>All your meetings, including mock and sample runs.</p></div><a href="/evals">View evaluations →</a></header>
+<header><div><h1>Dashboard</h1><p>Processed meetings and host review activity.</p></div><div class="actions"><a href="/evals">View evaluations →</a><a href="/new" class="button primary">{{icon('plus')}}New Meeting</a></div></header>
+{% if runs %}<h2 class="heading">Bot meetings</h2><section class="panel listing recent">{% set runs=runs[:5] %}{% include 'runs.html' %}</section>{% elif not simulation %}<p class="recent">Live meeting integration is currently disabled.</p>{% endif %}
 {% macro number(n,unit='') %}{{'%g'|format(n) ~ unit if n is not none else 'n/a'}}{% endmacro %}
 <div class="pair">
 <section class="panel"><h2>Review activity</h2>

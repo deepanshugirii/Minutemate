@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}New Meeting{% endblock %}
+{% block body %}
+<header><div><h1>New Meeting</h1><p>Choose how to bring your meeting into MinuteMate.</p></div></header>
+<div class="actions modes"><span class="button purple" aria-current="page">{{icon('meet')}}Meeting Bot</span><a class="button" href="/meetings/new">{{icon('upload')}}Upload Transcript</a></div>
+{% if error %}<div class="warning" role="alert">{{error}}</div>{% endif %}
+{% if not simulation %}
+<section class="panel stack"><h2>Meeting Bot</h2><p>Live meeting integration is currently disabled. Use a pre-redacted transcript or enable local simulation in development.</p><a href="/meetings/new">Upload or paste a transcript →</a></section>
+{% else %}
+<form method="post" action="/captures" class="columns" id="invite" autocomplete="off">{{token()}}
+<input type="hidden" name="operation" value="{{operation}}">
+<section class="panel stack"><h2>Meeting details</h2>
+<label>Meeting title<input name="title" maxlength="120" required placeholder="Weekly project sync"></label>
+<div><label>Meeting URL<input name="url" type="url" maxlength="2048" required spellcheck="false" placeholder="Paste a synthetic Meet or Zoom link" aria-describedby="platform"></label>
+<div class="fine" role="status" id="platform">Use a synthetic link only.</div>
+<div class="actions"><button type="button" class="text" data-example="https://meet.google.com/abc-defg-hij">Use sample Meet link</button><button type="button" class="text" data-example="https://zoom.us/j/123456789">Use sample Zoom link</button></div></div>
+<label>Simulation scenario<select name="scenario">{% for id,label in scenarios.items() %}<option value="{{id}}">{{label}}</option>{% endfor %}</select></label>
+<div class="row"><span>Bot name · <b>MinuteMate</b></span><span>Language · <b>English</b></span></div>
+</section>
+<section class="panel stack"><h2>{{icon('shield')}} Before capture</h2>
+<p>Live transcription would send speech to an external provider before MinuteMate filters it. Inform everyone and obtain permission first.</p>
+<p>Prevent capture of late arrivals until they agree. Record each person's choice separately. They can withdraw permission. You must approve notes before sharing.</p>
+<label class="choice"><input name="attest" type="checkbox" value="yes" required>I confirm that participants have been informed and the required permission for transcription has been obtained.</label>
+<button class="primary">Start simulated meeting {{icon('arrow')}}</button></section>
+</form>
+{% endif %}
+{% endblock %}

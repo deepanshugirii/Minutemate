@@ -118,3 +118,23 @@ h1{font-size:28px}.hero{padding:24px 18px}.hero .actions{gap:8px}.hero .button{p
 #search{width:100%}.heading{margin-top:24px}.row>button.primary{width:100%}
 th:first-child{position:static}
 }
+
+/* Offline meeting management */
+.simbar{display:flex;align-items:center;gap:7px;background:#eeeaff;color:#4b349e;font-size:14px;padding:11px 16px;border-radius:10px;margin-bottom:24px}
+.modes,.recent,.warning{margin-bottom:20px}
+.modes span{cursor:default;border-color:#cfc3ff}
+.room-title{margin-top:10px}
+.clock{display:flex;gap:8px;align-items:center;font-size:22px;font-variant-numeric:tabular-nums}
+.step{flex:1 1 220px}
+.roster,.usage{margin-top:20px}
+.person{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.person .fine{margin:2px 0 0}
+.restricted{width:100%}
+#result:not(:empty),#connection:not(:empty){padding:12px 16px;margin-bottom:16px;border-radius:10px;background:#ebe7ff;color:#45318b}
+#connection:not(:empty){background:#fff1da;color:#874806}
+.meeting .badge{max-width:43%}
+@media(max-width:680px){
+.simbar{display:block;font-size:13px}.simbar svg{vertical-align:middle}
+.modes .button,.choices button{padding:10px;font-size:13px;gap:5px}
+.person .actions{gap:7px}.person .choices{width:100%}.clock{font-size:18px}
+}

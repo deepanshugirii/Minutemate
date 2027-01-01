@@ -21,12 +21,13 @@ def extract(
     rows: list[tuple[str, str]],
     client: MockClient,
     *,
+    title: str = "Simulated stand-up",
     on_saved: Callable[[Session], None] | None = None,
 ) -> None:
     text = "".join(csv_lines(rows))
     meeting = Meeting(
         meeting_id=key,
-        title="Simulated stand-up",
+        title=title,
         meeting_date=day,
         host_id=host,
         opted_in_speakers=list(dict.fromkeys(name for name, _ in rows)),

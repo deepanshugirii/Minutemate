@@ -40,15 +40,16 @@
 <aside>
 <div class="row">{{brand()}}<button class="quiet mobile" id="menu" aria-label="Menu" aria-expanded="false">{{icon('menu')}}</button></div>
 <nav id="nav">
-<a href="/meetings/new" class="button primary">{{icon('plus')}}New meeting</a>
+<a href="/new" class="button primary">{{icon('plus')}}New Meeting</a>
 <small>Workspace</small>
 {% for url,name,symbol in [('/','Meetings','meet'),('/dashboard','Dashboard','chart'),('/evals','Evaluations','eval'),('/glossary','Glossary','book'),('/feedback','Feedback','chat')] %}
-<a href="{{url}}" {% if request.url.path==url or (url=='/' and request.url.path.startswith('/meetings/')) %}aria-current="page"{% endif %}>{{icon(symbol)}}{{name}}</a>
+<a href="{{url}}" {% if request.url.path==url or (url=='/' and request.url.path.startswith(('/meetings/', '/captures/','/new'))) %}aria-current="page"{% endif %}>{{icon(symbol)}}{{name}}</a>
 {% endfor %}
 <div class="profile"><span class="avatar">{{host[0]|upper}}</span><div><strong>{{host}}</strong><div class="muted">Meeting host</div></div><form method="post" action="/logout">{{token()}}<button class="quiet" aria-label="Sign out" title="Sign out">{{icon('exit')}}</button></form></div>
 </nav></aside>
 {% endif %}
 <main id="content">
+{% if simulation and host %}<div class="simbar">{{icon('shield',17)}} <b>Simulation mode</b> · No real meeting bot will be invited</div>{% endif %}
 {% if notice %}<div role="status" class="flash">{{icon('check')}} {{notice}}</div>{% endif %}
 {% block body %}{% endblock %}
 </main>

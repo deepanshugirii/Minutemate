@@ -11,12 +11,16 @@ from starlette.responses import Response
 
 from app.auth import guard
 from app.db import database
-from app.integrations.recall import webhooks
-from app.web import routes_meetings, routes_workspace
+from app.integrations.recall import simulation, webhooks
+from app.web import captures, routes_meetings, routes_workspace
 from app.web.pages import ROOT, page, redirect
 
 
 def create_app(*, offline_hooks: webhooks.OfflineHooks | None = None) -> FastAPI:
+    demo = simulation.settings()
+    if demo and offline_hooks:
+        raise RuntimeError("Choose one offline receiver configuration")
+    offline_hooks = demo or offline_hooks
     app = FastAPI(
         lifespan=webhooks.lifespan if offline_hooks else None,
         docs_url=None,
@@ -25,9 +29,13 @@ def create_app(*, offline_hooks: webhooks.OfflineHooks | None = None) -> FastAPI
     )
     guard(app, webhooks.PATHS if offline_hooks else ())
     app.state.sessions = database()
+    simulation.isolate(app.state.sessions, bool(demo))
     if offline_hooks:
         webhooks.install(app, offline_hooks)
     app.state.provider = os.getenv("LLM_PROVIDER", "mock")
+    app.state.simulation = simulation.Simulation(app, demo) if demo else None
+    app.state.poll = min(60, max(2, int(os.getenv("MEETING_POLL_SECONDS", "4"))))
+    app.include_router(captures.router)
     app.state.jobs = {}
     app.state.sheets = bool(
         os.getenv("GOOGLE_SHEET_ID") and os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON")

@@ -9,6 +9,7 @@ from starlette.responses import Response
 from app.models import Entry, Feedback, HostSettings, MeetingRow, PointRow
 from app.review import now
 from app.web.analytics import meetings, metrics
+from app.web.captures import history as captures
 from app.web.pages import field, page, redirect
 
 router = APIRouter()
@@ -26,7 +27,12 @@ def home(request: Request) -> Response:
             counts[p.meeting_id][0] += 1
             counts[p.meeting_id][1] += int(p.status == "needs_review")
         return page(
-            request, "home", history=history, counts=counts, stats=metrics(db, host)
+            request,
+            "home",
+            history=history,
+            counts=counts,
+            runs=captures(db, host) if request.app.state.simulation else [],
+            stats=metrics(db, host),
         )
 
 
@@ -35,7 +41,11 @@ def dashboard(request: Request) -> Response:
     with request.app.state.sessions() as db:
         host = request.session["host"]
         return page(
-            request, "dashboard", stats=metrics(db, host), history=meetings(db, host)
+            request,
+            "dashboard",
+            runs=captures(db, host) if request.app.state.simulation else [],
+            stats=metrics(db, host),
+            history=meetings(db, host),
         )
 
 

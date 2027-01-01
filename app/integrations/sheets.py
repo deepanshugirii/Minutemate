@@ -8,7 +8,21 @@ import gspread
 
 from app.models import MeetingRow, PointRow
 
-HEADER = ["point_id", "meeting_date", "meeting_title", "speaker", "type", "point", "owner", "due_date", "original_quote", "confidence", "approved_by", "approved_at", "source"]
+HEADER = [
+    "point_id",
+    "meeting_date",
+    "meeting_title",
+    "speaker",
+    "type",
+    "point",
+    "owner",
+    "due_date",
+    "original_quote",
+    "confidence",
+    "approved_by",
+    "approved_at",
+    "source",
+]
 
 
 class Sheet(Protocol):
@@ -37,8 +51,8 @@ def values(meeting: MeetingRow, p: PointRow) -> list:
         e["speaker"],
         e["type"],
         p.rewrite,
-        e["owner"] or "",
-        e["due_date"] or "",
+        e.get("review_owner", e["owner"]) or "",
+        e.get("review_due", e["due_date"]) or "",
         e["original_quote"],
         e["confidence"],
         p.approved_by,

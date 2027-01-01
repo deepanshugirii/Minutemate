@@ -10,15 +10,16 @@
 {% for p in points %}{% set e=p.evidence %}{% set low='low_confidence' in e.flags %}
 <article class="panel stack">
 <div class="row"><div class="actions"><span class="badge purple">{{e.type|title}}</span><strong>{{e.speaker}}</strong><span class="badge {{'amber' if low else 'mint'}}">{{pct(e.confidence)}} confidence</span></div>
-<b>{{'Queued' if p.id in waiting else p.status.replace('_',' ')|capitalize}}</b></div>
+<b>{{'Queued' if p.id in waiting else 'Written to mock Sheets' if simulation and p.status=='written' else p.status.replace('_',' ')|capitalize}}</b></div>
 <div class="pair"><div><small>Original quote</small><blockquote>{{e.original_quote}}</blockquote></div>
 <div><small>Rewrite</small><blockquote>{{p.rewrite}}</blockquote></div></div>
-<div class="actions">{% if e.type=='action' %}<b>Owner · {{e.owner or 'Unassigned'}}</b><b>Due · {{e.due_date or e.due_date_raw or 'Unspecified'}}</b>{% endif %}
+<div class="actions">{% if e.type=='action' %}<b>Owner · {{e.get('review_owner',e.owner) or 'Unassigned'}}</b><b>Due · {{e.get('review_due',e.due_date or e.due_date_raw) or 'Unspecified'}}</b>{% endif %}
 {% for f in e.flags %}<span class="badge amber">{{f.replace('_',' ')}}</span>{% endfor %}
 {% for f in e.missing %}<span class="badge amber">Missing {{f.replace('_',' ')}}</span>{% endfor %}</div>
 <details><summary>Evidence and tool trace</summary>
 <p>Owner source · {{e.owner_source or 'n/a'}} · Date source · {{e.due_date_source or 'n/a'}} {{e.due_date_raw or ''}}</p>
 <p>{{e.version}} · Run {{e.run_id}} · No tool calls recorded.</p>
+{% if 'review_owner' in e or 'review_due' in e %}<p>Original owner · {{e.owner or 'Unassigned'}} · Original due date · {{e.due_date or e.due_date_raw or 'Unspecified'}}</p>{% endif %}
 {% if e.rewrite!=p.rewrite %}<p>Before edit · {{e.rewrite}}</p>{% endif %}
 {% if p.approved_by %}<p>Approved by {{p.approved_by}} · {{p.approved_at}} UTC</p>{% endif %}
 {% for entry in context[p.id] %}<p>Reference · {{entry.name}} — {{entry.description}}</p>{% endfor %}</details>
@@ -26,12 +27,15 @@
 <form method="post" class="decision stack">{{token()}}<input type="hidden" name="point_id" value="{{p.id}}">
 {% if low %}<label class="choice"><input type="checkbox" name="confirm" value="yes" required>I checked this low-confidence point against the original.</label>{% endif %}
 <div class="actions"><button class="primary" name="decision" value="approve">{{icon('check')}}Approve</button><button type="button" class="edit">Edit</button><button class="danger" name="decision" value="reject" formnovalidate>Reject</button></div>
-<div hidden class="stack"><label>Edit rewrite<textarea name="edit" rows="3" maxlength="5000" disabled>{{p.rewrite}}</textarea></label><button class="primary" name="decision" value="edit">Save and approve</button></div>
+<div hidden class="stack"><label>Edit rewrite<textarea name="edit" rows="3" maxlength="5000" disabled>{{p.rewrite}}</textarea></label>
+{% if e.type=='action' %}<div class="pair"><label>Owner<input name="owner" maxlength="120" value="{{e.owner or ''}}" disabled></label><label>Due date<input type="date" name="due" value="{{e.due_date or ''}}" disabled></label></div>{% endif %}
+<button class="primary" name="decision" value="edit">Save and approve</button></div>
 </form>{% endif %}
 </article>
 {% else %}<div class="panel empty">No points found for these speakers.</div>{% endfor %}
 <form action="/meetings/{{m.id}}/write" method="post" class="panel row">{{token()}}
+{% if simulation %}{% for id in waiting %}<input type="hidden" name="point_id" value="{{id}}">{% endfor %}{% endif %}
 {% for p in ready %}<input type="hidden" name="point_id" value="{{p.id}}">{% endfor %}
-<div><strong>{{ready|length}} ready · {{waiting|length}} queued</strong><p>{{'Delivery runs in the Sheets worker.' if connected else 'Sheets disconnected. Writes stay in the local queue.'}}</p></div>
-<button class="primary" {{'disabled' if not ready}}>Write approved points to Sheet</button></form>
+<div><strong>{{ready|length}} ready · {{waiting|length}} queued</strong><p>{{'Simulation · In-memory Sheets only.' if simulation else 'Delivery runs in the Sheets worker.' if connected else 'Sheets disconnected. Writes stay in the local queue.'}}</p></div>
+<button class="primary" {{'disabled' if not ready and not (simulation and waiting)}}>Write approved points to {{'mock Sheets' if simulation else 'Sheet'}}</button></form>
 {% endblock %}

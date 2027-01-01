@@ -1,7 +1,7 @@
 """Service boundary for the authenticated host interface."""
 
 import os
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from uuid import uuid4
 
 from sqlalchemy import select
@@ -93,6 +93,8 @@ def review(
     decision: str,
     *,
     edit: str | None = None,
+    owner: str | None = None,
+    due: str | None = None,
     confirm: bool = False,
 ) -> None:
     meeting, p = owned(db, actor, point_id)
@@ -104,7 +106,16 @@ def review(
         if "low_confidence" in p.evidence["flags"] and not confirm:
             raise PermissionError("Explicit confirmation required")
         if decision == "edit":
-            if not edit or not edit.strip() or edit == p.rewrite:
+            # Keep model evidence intact alongside the host's explicit corrections.
+            changes = {}
+            if p.evidence["type"] == "action":
+                if owner is not None and owner != (p.evidence["owner"] or ""):
+                    changes["review_owner"] = owner
+                if due is not None and due != (p.evidence["due_date"] or ""):
+                    changes["review_due"] = (
+                        date.fromisoformat(due).isoformat() if due else ""
+                    )
+            if not edit or not edit.strip() or (edit == p.rewrite and not changes):
                 raise ValueError("Supply a changed rewrite")
             db.add(
                 Edit(
@@ -115,6 +126,7 @@ def review(
                     edited_at=now(),
                 )
             )
+            p.evidence = {**p.evidence, **changes}
             p.rewrite = edit
         p.status = "edited" if decision == "edit" else "approved"
         p.approved_by = actor

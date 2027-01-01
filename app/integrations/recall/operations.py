@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.models import Capture
+from app.models import Capture, DemoRun
 from app.review import now
 
 from .client import RecallClient
@@ -38,7 +38,9 @@ class Operations:
         self.factory = factory
         self.client = RecallClient(config, transport)
 
-    def create(self, actor: str, operation: UUID, url: str) -> str:
+    def create(
+        self, actor: str, operation: UUID, url: str, *, demo: DemoRun | None = None
+    ) -> str:
         if not actor or not isinstance(operation, UUID) or not operation.int:
             raise ValueError("Invalid reservation")
         key = uuid4().hex
@@ -53,6 +55,10 @@ class Operations:
                         updated=self.clock(),
                     )
                 )
+                if demo:
+                    db.flush()
+                    demo.capture = key
+                    db.add(demo)
         except IntegrityError:
             with self.factory() as db:
                 existing = db.scalar(

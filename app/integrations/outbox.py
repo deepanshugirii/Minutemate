@@ -9,16 +9,21 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.db import database
 from app.integrations.sheets import Sheet, connect, upsert, values
-from app.models import MeetingRow, Outbox, PointRow
+from app.models import DemoWorkspace, MeetingRow, Outbox, PointRow
 from app.retry import retry_with_backoff
 from app.review import approved, now
 
 
 def drain(
-    factory: sessionmaker[Session], destination: Callable[[], Sheet] = connect
+    factory: sessionmaker[Session],
+    destination: Callable[[], Sheet] = connect,
+    *,
+    meeting_id: str | None = None,
 ) -> int:
     # The caller must commit request_write before a separate session can deliver.
     with factory.begin() as db:
+        if destination is connect and db.get(DemoWorkspace, 1):
+            raise RuntimeError("Simulation databases cannot use real Sheets")
         query = (
             select(Outbox, PointRow, MeetingRow)
             .join(PointRow, Outbox.point_id == PointRow.id)
@@ -27,6 +32,8 @@ def drain(
             .order_by(Outbox.due)
             .limit(100)
         )
+        if meeting_id is not None:
+            query = query.where(MeetingRow.id == meeting_id)
         batch = db.execute(query).all()
         if not batch:
             return 0

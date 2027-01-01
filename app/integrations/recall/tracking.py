@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session as Transaction
 from sqlalchemy.orm import sessionmaker
 
 from app.llm.mock_client import MockClient
-from app.models import Capture, Receipt
+from app.models import Capture, DemoRun, Receipt
 from app.review import now
 from app.streaming.events import Consent, Control, Decision, Presence, Speech
 from app.streaming.ingestion import extract
@@ -317,6 +317,8 @@ class Tracker:
                 claim.state = claim.finalisation = "completed"
                 claim.updated = self.clock()
 
+            demo = db.get(DemoRun, key)
+            title = demo.title if demo else "Simulated stand-up"
             stream = Session(
                 recording,
                 lambda rows: extract(
@@ -326,6 +328,7 @@ class Tracker:
                     when.date(),
                     rows,
                     MockClient(),
+                    title=title,
                     on_saved=saved,
                 ),
             )

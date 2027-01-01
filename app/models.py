@@ -134,3 +134,22 @@ class Receipt(Base):
     channel: Mapped[str] = mapped_column(primary_key=True)
     delivery: Mapped[str] = mapped_column(primary_key=True)
     received: Mapped[datetime] = mapped_column(index=True)
+
+
+class DemoRun(Base):
+    """Created atomically with the reservation after host attestation."""
+
+    __tablename__ = "demo_runs"
+    capture: Mapped[str] = mapped_column(ForeignKey("captures.id"), primary_key=True)
+    title: Mapped[str]
+    platform: Mapped[str]
+    scenario: Mapped[str]
+    step: Mapped[int] = mapped_column(default=0)
+    stop: Mapped[str] = mapped_column(default="")
+
+
+class DemoWorkspace(Base):
+    """Permanent marker prevents opening a simulation database for real delivery."""
+
+    __tablename__ = "demo_workspace"
+    id: Mapped[int] = mapped_column(primary_key=True)

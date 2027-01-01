@@ -17,6 +17,7 @@ def page(request: Request, template: str, status: int = 200, **data) -> Response
         name=template + ".html",
         status_code=status,
         context={
+            "simulation": bool(request.app.state.simulation),
             "host": request.session.get("host"),
             "csrf": request.session["csrf"],
             "provider": request.app.state.provider,
