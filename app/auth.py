@@ -56,13 +56,15 @@ class Login:
         return 401
 
 
-def guard(app: FastAPI) -> None:
+def guard(app: FastAPI, signed_paths: set[str] | tuple = ()) -> None:
     login = Login()
     app.state.login = login
 
     @app.middleware("http")
     async def protect(request: Request, call_next) -> Response:
         path = request.url.path
+        if request.method == "POST" and path in signed_paths:
+            return await call_next(request)
         public = path in ("/health", "/login") or path.startswith("/static/")
         if not public and request.session.get("host") != login.name:
             return RedirectResponse("/login", 303)

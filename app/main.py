@@ -11,14 +11,22 @@ from starlette.responses import Response
 
 from app.auth import guard
 from app.db import database
+from app.integrations.recall import webhooks
 from app.web import routes_meetings, routes_workspace
 from app.web.pages import ROOT, page, redirect
 
 
-def create_app() -> FastAPI:
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-    guard(app)
+def create_app(*, offline_hooks: webhooks.OfflineHooks | None = None) -> FastAPI:
+    app = FastAPI(
+        lifespan=webhooks.lifespan if offline_hooks else None,
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+    )
+    guard(app, webhooks.PATHS if offline_hooks else ())
     app.state.sessions = database()
+    if offline_hooks:
+        webhooks.install(app, offline_hooks)
     app.state.provider = os.getenv("LLM_PROVIDER", "mock")
     app.state.jobs = {}
     app.state.sheets = bool(

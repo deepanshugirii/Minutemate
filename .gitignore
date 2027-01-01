@@ -172,3 +172,6 @@ private-results/
 
 # Downloaded and integrity-checked by make setup
 app/web/static/vendor/
+
+# Offline Recall single-worker guard
+*.recall.lock
