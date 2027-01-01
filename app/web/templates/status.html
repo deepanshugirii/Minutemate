@@ -4,5 +4,8 @@
 {% if job=='processing' %}<section class="panel empty" hx-get="/meetings/{{mid}}" hx-trigger="every 1s" hx-select="#content" hx-target="#content" hx-swap="outerHTML">
 <div class="spinner"></div><small>{{'Rules mode' if version=='v0_rules' else 'Normal extraction · ' ~ provider}} · {{version.replace('_',' ')}}</small><h2>Extracting your notes</h2><p>Checking the opted-in speakers’ words for decisions, actions and questions.</p>
 <a href="/meetings/{{mid}}">Check status</a></section>
-{% else %}<section class="panel empty"><h2>Extraction failed</h2><p>We couldn’t save this meeting. Your transcript was not retained.</p><a href="/meetings/new">Try again</a></section>{% endif %}
+{% else %}<section class="panel empty"><h2>Extraction outcome uncertain</h2>
+<p>Processing may still be underway or may have stopped. This submission will not run again automatically.</p>
+<p>Check meeting history and provider usage before starting a separate extraction. A new submission may incur another charge.</p>
+<a href="/meetings/{{mid}}">Check status</a> · <a href="/">Meeting history</a> · <a href="/meetings/new">Start a new submission</a></section>{% endif %}
 {% endblock %}

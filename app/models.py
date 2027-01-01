@@ -11,6 +11,17 @@ class Base(DeclarativeBase):
     pass
 
 
+class ManualSubmission(Base):
+    """Committed before dispatch. A matching meeting is the completion record."""
+
+    __tablename__ = "manual_submissions"
+    token_hash: Mapped[str] = mapped_column(primary_key=True)
+    host: Mapped[str]
+    meeting_id: Mapped[str] = mapped_column(unique=True)
+    fingerprint: Mapped[str]
+    version: Mapped[str]
+
+
 class MeetingRow(Base):
     __tablename__ = "meetings"
     id: Mapped[str] = mapped_column(primary_key=True)

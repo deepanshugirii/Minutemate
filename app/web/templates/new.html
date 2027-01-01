@@ -5,6 +5,7 @@
 <header><div><h1>Upload Transcript</h1><p>Only confirmed speakers will be included in your notes.</p></div></header>
 <div class="actions modes"><a href="/new" class="button">{{icon('meet')}}Meeting Bot</a><span class="button purple">{{icon('upload')}}Upload Transcript</span></div>
 <form method="post" enctype="multipart/form-data" id="new" class="columns">{{token()}}
+<input type="hidden" name="submission" value="{{submission}}">
 <div class="panel stack">
 <h2>Meeting details</h2>
 <label>Meeting title<input required name="title" maxlength="120" placeholder="Weekly project sync" value="{{'Launch planning' if sample else ''}}"></label>

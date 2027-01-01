@@ -1,18 +1,24 @@
 """Host-scoped upload, review and delivery routes."""
 
 import csv
+import hashlib
+import hmac
+import json
+import re
+import secrets
 from datetime import date
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from starlette.datastructures import State, UploadFile
 from starlette.responses import Response
 
 from app.config import MAX_UPLOAD_BYTES
 from app.integrations.outbox import drain
-from app.models import Entry, MeetingRow, Outbox, PointRow
+from app.models import Entry, ManualSubmission, MeetingRow, Outbox, PointRow
 from app.parsing.readers import read, safe_filename
 from app.pipeline.runner import VERSIONS
 from app.review import approved, ingest, now, request_write, review
@@ -88,6 +94,7 @@ def new(request: Request, sample: bool = False) -> Response:
     return page(
         request,
         "new",
+        submission=secrets.token_hex(32),
         today=date.today(),
         versions=VERSIONS,
         sample=SAMPLE if sample else "",
@@ -101,13 +108,71 @@ def speakers(request: Request) -> dict:
 
 def process(state: State, meeting: Meeting, text: str, version: str) -> None:
     # Keep the source in memory for this task only. Jobs never contain transcript text.
+    state.jobs.add(meeting.meeting_id)
     try:
         with state.sessions.begin() as db:
             ingest(db, meeting, text, True, version)
     except Exception:  # noqa: BLE001 - do not expose transcript-bearing exceptions
-        state.jobs[meeting.meeting_id] = ("failed", version)
-    else:
-        state.jobs.pop(meeting.meeting_id, None)
+        # The model may already have run. Never release or redispatch this key.
+        return
+    finally:
+        state.jobs.discard(meeting.meeting_id)
+
+
+def reserve(request: Request, meeting: Meeting, text: str, version: str) -> str | None:
+    """Only the successful inserter may schedule work. Return the prior ID on replay."""
+    form = request.state.form
+    tokens = form.getlist("submission")
+    if (
+        len(tokens) != 1
+        or not isinstance(tokens[0], str)
+        or not re.fullmatch("[0-9a-f]{64}", tokens[0])
+    ):
+        raise HTTPException(
+            400, "Missing or invalid submission ID. Open a new transcript form."
+        )
+    # The random per-form key stays out of storage, even for excluded speakers.
+    key = bytes.fromhex(tokens[0])
+    token_hash = hashlib.sha256(key).hexdigest()
+    upload = form.get("file")
+    payload = json.dumps(
+        [
+            meeting.title,
+            meeting.meeting_date.isoformat(),
+            version,
+            sorted(meeting.opted_in_speakers),
+            getattr(upload, "filename", None) or None,
+            text,
+        ],
+        ensure_ascii=False,
+    ).encode()
+    fingerprint = hmac.digest(key, payload, "sha256").hex()
+    sessions = request.app.state.sessions
+    try:
+        with sessions.begin() as db:
+            db.add(
+                ManualSubmission(
+                    token_hash=token_hash,
+                    host=meeting.host_id,
+                    meeting_id=meeting.meeting_id,
+                    fingerprint=fingerprint,
+                    version=version,
+                )
+            )
+    except IntegrityError:
+        with sessions() as db:
+            previous = db.get(ManualSubmission, token_hash)
+            if previous is None:
+                raise
+            if previous.host != meeting.host_id:
+                raise PermissionError
+            if not hmac.compare_digest(previous.fingerprint, fingerprint):
+                raise HTTPException(
+                    409,
+                    "Submission already used with different details. Open a new transcript form.",
+                )
+            return previous.meeting_id
+    return None
 
 
 @router.post("/meetings/new")
@@ -133,18 +198,35 @@ def create(request: Request, tasks: BackgroundTasks) -> Response:
         uploaded_at=now(),
         source_filename=name,
     )
-    request.app.state.jobs[mid] = ("processing", version)
+    previous = reserve(request, meeting, text, version)
+    if previous:
+        return redirect(request, f"/meetings/{previous}")
+
     tasks.add_task(process, request.app.state, meeting, text, version)
     return redirect(request, f"/meetings/{mid}")
 
 
 @router.get("/meetings/{mid}")
 def status(request: Request, mid: str) -> Response:
-    job = request.app.state.jobs.get(mid)
-    if job:
-        return page(request, "status", mid=mid, job=job[0], version=job[1])
+    host = request.session["host"]
+    # Snapshot activity first so a commit during the lookup cannot appear failed.
+    active = mid in request.app.state.jobs
     with request.app.state.sessions() as db:
-        lookup(db, request.session["host"], mid)
+        meeting = db.get(MeetingRow, mid)
+        if meeting is None:
+            submission = db.scalar(
+                select(ManualSubmission).where(
+                    ManualSubmission.meeting_id == mid, ManualSubmission.host == host
+                )
+            )
+            if submission is None:
+                raise HTTPException(404, "Meeting unavailable")
+            job = (
+                "processing" if active or mid in request.app.state.jobs else "uncertain"
+            )
+            return page(request, "status", mid=mid, job=job, version=submission.version)
+        if meeting.host != host:
+            raise HTTPException(404, "Meeting unavailable")
     url = f"/meetings/{mid}/review"
     if request.headers.get("HX-Request"):
         return Response(headers={"HX-Redirect": url})

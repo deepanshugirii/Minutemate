@@ -94,6 +94,9 @@ def test_upload_guard(web, auth):
 def meeting(web, auth):
     data = dict(
         **auth,
+        submission=re.search(
+            'name="submission" value="([^"]+)"', web.get("/meetings/new").text
+        )[1],
         transcript=SAMPLE,
         title="<script>review</script>",
         date="2026-01-01",

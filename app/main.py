@@ -36,7 +36,7 @@ def create_app(*, offline_hooks: webhooks.OfflineHooks | None = None) -> FastAPI
     app.state.simulation = simulation.Simulation(app, demo) if demo else None
     app.state.poll = min(60, max(2, int(os.getenv("MEETING_POLL_SECONDS", "4"))))
     app.include_router(captures.router)
-    app.state.jobs = {}
+    app.state.jobs = set()
     app.state.sheets = bool(
         os.getenv("GOOGLE_SHEET_ID") and os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON")
     )
